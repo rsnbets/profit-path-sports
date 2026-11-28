@@ -714,7 +714,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -793,7 +793,7 @@
         </div>
       </div>
       <div class="input-hint" id="inputHint">
-        Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.
+        Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (+150) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.
       </div>
 
       <div class="output-section">
@@ -849,7 +849,7 @@
       <div class="key-note">
         <div class="key-note-head">★ Key Point: Full Kelly Lies to You</div>
         <div class="key-note-body">
-          The Kelly formula assumes your win probability is <strong>exact</strong>. It isn't. It's an estimate. Bet <strong>full Kelly</strong> on an estimate that's even a little too high and you're badly over-betting, which drains a bankroll <strong>even when the edge is real</strong>. That's why serious bettors use <strong>half or quarter Kelly</strong>. The haircut buys a margin for the error in your own number. When in doubt, bet less. New here? The lesson <a href="/learn-kelly.html">Kelly Criterion</a> walks through it.
+          The Kelly formula assumes your win probability is <strong>exact</strong>. It isn't. It's an estimate. Bet <strong>full Kelly</strong> on an estimate that's even a little too high and you're badly over-betting, which drains a bankroll <strong>even when the edge is real</strong>. That's why serious bettors use <strong>half or quarter Kelly</strong>. The haircut buys a margin for the error in your own number. When in doubt, bet less.
         </div>
       </div>
 
@@ -1024,11 +1024,11 @@
     if (mode === 'ev') {
       dynLabelEl.textContent = 'Edge (EV %)';
       dynEl.value = '3.0';
-      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.';
+      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (+150) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.';
     } else {
       dynLabelEl.textContent = 'Win probability %';
       dynEl.value = '45';
-      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Use your true, no-vig win rate. <a href="/devig_calculator.html">Devig</a> a market if needed.';
+      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (+150) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (2.50). Use your true, no-vig win rate. <a href="/devig_calculator.html">Devig</a> a market if needed.';
     }
     calc();
   });

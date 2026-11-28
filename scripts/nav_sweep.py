@@ -26,7 +26,6 @@ CALCS = [
     ("/percent-odds-calculator.html", "Percent Odds"),
     ("/long-run-simulator.html", "Long Run Simulator"),
     ("/bet-x-ray.html", "Bet X-Ray"),
-    ("/edge-finder.html", "Edge Finder"),
 ]
 # Not finished. Shown in the menu as plain text with no link (Rob, 2026-11-28).
 # The pages stay reachable by URL. To relaunch one, move its line back into CALCS.

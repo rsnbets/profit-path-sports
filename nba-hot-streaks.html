@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -57,7 +57,7 @@
   .hero-eyebrow { font-size:11px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--green);margin-bottom:18px; }
   @media (max-width:640px){ .hero-eyebrow { font-size:10px;letter-spacing:.28em;margin-bottom:14px; } }
   .title {
-    font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;
+    font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:700;
     font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.01em;
     color:var(--text);text-transform:none;
   }
@@ -88,7 +88,7 @@
   .seg button:last-child { border-right:none; }
   .seg button:hover { color:var(--text);background:var(--raised); }
   .seg button.active { background:var(--green-faint);color:var(--green);box-shadow:inset 0 -2px 0 var(--green); }
-  .win-rec { font-family:'DM Mono',monospace;font-weight:500; }
+  .win-rec { font-family:'Space Grotesk',sans-serif;font-weight:500; }
   .win-rec.ranked { color:var(--cyan); }
   .dot.out { opacity:0.22; }
   .chk { display:flex;align-items:center;gap:0.5rem;font-size:10.5px;color:var(--muted);cursor:pointer;letter-spacing:0.12em;text-transform:uppercase;font-weight:600; }
@@ -104,19 +104,19 @@
   tr.row:hover { background:var(--inset); }
   tr.row.dim td { opacity:0.4; }
   /* DM Mono is reserved for computed outputs — every number below is one */
-  .mono { font-family:'DM Mono',monospace;font-weight:500; }
+  .mono { font-family:'Space Grotesk',sans-serif;font-weight:500; }
   .p-name { font-weight:600;font-size:14.5px;color:var(--text);letter-spacing:-0.005em; }
   .p-link { color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,0.25); }
   .p-link:hover { color:var(--green);border-bottom-color:var(--green); }
-  .p-team { font-size:10.5px;color:var(--dim);font-family:'DM Mono',monospace;letter-spacing:0.04em; }
-  .streak-num { font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--green); }
-  .streak-since { font-size:10px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .p-team { font-size:10.5px;color:var(--dim);font-family:'Space Grotesk',sans-serif;letter-spacing:0.04em; }
+  .streak-num { font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:500;color:var(--green); }
+  .streak-since { font-size:10px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .dots { display:inline-flex;gap:3px;align-items:center; }
   .dot { width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.08); }
   .dot.hit { background:var(--green); }
   .dot.miss { background:rgba(255,61,61,.5); }
-  .odds-best { font-family:'DM Mono',monospace;font-weight:500;color:var(--text); }
-  .odds-book { font-size:10px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .odds-best { font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--text); }
+  .odds-book { font-size:10px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .odds-line-note { color:var(--cyan); }
   .alt-hint { color:var(--cyan); }
   /* Pro odds lock */
@@ -140,16 +140,16 @@
     min-width:118px;transition:all .18s var(--ease);font-family:'Plus Jakarta Sans',sans-serif;text-align:left; }
   .ln:hover { border-color:var(--border-2);background:var(--raised); }
   .ln.sel { border-color:var(--green-border);background:var(--green-faint); }
-  .ln-line { font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text); }
+  .ln-line { font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:var(--text); }
   .ln.sel .ln-line { color:var(--green); }
   .ln-tag { font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);
     background:var(--green-faint);border:1px solid var(--green-border);border-radius:3px;padding:0.05rem 0.3rem; }
-  .ln-odds { font-family:'DM Mono',monospace;font-size:12.5px;font-weight:500;color:var(--text);margin-top:2px; }
-  .ln-fair { font-family:'DM Mono',monospace;font-size:10px;color:var(--dim); }
-  .fair { font-family:'DM Mono',monospace;font-weight:500;color:var(--cyan); }
+  .ln-odds { font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:500;color:var(--text);margin-top:2px; }
+  .ln-fair { font-family:'Space Grotesk',sans-serif;font-size:10px;color:var(--dim); }
+  .fair { font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--cyan); }
   .no-odds { color:var(--dim);font-size:12px;font-weight:400; }
   .game-cell { font-size:12.5px;font-weight:400;color:var(--text); }
-  .game-time { font-size:10.5px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .game-time { font-size:10.5px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .empty-note { padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:14px;font-weight:300;line-height:1.7; }
   /* expanded detail */
   tr.detail td { background:var(--bg);padding:1rem;white-space:normal; }
@@ -157,7 +157,7 @@
   .bk { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.75rem;display:flex;justify-content:space-between;align-items:center; }
   .bk.best { border-color:var(--green-border);background:var(--green-faint); }
   .bk-name { font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.12em;font-weight:600; }
-  .bk-odds { font-family:'DM Mono',monospace;font-weight:500;font-size:13px; }
+  .bk-odds { font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:13px; }
   .bk.best .bk-odds { color:var(--green); }
   .detail-links { margin-top:0.85rem;font-size:12.5px;color:var(--muted);font-weight:300; }
   .detail-links a { color:var(--cyan);text-decoration:none; }
@@ -167,7 +167,7 @@
   .how-to-jump:hover { color:var(--green);border-color:var(--green-border);transform:translateY(-1px); }
   .how-to-use { max-width:720px;margin:28px auto 60px;padding:32px 34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;scroll-margin-top:20px; }
   .how-to-eyebrow { font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px; }
-  .how-to-use h3 { font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
+  .how-to-use h3 { font-family:'Space Grotesk',sans-serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
   .how-to-steps { margin:0 0 20px;padding-left:20px;font-size:14.5px;font-weight:300;line-height:1.7;color:var(--muted); }
   .how-to-steps li { margin-bottom:9px;padding-left:4px; }
   .how-to-steps li::marker { color:var(--cyan); }
@@ -189,6 +189,12 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<style id="pps-tool-brand">
+  /* Brand type on the tool pages: Space Grotesk for titles and numbers, same gradient title as the calculators. */
+  h1.title, h1.p-title { font-family:'Space Grotesk',system-ui,sans-serif; font-style:normal; font-weight:700; letter-spacing:-.025em; line-height:1.1; padding-bottom:.08em;
+    background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  body { font-variant-numeric: tabular-nums; }
+</style>
 </head>
 <body>
 
@@ -263,7 +269,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -290,7 +296,7 @@
 <div class="card">
   <div class="header">
     <div class="hero-eyebrow">NBA · Active Streaks · Stats First</div>
-    <h1 class="title" style="margin:0">🏀 NBA Streak&nbsp;Scanner&nbsp;🏀</h1>
+    <h1 class="title" style="margin:0">NBA Streak Scanner</h1>
     <p class="title-sub">Pick a prop. See the <strong>longest active streaks in the league</strong>: points, rebounds, assists, threes, combos and defensive stats, with the run's length, the rate behind it, and <strong>who he plays next</strong>. Streaks carry across the season boundary, playoffs included, the way the broadcast counts them. Only games with minutes count.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>

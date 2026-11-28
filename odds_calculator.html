@@ -136,7 +136,7 @@
   }
   .title-row > * { position: relative; z-index: 1; }
   .header h1 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis: none;
     font-size: clamp(42px, 6.2vw, 70px);
     line-height: 1.1;
@@ -761,7 +761,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -859,13 +859,12 @@
             <li><em>Fractional</em>: profit-to-stake. <strong>3/2</strong> wins $3 for every $2 risked.</li>
             <li><em>Implied %</em>: the win rate the price asks you to beat. The most useful of the four: devig, EV, and CLV all run on it.</li>
           </ul>
-          <p>Want it to fully click? <a href="/learn-odds.html">Reading the Odds (5 min) →</a></p>
         </div>
       </details>
       <details class="edu-pill">
         <summary>Why the implied % isn't the real win chance</summary>
         <div class="edu-body">
-          <p>Every sportsbook quietly adds a fee to its odds, the <strong>vig</strong>, which makes the implied percentage read a little higher than the truth. Treat it as a <strong>starting point, not the final answer</strong>. The lesson <a href="/learn-vig.html">The Vig</a> explains it in plain English; the <a href="/devig_calculator.html">Devig Calculator</a> strips the fee out and shows the real number.</p>
+          <p>Every sportsbook quietly adds a fee to its odds, the <strong>vig</strong>, which makes the implied percentage read a little higher than the truth. Treat it as a <strong>starting point, not the final answer</strong>. The <a href="/devig_calculator.html">Devig Calculator</a> strips the fee out and shows the real number.</p>
         </div>
       </details>
     </div>
@@ -883,9 +882,9 @@
           <div class="ns-title">Is the bet worth taking? →</div>
           <div class="ns-tool">Bet X-Ray</div>
         </a>
-        <a class="next-step lesson" href="/learn-odds.html">
-          <div class="ns-title">▸ New to odds?</div>
-          <div class="ns-tool">Reading the Odds · 5 min</div>
+        <a class="next-step lesson" href="/coming-soon.html">
+          <div class="ns-title">▸ Want the full lesson?</div>
+          <div class="ns-tool">The Profit Path lessons · coming soon</div>
         </a>
       </div>
     </div>

@@ -17,20 +17,20 @@
   <meta name="twitter:title" content="Bonus Bet Converter">
   <meta name="twitter:description" content="Work out the hedge that turns a sportsbook bonus bet into cash, and what percent of the bonus you keep. Free, no signup.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg:#0D1117;--surface:#161B22;--inset:#1C2430;--border:#30363D;
-    --blue:#58A6FF;--gold:#D29922;--green:#3FB950;--red:#F85149;--purple:#BC8CFF;
-    --text:#E6EDF3;--muted:#8B949E;
+    --bg:#090909;--surface:#0D0D0D;--inset:#141414;--border:rgba(255,255,255,0.08);
+    --blue:#00D4FF;--gold:#F5B545;--green:#4DFF78;--red:#FF3D3D;--purple:#BC8CFF;
+    --text:#F0EEE8;--muted:rgba(255,255,255,0.62);
   }
-  body { background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem; }
-  .how-to-jump { display: block; text-align: center; width: fit-content; margin: 14px auto 0; font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--muted); text-decoration: none; text-transform: uppercase; padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--inset, var(--bg)); transition: all 0.15s; }
+  body { background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem; }
+  .how-to-jump { display: block; text-align: center; width: fit-content; margin: 14px auto 0; font-family: 'Space Grotesk', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--muted); text-decoration: none; text-transform: uppercase; padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--inset, var(--bg)); transition: all 0.15s; }
   .how-to-jump:hover { color: var(--blue); border-color: var(--blue); transform: translateY(-1px); }
   .how-to-use { max-width: 720px; margin: 24px auto 60px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; scroll-margin-top: 20px; }
-  .how-to-eyebrow { font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 8px; }
-  .how-to-use h3 { font-family: 'Orbitron', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 1.5px; color: var(--text); margin: 0 0 16px; text-transform: uppercase; }
+  .how-to-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 8px; }
+  .how-to-use h3 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 1.5px; color: var(--text); margin: 0 0 16px; text-transform: uppercase; }
   .how-to-steps { margin: 0 0 18px; padding-left: 22px; font-family: system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.65; color: var(--text); }
   .how-to-steps li { margin-bottom: 8px; }
   .how-to-steps strong { color: var(--blue); font-weight: 600; }
@@ -41,7 +41,7 @@
   .header { background:var(--bg);padding:1.75rem 2rem 1.5rem;border-bottom:1px solid var(--border);text-align:center;position:relative; }
   .header::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent); }
   .title { font-size:2rem;font-weight:700;letter-spacing:0.08em;color:var(--blue);text-transform:uppercase; }
-  .title-sub { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 620px; margin: 12px auto 0; padding: 0 14px; text-align: center; }
+  .title-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 620px; margin: 12px auto 0; padding: 0 14px; text-align: center; }
   .title-sub strong { color: var(--text); font-weight: 600; }
   .status-bar { padding:0.65rem 1.75rem;font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-align:center;background:var(--inset);border-bottom:1px solid var(--border);color:var(--muted);transition:color 0.3s,background 0.3s; }
   .section { padding:1.3rem 1.75rem;border-bottom:1px solid var(--border); }
@@ -49,27 +49,27 @@
   .section-label { font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem; }
   .inputs-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem; }
   .input-label { font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem; }
-  .odds-input { width:100%;background:var(--inset);border:none;border-bottom:2px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:600;padding:0.4rem 0.6rem;border-radius:6px 6px 0 0;outline:none;text-align:center;transition:border-color 0.2s; }
+  .odds-input { width:100%;background:var(--inset);border:none;border-bottom:2px solid var(--border);font-family:'Space Grotesk',monospace;font-size:1.5rem;font-weight:600;padding:0.4rem 0.6rem;border-radius:6px 6px 0 0;outline:none;text-align:center;transition:border-color 0.2s; }
   #bonusAmt  { color:var(--gold);  border-bottom-color:var(--gold); }
   #bonusOdds { color:var(--blue);  border-bottom-color:var(--blue); }
   #hedgeOdds { color:var(--purple);border-bottom-color:var(--purple); }
-  .sub { margin-top:0.3rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);text-align:center; }
+  .sub { margin-top:0.3rem;font-family:'Space Grotesk',monospace;font-size:0.72rem;color:var(--muted);text-align:center; }
   .sub strong { color:var(--text); }
   .row-label { font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;margin-top:0.9rem; }
   .row-label:first-of-type { margin-top:0; }
   .results-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem; }
   .rc { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:0.65rem 0.6rem;text-align:center; }
   .rc-lbl { font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem; }
-  .rc-val { font-family:'IBM Plex Mono',monospace;font-size:1.15rem;font-weight:600; }
+  .rc-val { font-family:'Space Grotesk',monospace;font-size:1.15rem;font-weight:600; }
   .outcome-grid { display:grid;grid-template-columns:1fr 1fr;gap:0.75rem; }
   .oc { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:0.7rem 0.85rem; }
   .oc-title { font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem; }
   .oc-row { display:flex;justify-content:space-between;font-size:0.85rem;padding:0.22rem 0;color:var(--muted);border-bottom:1px solid var(--border); }
   .oc-row:last-child { border-bottom:none;padding-top:0.4rem; }
-  .oc-row span:last-child { font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text); }
+  .oc-row span:last-child { font-family:'Space Grotesk',monospace;font-weight:600;color:var(--text); }
   .oc-row.profit span:last-child { color:var(--green); }
   /* ═══ SIDEBAR NAVIGATION (prototype) ═══ */
-  .pps-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; background: linear-gradient(180deg, #0c1120 0%, #080d18 100%); border-right: 1px solid var(--border); z-index: 50; transform: translateX(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1); overflow-y: auto; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+  .pps-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; background: linear-gradient(180deg, #0c1120 0%, #080d18 100%); border-right: 1px solid var(--border); z-index: 50; transform: translateX(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1); overflow-y: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
   body.pps-sidebar-open .pps-sidebar { transform: translateX(0); }
   body.pps-sidebar-open { padding-left: 240px; transition: padding-left .3s cubic-bezier(.4,0,.2,1); }
   @media (max-width: 900px) {
@@ -81,7 +81,7 @@
   body.pps-sidebar-open .pps-sidebar-toggle { left: 256px; top: 14px; }
   @media (max-width: 900px) { body.pps-sidebar-open .pps-sidebar-toggle { left: 276px; } }
   .pps-sidebar-inner { padding: 22px 14px 30px; }
-  .pps-sidebar-brand { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--blue); text-decoration: none; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 1.6px; padding: 4px 0 16px; border-bottom: 1px solid var(--border-soft); margin-bottom: 14px; text-transform: uppercase; }
+  .pps-sidebar-brand { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--blue); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 1.6px; padding: 4px 0 16px; border-bottom: 1px solid var(--border-soft); margin-bottom: 14px; text-transform: uppercase; }
   .pps-sidebar-brand svg { width: 18px; height: 14px; flex-shrink: 0; color: var(--green); filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.55)); }
   .pps-sidebar-brand span { white-space: nowrap; }
   .pps-sidebar-brand:hover { color: #5fa1ff; }
@@ -90,7 +90,7 @@
   .pps-nav-link { display: flex; align-items: center; gap: 10px; color: #b8c0d0; text-decoration: none; padding: 8px 10px; border-radius: 7px; font-size: 13px; border-left: 2px solid transparent; transition: all .15s ease; }
   .pps-nav-link:hover { background: var(--panel-inset); color: #fff; }
   .pps-nav-link.active { background: rgba(74, 222, 128, 0.09); color: var(--green); border-left-color: var(--green); }
-  .pps-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--dim); font-weight: 700; min-width: 18px; }
+  .pps-nav-num { font-family: 'Space Grotesk', monospace; font-size: 10.5px; color: var(--dim); font-weight: 700; min-width: 18px; }
   .pps-nav-link.path-blue .pps-nav-num { color: var(--blue); }
   .pps-nav-link.path-green .pps-nav-num { color: var(--green); }
   .pps-nav-link.path-gold .pps-nav-num { color: var(--yellow); }
@@ -125,6 +125,26 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<style id="pps-std-header">
+  /* Standard calculator header and brand skin. Same as the other calculators. */
+  body { background:#090909; color:#F0EEE8; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; }
+  .sh { max-width:1100px; margin:0 auto 30px; padding:32px 20px 0; text-align:center; }
+  .sh-meta { display:flex; align-items:center; gap:18px; margin-bottom:22px; flex-wrap:wrap; text-align:left; }
+  .sh-back { font:500 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,0.25); text-decoration:none; transition:color .15s; }
+  .sh-back:hover { color:#00D4FF; }
+  .sh-eyebrow { font:600 10px 'Plus Jakarta Sans',sans-serif; letter-spacing:.28em; text-transform:uppercase; color:#00D4FF; }
+  .sh-help { margin-left:auto; background:transparent; color:#00D4FF; font:600 10px 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border:1px solid rgba(0,212,255,0.22); border-radius:4px; text-decoration:none; transition:all .18s; }
+  .sh-help:hover { background:rgba(0,212,255,0.12); color:#4DFF78; border-color:rgba(77,255,120,0.22); }
+  .sh-title-row { display:flex; align-items:flex-end; justify-content:center; margin-bottom:14px; position:relative; }
+  .sh-title-row::before { content:''; position:absolute; left:50%; top:50%; width:min(600px,100%); height:220px; transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse at center, rgba(77,255,120,0.18) 0%, rgba(0,212,255,0.10) 35%, rgba(77,255,120,0) 70%); filter:blur(28px); pointer-events:none; z-index:0; }
+  .sh-title-row > * { position:relative; z-index:1; }
+  .sh h1.sh-h1 { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(42px,6.2vw,70px); line-height:1.1; letter-spacing:-.025em; font-weight:700; margin:0; padding:0 0 0.08em; text-transform:none; text-shadow:none;
+    background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  .sh-tagline { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(14px,1.6vw,17px); color:rgba(255,255,255,0.62); font-weight:300; line-height:1.55; max-width:780px; margin:0 auto; text-align:center; text-transform:none; letter-spacing:0; }
+  .sh-tagline strong { color:#F0EEE8; font-weight:600; }
+  @media (max-width:640px){ .sh { padding-top:60px; } }
+</style>
 </head>
 <body>
 
@@ -199,7 +219,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -224,11 +244,16 @@
 <!-- ═══ END TOPBAR ═══ -->
 
 <div class="card">
-  <div class="header">
-    <h1 class="title" style="margin:0">⚡ Bonus Bet Converter ⚡</h1>
-    <p class="title-sub">A clean welcome-offer conversion lands 70-80% of face value as withdrawable cash. <strong>Most users land 0-40%.</strong> Type your bonus amount, qualifier odds, and hedge price. Get the exact hedge stake that converts bonus credit to real, guaranteed cash.</p>
-    <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
+<div class="sh">
+  <div class="sh-meta">
+    <a href="/calculators.html" class="sh-back">← Calculators</a>
+    <span class="sh-eyebrow">Free Tool · Bonus Bet Converter</span>
+    <a class="sh-help" href="#how-to-use">How to use ↓</a>
   </div>
+  <div class="sh-title-row"><h1 class="sh-h1">Bonus Bet Converter</h1></div>
+  <p class="sh-tagline">A clean welcome-offer conversion lands 70-80% of face value as withdrawable cash. <strong>Most users land 0-40%.</strong> Type your bonus amount, qualifier odds, and hedge price. Get the exact hedge stake that converts bonus credit to real, guaranteed cash.</p>
+</div>
+
   <div class="status-bar" id="statusBar">Enter your bonus details to calculate conversion rate</div>
 
   <div class="section">
