@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Percent Odds Calculator: Prediction Market Odds, Decoded | PROFITPATH Sports</title>
-<meta name="description" content="ProphetX, Kalshi, Polymarket — prediction markets show odds as percentages. Enter both sides of a market — get the real American odds for takers, plus the maker's odds and the stake behind every available amount. Free.">
+<title>Percent Odds Calculator: Prediction Market Odds | PROFITPATH Sports</title>
+<meta name="description" content="Prediction markets show prices as percentages. Enter both sides and get American odds for takers and makers, with fees applied. Free, no signup.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Percent Odds Calculator: Prediction Market Odds, Decoded | PROFITPATH Sports">
-<meta property="og:description" content="Translate prediction-market percent odds into American odds — taker view and maker view, including the stake behind every offer.">
+<meta property="og:title" content="Percent Odds Calculator: Prediction Market Odds | PROFITPATH Sports">
+<meta property="og:description" content="Prediction markets show prices as percentages. Enter both sides and get American odds for takers and makers, with fees applied. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://profitpathsports.com/percent-odds-calculator.html">
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Percent Odds Calculator: Prediction Market Odds, Decoded">
-<meta name="twitter:description" content="Translate prediction-market percent odds into American odds — taker view and maker view, including the stake behind every offer.">
+<meta name="twitter:title" content="Percent Odds Calculator: Prediction Market Odds">
+<meta name="twitter:description" content="Prediction markets show prices as percentages. Enter both sides and get American odds for takers and makers, with fees applied. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -495,6 +495,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -951,11 +953,11 @@
       <h1>Percent Odds Calculator</h1>
     </div>
     <p class="tagline">
-      <span>ProphetX, Kalshi, Polymarket — prediction markets show odds as percentages. Type in both sides of a market — get the <span class="mono">real American odds</span>, and see the maker behind every offer.</span>
+      <span>ProphetX, Kalshi, Polymarket: prediction markets show odds as percentages. Type in both sides of a market and get the <span class="mono">real American odds</span>, and see the maker behind every offer.</span>
     </p>
   </div>
 
-  <p class="tool-redirect">Just converting one number? The <a href="/odds_calculator.html"><strong>Odds Converter</strong></a> handles single odds in every format. This tool decodes a full exchange market — both sides, takers <strong>and</strong> makers.</p>
+  <p class="tool-redirect">Just converting one number? The <a href="/odds_calculator.html"><strong>Odds Converter</strong></a> handles single odds in every format. This tool decodes a full exchange market: both sides, takers <strong>and</strong> makers.</p>
 
   <div class="body">
 
@@ -963,29 +965,29 @@
       <div class="step-head">
         <span class="step-num">The Market</span>
         <span class="step-title">Enter both sides as the app shows them</span>
-        <span class="step-sub">Percentages straight off the screen. The available $ is optional — add it to see the stakes behind each offer.</span>
+        <span class="step-sub">Percentages straight off the screen. The available $ is optional. Add it to see the stakes behind each offer.</span>
       </div>
 
       <div class="inputs-grid cols-2x2">
         <div class="input-cell">
-          <label for="p1">Side 1 — percent</label>
+          <label for="p1">Side 1: percent</label>
           <input type="text" id="p1" inputmode="decimal" spellcheck="false" autocomplete="off" value="45.05">
         </div>
         <div class="input-cell">
-          <label for="a1">Side 1 — available ($, optional)</label>
+          <label for="a1">Side 1: available ($, optional)</label>
           <input type="text" id="a1" inputmode="decimal" spellcheck="false" autocomplete="off" value="67">
         </div>
         <div class="input-cell">
-          <label for="p2">Side 2 — percent</label>
+          <label for="p2">Side 2: percent</label>
           <input type="text" id="p2" inputmode="decimal" spellcheck="false" autocomplete="off" value="64.79">
         </div>
         <div class="input-cell">
-          <label for="a2">Side 2 — available ($, optional)</label>
+          <label for="a2">Side 2: available ($, optional)</label>
           <input type="text" id="a2" inputmode="decimal" spellcheck="false" autocomplete="off" value="96">
         </div>
       </div>
       <div class="input-hint">
-        Type it exactly as the app shows it — <b>45.05</b> means a 45.05% implied chance. One side on its own works too.
+        Type it exactly as the app shows it. <b>45.05</b> means a 45.05% implied chance. One side on its own works too.
       </div>
       <div class="status-banner neutral" id="statusBanner">Enter at least one side's percentage.</div>
       <div class="fee-grid">
@@ -1013,7 +1015,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Take or Make</span>
-          <span class="output-section-sub">the odds on what's available &mdash; and the maker behind it</span>
+          <span class="output-section-sub">the odds on what's available, and the maker behind it</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outcome-grid">
@@ -1052,7 +1054,7 @@
       <div class="step-head">
         <span class="step-num">Quick Converter</span>
         <span class="step-title">Percent &harr; American</span>
-        <span class="step-sub">Type in either box &mdash; the other converts instantly.</span>
+        <span class="step-sub">Type in either box. The other converts instantly.</span>
       </div>
       <div class="inputs-grid">
         <div class="input-cell">
@@ -1076,24 +1078,24 @@
       <details class="edu-pill">
         <summary>What does the percentage actually mean?</summary>
         <div class="edu-body">
-          <p>It's <strong>implied probability</strong> — the price of the bet expressed as a chance of winning. A side at <em>45.05%</em> costs you $45.05 of every $100 the ticket pays out, which is exactly <em>+122</em> in American odds.</p>
+          <p>It's <strong>implied probability</strong>: the price of the bet expressed as a chance of winning. A side at <em>45.05%</em> costs you $45.05 of every $100 the ticket pays out, which is exactly <em>+122</em> in American odds.</p>
           <ul>
-            <li><strong>Under 50%</strong> — underdog territory, plus odds. The lower the number, the bigger the payout.</li>
-            <li><strong>Over 50%</strong> — favorite territory, minus odds. The higher the number, the more you lay.</li>
+            <li><strong>Under 50%</strong>: underdog territory, plus odds. The lower the number, the bigger the payout.</li>
+            <li><strong>Over 50%</strong>: favorite territory, minus odds. The higher the number, the more you lay.</li>
             <li><strong>Decimal odds</strong> = 100 ÷ the percentage. 45.05% → 2.22.</li>
           </ul>
-          <p>Same math as our <a href="/learn-implied.html">Implied Probability lesson</a> — prediction markets just put it on the front of the ticket.</p>
+          <p>Same math as our <a href="/learn-implied.html">Implied Probability lesson</a>. Prediction markets just put it on the front of the ticket.</p>
         </div>
       </details>
       <details class="edu-pill">
         <summary>Why is the maker's stake different from the "available" amount?</summary>
         <div class="edu-body">
-          <p>The dollar amount the exchange shows is what <strong>you</strong> can bet. But this is an exchange — your winnings don't come from a book, they come from the <strong>maker's pocket</strong>. The maker's stake is exactly the amount you'd win.</p>
-          <p>Example: $67 available on a side at 45.05%. Take it all and you'd win $81.72 — so the maker had to post <em>$81.72</em> to create that $67 of availability. On favorite sides it flips: the maker risks <strong>less</strong> than what's showing, because you're the one laying the bigger number.</p>
+          <p>The dollar amount the exchange shows is what <strong>you</strong> can bet. But this is an exchange. Your winnings don't come from a book, they come from the <strong>maker's pocket</strong>. The maker's stake is exactly the amount you'd win.</p>
+          <p>Example: $67 available on a side at 45.05%. Take it all and you'd win $81.72, so the maker had to post <em>$81.72</em> to create that $67 of availability. On favorite sides it flips: the maker risks <strong>less</strong> than what's showing, because you're the one laying the bigger number.</p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>Make, don't take — the whole point of an exchange</summary>
+        <summary>Make, don't take: the whole point of an exchange</summary>
         <div class="edu-body">
           <p>The two sides of a percent market always add up to <strong>more than 100%</strong>. That gap is the hold. Takers pay it. Makers do not.</p>
           <p>Instead of tapping the price that's sitting there, post your own offer just inside the queue on the other side. You get the same bet at roughly the <strong>maker's odds shown in green</strong>. The hold between the two sides goes to whoever posts and waits.</p>
@@ -1225,7 +1227,7 @@
     const mp = 100 - p;                              // maker is the opposite side
     const win = a !== null ? a * mp / p : null;      // taker's win = the maker's stake
 
-    $('s' + n + 'Title').textContent = 'Side ' + n + ' — ' + p.toFixed(2) + '%' +
+    $('s' + n + 'Title').textContent = 'Side ' + n + ': ' + p.toFixed(2) + '%' +
       (a !== null ? ' · ' + fmtDollar(a) + ' available' : '');
 
     setVal('s' + n + 'TakeAm', amFromPct(p), 'hedge');
@@ -1244,7 +1246,7 @@
         '% to create the ' + fmtDollar(a) + ' available';
     } else {
       setVal('s' + n + 'MakeAm', amFromPct(mp) + ' (' + mp.toFixed(2) + '%)', 'profit');
-      $('s' + n + 'MakeSub').textContent = 'the other side of your bet — enter the available $ to size their stake';
+      $('s' + n + 'MakeSub').textContent = 'the other side of your bet. Enter the available $ to size their stake';
     }
   }
 
@@ -1266,10 +1268,10 @@
         setStatus('The two sides add to ' + (100 + hold).toFixed(2) + '%. That ' + hold.toFixed(2) +
           '-pt gap is the hold. Takers pay it. The makers in green do not.', 'neutral');
       } else if (hold >= -0.005) {
-        setStatus('A perfectly tight market — the two sides add to exactly 100%.', 'positive');
+        setStatus('A perfectly tight market. The two sides add to exactly 100%.', 'positive');
       } else {
         setStatus('These prices overlap by ' + Math.abs(hold).toFixed(2) +
-          ' pts — taking BOTH sides locks in a profit. Size it with the Arbitrage Calculator.', 'positive');
+          ' pts. Taking BOTH sides locks in a profit. Size it with the Arbitrage Calculator.', 'positive');
       }
     } else if (p1 !== null || p2 !== null) {
       setStatus('Side ' + (p1 !== null ? '1' : '2') + ' decoded. Add the other side to check the hold.', 'neutral');

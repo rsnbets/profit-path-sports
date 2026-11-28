@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚡ Parlay Calculator | PROFITPATH Sports</title>
-  <meta name="description" content="Parlay calculator — multiply odds across multiple legs, compute true EV, and see how parlays compare to single bets. Includes correlation warnings.">
+<title>Parlay Calculator | PROFITPATH Sports</title>
+  <meta name="description" content="Combine the odds across legs, see the payout and the true EV, and see how the vig compounds with every leg. Free, no signup.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="⚡ Parlay Calculator | PROFITPATH Sports">
-  <meta property="og:description" content="Multiply odds across legs. See true EV vs. single bets. Correlation flags included.">
+  <meta property="og:title" content="Parlay Calculator | PROFITPATH Sports">
+  <meta property="og:description" content="Combine the odds across legs, see the payout and the true EV, and see how the vig compounds with every leg. Free, no signup.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/parlay-calculator.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="⚡ Parlay Calculator | PROFITPATH Sports">
-  <meta name="twitter:description" content="Multiply odds across legs. See true EV vs. single bets. Correlation flags included.">
+  <meta name="twitter:title" content="Parlay Calculator">
+  <meta name="twitter:description" content="Combine the odds across legs, see the payout and the true EV, and see how the vig compounds with every leg. Free, no signup.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -539,7 +539,7 @@
 
 <div class="title-strip">
   <h1><span class="bolt">⚡</span> Parlay Calculator <span class="bolt">⚡</span></h1>
-  <p class="title-sub">Sportsbooks make most of their per-bet margin on parlays. <strong>This calc shows you why.</strong> Paste 2-10 legs, get combined odds and payout — and if you enter no-vig fair odds for each leg, the true EV after compounded vig.</p>
+  <p class="title-sub">Sportsbooks make most of their per-bet margin on parlays. <strong>This calc shows you why.</strong> Paste 2-10 legs, get combined odds and payout. If you enter no-vig fair odds for each leg, you also get the true EV after compounded vig.</p>
   <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
 </div>
 
@@ -581,8 +581,8 @@
   <div class="warn-inner">
     <div class="warn-mark">⚠</div>
     <div class="warn-body" id="warn-body">
-      <p><strong>Why parlays are usually a losing play.</strong> Every leg has the book's vig built in. When you parlay legs together, that vig <em>compounds multiplicatively</em> — a 4-leg parlay of −110/−110 lines has roughly 10% built-in book edge versus 4.76% on a single bet. The more legs you stack, the worse the math gets.</p>
-      <p>To make a parlay <em>actually +EV</em>, you need an edge on every single leg that beats the vig you're paying through them. One unsharp leg drags the whole ticket below break-even. That's why sharp bettors place straights, not parlays — except when correlation in same-game parlays creates a real mispricing the books haven't caught.</p>
+      <p><strong>Why parlays are usually a losing play.</strong> Every leg has the book's vig built in. When you parlay legs together, that vig <em>compounds multiplicatively</em>. A 4-leg parlay of −110/−110 lines has roughly 10% built-in book edge versus 4.76% on a single bet. The more legs you stack, the worse the math gets.</p>
+      <p>To make a parlay <em>actually +EV</em>, you need an edge on every single leg that beats the vig you're paying through them. One unsharp leg drags the whole ticket below break-even. That's why sharp bettors place straights, not parlays, except when correlation in same-game parlays creates a real mispricing the books haven't caught.</p>
       <p>Plug in <em>fair (no-vig) odds</em> for each leg above to see whether your specific parlay is +EV or just feels exciting.</p>
     </div>
   </div>
@@ -599,19 +599,19 @@
   <div class="how-to-eyebrow">How to use this</div>
   <h3>Calculate parlay odds and EV</h3>
   <ol class="how-to-steps">
-    <li>Enter the <strong>American odds</strong> for each leg in your parlay. The default is two legs at −110 — add or remove as needed (2-10 legs).</li>
+    <li>Enter the <strong>American odds</strong> for each leg in your parlay. The default is two legs at −110. Add or remove as needed (2-10 legs).</li>
     <li>Optionally enter <strong>fair (no-vig) odds</strong> for each leg. Without these, the calculator returns combined odds and payout but can't compute true EV.</li>
     <li>Set your <strong>stake</strong>. The stats row updates in real time: combined odds, implied probability, true probability, EV %, and the payout if all legs hit.</li>
     <li>Read the <strong>EV %</strong>: positive means the parlay clears the compounded vig (rare); negative means it doesn't (common).</li>
   </ol>
   <div class="how-to-note">
-    <strong>Why this version helps:</strong> Most parlay calculators just multiply odds and call it done. We surface the <em>compounded vig</em> via the implied-vs-true probability gap, so you can see — at a glance — how each added leg makes the math worse. The whole point of the tool is to talk you out of bad parlays as much as confirm good ones. <br><br>
+    <strong>Why this version helps:</strong> Most parlay calculators just multiply odds and call it done. We surface the <em>compounded vig</em> via the implied-vs-true probability gap, so you can see at a glance how each added leg makes the math worse. The whole point of the tool is to talk you out of bad parlays as much as confirm good ones. <br><br>
     <strong>Fair odds for each leg:</strong> use the <a href="devig_calculator.html" style="color:var(--blue);">Devig Calculator</a> to strip vig from each market individually, then plug each leg's no-vig price in here for true EV.
   </div>
 </div>
 
 <div class="disclaimer">
-  Parlay math assumes leg outcomes are independent — same-game parlays often have correlations that books price into the SGP odds. Use the SGP price the book gives you, not the multiplied straight-line odds.<br>
+  Parlay math assumes leg outcomes are independent. Same-game parlays often have correlations that books price into the SGP odds. Use the SGP price the book gives you, not the multiplied straight-line odds.<br>
   Profit Path Sports is an educational resource. Bet responsibly. 21+ where legal. 1-800-GAMBLER.<br>
   © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
 </div>

@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏈 NFL Streak Scanner 🏈</title>
-  <meta name="description" content="NFL streak scanner — anytime TDs, rushing and receiving yardage, receptions, passing props: the longest active streaks in football with this week's matchup beside every name. Free, no signup.">
+<title>NFL Streak Scanner | PROFITPATH Sports</title>
+  <meta name="description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🏈 NFL Streak Scanner 🏈">
-  <meta property="og:description" content="The longest active NFL prop streaks — TDs, rushing, receiving, passing — with this week's matchup beside every name.">
+  <meta property="og:title" content="NFL Streak Scanner | PROFITPATH Sports">
+  <meta property="og:description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/nfl-hot-streaks.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🏈 NFL Streak Scanner 🏈">
-  <meta name="twitter:description" content="The longest active NFL prop streaks, with this week's matchup beside every name.">
+  <meta name="twitter:title" content="NFL Streak Scanner">
+  <meta name="twitter:description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -290,8 +290,8 @@
 <div class="card">
   <div class="header">
     <div class="hero-eyebrow">NFL · Active Streaks · Stats First</div>
-    <div class="title">🏈 NFL Streak&nbsp;Scanner&nbsp;🏈</div>
-    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> — anytime TDs, rushing and receiving yardage, receptions, passing numbers — with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them.</p>
+    <h1 class="title" style="margin:0">🏈 NFL Streak&nbsp;Scanner&nbsp;🏈</h1>
+    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> (anytime TDs, rushing and receiving yardage, receptions, passing numbers) with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
   <div data-pps-gate data-tags="tool-user" data-source="nfl-hot-streaks"></div>
@@ -334,11 +334,11 @@
   <div class="how-to-eyebrow">Profit Path Sports</div>
   <h3>How to use the NFL streak scanner</h3>
   <ol class="how-to-steps">
-    <li><strong>Pick the prop</strong> — anytime TD, 50+ rushing, 4+ receptions, whatever you'd actually bet.</li>
-    <li><strong>Read the streak.</strong> Dots are his last 10 games: green cashed, red missed. A <em>carried</em> tag means part of the run dates to last season — real, but a different team context now.</li>
-    <li><strong>Yardage streaks only count usage games.</strong> A receiver's zero-carry week doesn't break (or pad) a rushing streak — games without that kind of usage are excluded on purpose.</li>
+    <li><strong>Pick the prop.</strong> Anytime TD, 50+ rushing, 4+ receptions, whatever you'd actually bet.</li>
+    <li><strong>Read the streak.</strong> Dots are his last 10 games: green cashed, red missed. A <em>carried</em> tag means part of the run dates to last season: real, but a different team context now.</li>
+    <li><strong>Yardage streaks only count usage games.</strong> A receiver's zero-carry week doesn't break (or pad) a rushing streak. Games without that kind of usage are excluded on purpose.</li>
     <li><strong>Rank by Last 3 / 5 / 10</strong> to catch the guy who's 4-of-5 but missed once and lost his "streak."</li>
-    <li><strong>Tap a player</strong> to open his full prop page — clear rates at any line, game chart, home/away splits.</li>
+    <li><strong>Tap a player</strong> to open his full prop page: clear rates at any line, game chart, home/away splits.</li>
   </ol>
   <div class="how-to-note">
     <em>Straight talk:</em> football is a 17-game sample sport. Every streak here is short by baseball standards, defenses change weekly, and the market knows the same run you do. Use the streak to find the player. The price decides whether it is worth a bet, and prices are part of Pro.
@@ -425,7 +425,7 @@ async function boot(){
     if(!r.ok) throw new Error('streaks '+r.status);
     DATA=await r.json();
   }catch(e){
-    status.textContent='Could not load streak data ('+e.message+') — try a refresh';
+    status.textContent='Could not load streak data ('+e.message+'). Try a refresh';
     status.className='status-bar err';
     return;
   }

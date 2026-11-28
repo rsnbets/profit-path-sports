@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Odds Converter: American · Decimal · Fractional · Implied % | PROFITPATH Sports</title>
-<meta name="description" content="Convert betting odds instantly between American, decimal, fractional, and implied probability. Edit any format — the other three update live. Free, no signup.">
+<title>Odds Converter: American, Decimal, Fractional, Implied % | PROFITPATH Sports</title>
+<meta name="description" content="Convert betting odds between American, decimal, fractional and implied probability. Edit any format and the other three update. Free, no signup.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Odds Converter: American · Decimal · Fractional · Implied % | PROFITPATH Sports">
-<meta property="og:description" content="American ↔ decimal ↔ fractional ↔ implied probability. Live, any direction. Free, no signup.">
+<meta property="og:title" content="Odds Converter: American, Decimal, Fractional, Implied % | PROFITPATH Sports">
+<meta property="og:description" content="Convert betting odds between American, decimal, fractional and implied probability. Edit any format and the other three update. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://profitpathsports.com/odds_calculator.html">
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Odds Converter: American · Decimal · Fractional · Implied %">
-<meta name="twitter:description" content="American ↔ decimal ↔ fractional ↔ implied probability. Live, any direction.">
+<meta name="twitter:title" content="Odds Converter: American, Decimal, Fractional, Implied %">
+<meta name="twitter:description" content="Convert betting odds between American, decimal, fractional and implied probability. Edit any format and the other three update. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -300,6 +300,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -794,7 +796,7 @@
       <h1>Odds Converter</h1>
     </div>
     <p class="tagline">
-      <span>Type in any box — the rest fill in instantly.</span>
+      <span>Type in any box. The rest fill in instantly.</span>
     </p>
   </div>
 
@@ -850,12 +852,12 @@
       <details class="edu-pill">
         <summary>What do −110 and +110 actually mean?</summary>
         <div class="edu-body">
-          <p>The same bet gets written four ways — <strong>−150</strong>, <strong>1.67</strong>, <strong>2/3</strong>, and <strong>60%</strong> all describe one price:</p>
+          <p>The same bet gets written four ways. <strong>−150</strong>, <strong>1.67</strong>, <strong>2/3</strong>, and <strong>60%</strong> all describe one price:</p>
           <ul>
-            <li><em>American</em> — the +/− number US books show. <strong>+150</strong>: a $100 bet profits $150. <strong>−150</strong>: risk $150 to profit $100.</li>
-            <li><em>Decimal</em> — total return per $1 staked, stake included. <strong>2.50</strong> returns $2.50 per $1.</li>
-            <li><em>Fractional</em> — profit-to-stake. <strong>3/2</strong> wins $3 for every $2 risked.</li>
-            <li><em>Implied %</em> — the win rate the price asks you to beat. The most useful of the four: devig, EV, and CLV all run on it.</li>
+            <li><em>American</em>: the +/− number US books show. <strong>+150</strong>: a $100 bet profits $150. <strong>−150</strong>: risk $150 to profit $100.</li>
+            <li><em>Decimal</em>: total return per $1 staked, stake included. <strong>2.50</strong> returns $2.50 per $1.</li>
+            <li><em>Fractional</em>: profit-to-stake. <strong>3/2</strong> wins $3 for every $2 risked.</li>
+            <li><em>Implied %</em>: the win rate the price asks you to beat. The most useful of the four: devig, EV, and CLV all run on it.</li>
           </ul>
           <p>Want it to fully click? <a href="/learn-odds.html">Reading the Odds (5 min) →</a></p>
         </div>
@@ -863,7 +865,7 @@
       <details class="edu-pill">
         <summary>Why the implied % isn't the real win chance</summary>
         <div class="edu-body">
-          <p>Every sportsbook quietly adds a fee to its odds — the <strong>vig</strong> — which makes the implied percentage read a little higher than the truth. Treat it as a <strong>starting point, not the final answer</strong>. The lesson <a href="/learn-vig.html">The Vig</a> explains it in plain English; the <a href="/devig_calculator.html">Devig Calculator</a> strips the fee out and shows the real number.</p>
+          <p>Every sportsbook quietly adds a fee to its odds, the <strong>vig</strong>, which makes the implied percentage read a little higher than the truth. Treat it as a <strong>starting point, not the final answer</strong>. The lesson <a href="/learn-vig.html">The Vig</a> explains it in plain English; the <a href="/devig_calculator.html">Devig Calculator</a> strips the fee out and shows the real number.</p>
         </div>
       </details>
     </div>
@@ -883,7 +885,7 @@
         </a>
         <a class="next-step lesson" href="/learn-odds.html">
           <div class="ns-title">▸ New to odds?</div>
-          <div class="ns-tool">Reading the Odds — 5 min</div>
+          <div class="ns-tool">Reading the Odds · 5 min</div>
         </a>
       </div>
     </div>

@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kelly Calculator: Optimal Bet Sizing | PROFITPATH Sports</title>
-<meta name="description" content="Kelly criterion calculator — find the stake that grows your bankroll fastest without blowing it up. Full, three-quarter, half, and quarter Kelly. Free, no signup.">
+<title>Kelly Calculator: Bet Sizing | PROFITPATH Sports</title>
+<meta name="description" content="Find the stake the Kelly criterion gives for your edge and bankroll. Full, three-quarter, half and quarter Kelly side by side. Free, no signup.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Kelly Calculator: Optimal Bet Sizing | PROFITPATH Sports">
-<meta property="og:description" content="The stake that grows your bankroll fastest without going broke. Full and fractional Kelly. Free, no signup.">
+<meta property="og:title" content="Kelly Calculator: Bet Sizing | PROFITPATH Sports">
+<meta property="og:description" content="Find the stake the Kelly criterion gives for your edge and bankroll. Full, three-quarter, half and quarter Kelly side by side. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://profitpathsports.com/kelly-calculator.html">
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kelly Calculator: Optimal Bet Sizing">
-<meta name="twitter:description" content="The stake that grows your bankroll fastest without going broke. Full and fractional Kelly.">
+<meta name="twitter:title" content="Kelly Calculator: Bet Sizing">
+<meta name="twitter:description" content="Find the stake the Kelly criterion gives for your edge and bankroll. Full, three-quarter, half and quarter Kelly side by side. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -406,6 +406,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -748,15 +750,15 @@
       <h1>Kelly Calculator</h1>
     </div>
     <p class="tagline">
-      <span>The right bet size grows your bankroll fastest — without blowing it up.</span>
+      <span>The right bet size grows your bankroll fastest without blowing it up.</span>
       <span class="mono">Edge + odds + bankroll → the Kelly-optimal stake.</span>
-      <span>Full, three-quarter, half, or quarter Kelly — pick the variance you can live with.</span>
+      <span>Full, three-quarter, half, or quarter Kelly. Pick the variance you can live with.</span>
     </p>
   </div>
 
   <div class="plain-intro">
     <span class="plain-intro-label">In plain English</span>
-    <p>Bet too little on a good bet and you barely grow. Bet too much and one bad run wipes you out. This tool does the math on <strong>how much to put down</strong> — big enough to grow your money, small enough to survive the losing streaks.</p>
+    <p>Bet too little on a good bet and you barely grow. Bet too much and one bad run wipes you out. This tool does the math on <strong>how much to put down</strong>: big enough to grow your money, small enough to survive the losing streaks.</p>
   </div>
 
   <div class="body">
@@ -786,12 +788,12 @@
           <input type="text" id="odds" inputmode="text" spellcheck="false" autocomplete="off" value="+150">
         </div>
         <div class="input-cell">
-          <label for="dynamicInput" id="dynamicLabel">Edge — EV %</label>
+          <label for="dynamicInput" id="dynamicLabel">Edge (EV %)</label>
           <input type="text" id="dynamicInput" inputmode="decimal" spellcheck="false" autocomplete="off" value="3.0">
         </div>
       </div>
       <div class="input-hint" id="inputHint">
-        Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b> — the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b> — one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.
+        Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.
       </div>
 
       <div class="output-section">
@@ -809,7 +811,7 @@
           </div>
         </div>
         <div class="frac-explain" id="fracExplain">
-          <strong>Half Kelly</strong> — the working-pro default. About 75% of full Kelly's growth rate with roughly half the swings.
+          <strong>Half Kelly</strong>: the working-pro default. About 75% of full Kelly's growth rate with roughly half the swings.
         </div>
       </div>
 
@@ -845,9 +847,9 @@
       </div>
 
       <div class="key-note">
-        <div class="key-note-head">★ Key Point — Full Kelly Lies to You</div>
+        <div class="key-note-head">★ Key Point: Full Kelly Lies to You</div>
         <div class="key-note-body">
-          The Kelly formula assumes your win probability is <strong>exact</strong>. It isn't — it's an estimate. Bet <strong>full Kelly</strong> on an estimate that's even a little too high and you're badly over-betting, which drains a bankroll <strong>even when the edge is real</strong>. That's why serious bettors use <strong>half or quarter Kelly</strong> — the haircut buys a margin for the error in your own number. When in doubt, bet less. New here? The lesson <a href="/learn-kelly.html">Kelly Criterion</a> walks through it.
+          The Kelly formula assumes your win probability is <strong>exact</strong>. It isn't. It's an estimate. Bet <strong>full Kelly</strong> on an estimate that's even a little too high and you're badly over-betting, which drains a bankroll <strong>even when the edge is real</strong>. That's why serious bettors use <strong>half or quarter Kelly</strong>. The haircut buys a margin for the error in your own number. When in doubt, bet less. New here? The lesson <a href="/learn-kelly.html">Kelly Criterion</a> walks through it.
         </div>
       </div>
 
@@ -858,25 +860,25 @@
     <details class="how-to" id="howto">
       <summary>How to use this</summary>
       <div class="how-to-body">
-        <p><strong>What it does.</strong> Takes your edge and bankroll and returns the stake that grows your money the fastest over the long run — the Kelly-optimal bet — then lets you dial it down to a safer fraction.</p>
+        <p><strong>What it does.</strong> Takes your edge and bankroll and returns the stake that grows your money the fastest over the long run (the Kelly-optimal bet), then lets you dial it down to a safer fraction.</p>
 
         <p><strong>How to use it.</strong></p>
         <ul>
-          <li>Pick an <em>input mode</em>. <em>Edge (EV %)</em> — paste the EV% straight from the <a href="/ev-calculator.html">EV Calculator</a>. <em>Win probability</em> — enter your estimated true (no-vig) win rate instead; <a href="/devig_calculator.html">devig</a> a market if you need it.</li>
+          <li>Pick an <em>input mode</em>. <em>Edge (EV %)</em>: paste the EV% straight from the <a href="/ev-calculator.html">EV Calculator</a>. <em>Win probability</em>: enter your estimated true (no-vig) win rate instead; <a href="/devig_calculator.html">devig</a> a market if you need it.</li>
           <li>Enter your <em>bankroll</em> and the <em>odds</em> you can bet (American or decimal).</li>
           <li>Pick a <em>Kelly fraction</em>. Half is the default and the right starting point for most bettors.</li>
-          <li>Read the <em>Recommended Stake</em> — and never bet more than the Full-Kelly Reference.</li>
+          <li>Read the <em>Recommended Stake</em>, and never bet more than the Full-Kelly Reference.</li>
         </ul>
 
         <p><strong>The fractions.</strong></p>
         <ul>
-          <li><em>Quarter</em> — conservative. ~44% of full Kelly's growth, but far smoother — the most survivable through cold streaks.</li>
-          <li><em>Half</em> — the working-pro default. ~75% of full Kelly's growth with roughly half the swings.</li>
-          <li><em>Three-Quarter</em> — aggressive. High growth, deep drawdowns.</li>
-          <li><em>Full</em> — theoretically optimal growth, but only if your win probability is exactly right. It never is.</li>
+          <li><em>Quarter</em>: conservative. ~44% of full Kelly's growth, but far smoother. The most survivable through cold streaks.</li>
+          <li><em>Half</em>: the working-pro default. ~75% of full Kelly's growth with roughly half the swings.</li>
+          <li><em>Three-Quarter</em>: aggressive. High growth, deep drawdowns.</li>
+          <li><em>Full</em>: theoretically optimal growth, but only if your win probability is exactly right. It never is.</li>
         </ul>
 
-        <p><strong>Garbage in, garbage out.</strong> Kelly sizing is only as good as the edge you feed it — and an over-stated edge tells you to bet too much. Get your edge from a sharp, devigged market, not a soft book. Want devig, EV, and Kelly in one pass? Use <a href="/bet-x-ray.html">Bet X-Ray</a>.</p>
+        <p><strong>Garbage in, garbage out.</strong> Kelly sizing is only as good as the edge you feed it, and an over-stated edge tells you to bet too much. Get your edge from a sharp, devigged market, not a soft book. Want devig, EV, and Kelly in one pass? Use <a href="/bet-x-ray.html">Bet X-Ray</a>.</p>
       </div>
     </details>
 
@@ -907,10 +909,10 @@
 
   const FRAC_LABEL = { '0.25': 'quarter', '0.5': 'half', '0.75': 'three-quarter', '1': 'full' };
   const FRAC_EXPLAIN = {
-    '0.25': '<strong>Quarter Kelly</strong> — conservative. About 44% of full Kelly’s growth rate but far smoother; the most survivable through cold streaks.',
-    '0.5':  '<strong>Half Kelly</strong> — the working-pro default. About 75% of full Kelly’s growth rate with roughly half the swings.',
-    '0.75': '<strong>Three-Quarter Kelly</strong> — aggressive. Higher growth, but expect deep drawdowns.',
-    '1':    '<strong>Full Kelly</strong> — theoretically optimal growth, but only if your win probability is exactly right. It never is — extreme variance, and effectively over-betting on any estimated edge.'
+    '0.25': '<strong>Quarter Kelly</strong>: conservative. About 44% of full Kelly’s growth rate but far smoother; the most survivable through cold streaks.',
+    '0.5':  '<strong>Half Kelly</strong>: the working-pro default. About 75% of full Kelly’s growth rate with roughly half the swings.',
+    '0.75': '<strong>Three-Quarter Kelly</strong>: aggressive. Higher growth, but expect deep drawdowns.',
+    '1':    '<strong>Full Kelly</strong>: theoretically optimal growth, but only if your win probability is exactly right. It never is. That means extreme variance, and effectively over-betting on any estimated edge.'
   };
 
   // ─── Parsers ───
@@ -968,7 +970,7 @@
       if (p <= 0 || p >= 1) {
         dynEl.classList.add('invalid');
         [edgeOutEl, betSizeEl, betPctEl, fullKellyOutEl].forEach(el => setVal(el, '—', 'empty'));
-        setStatus('That EV % is impossible at these odds — check your inputs.', 'negative');
+        setStatus('That EV % is impossible at these odds. Check your inputs.', 'negative');
         return;
       }
       dynEl.classList.remove('invalid');
@@ -992,7 +994,7 @@
       setVal(betPctEl, '0.00%');
       setVal(fullKellyOutEl, '0.00%', 'empty');
       kellyTypeSubEl.textContent = 'no bet recommended';
-      setStatus('Negative edge — do not bet.', 'negative');
+      setStatus('Negative edge. Do not bet.', 'negative');
       return;
     }
 
@@ -1004,11 +1006,11 @@
 
     const pct = (adj * 100).toFixed(2);
     if (edge > 0.05) {
-      setStatus('Strong edge — bet ' + pct + '% of bankroll.', 'positive');
+      setStatus('Strong edge. Bet ' + pct + '% of bankroll.', 'positive');
     } else if (edge > 0.02) {
-      setStatus('Solid edge — bet ' + pct + '% of bankroll.', 'positive');
+      setStatus('Solid edge. Bet ' + pct + '% of bankroll.', 'positive');
     } else {
-      setStatus('Thin edge — bet ' + pct + '% of bankroll, only if you trust your number.', 'neutral');
+      setStatus('Thin edge. Bet ' + pct + '% of bankroll, only if you trust your number.', 'neutral');
     }
   }
 
@@ -1020,13 +1022,13 @@
     btn.classList.add('active');
     mode = btn.dataset.mode;
     if (mode === 'ev') {
-      dynLabelEl.textContent = 'Edge — EV %';
+      dynLabelEl.textContent = 'Edge (EV %)';
       dynEl.value = '3.0';
-      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b> — the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b> — one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.';
+      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.';
     } else {
       dynLabelEl.textContent = 'Win probability %';
       dynEl.value = '45';
-      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b> — the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b> — one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Use your true, no-vig win rate — <a href="/devig_calculator.html">devig</a> a market if needed.';
+      inputHintEl.innerHTML = 'Odds accept <b><a class="gloss" href="/learn-odds.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (+150) or <b><a class="gloss" href="/learn-odds.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Read the odds-formats lesson →</span></span></a></b> (2.50). Use your true, no-vig win rate. <a href="/devig_calculator.html">Devig</a> a market if needed.';
     }
     calc();
   });

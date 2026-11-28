@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arbitrage Calculator: Stakes for Both Sides | PROFITPATH Sports</title>
-<meta name="description" content="Arbitrage calculator — find guaranteed-profit pairs between two books with opposite sides. Enter both odds, get the exact stake split and locked-in return. Free, no signup.">
+<meta name="description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Arbitrage Calculator: Stakes for Both Sides | PROFITPATH Sports">
-<meta property="og:description" content="Find guaranteed-profit pairs between books — instant stake sizing and locked-in return. Free, no signup.">
+<meta property="og:description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arbitrage Calculator: Stakes for Both Sides">
-<meta name="twitter:description" content="Find guaranteed-profit pairs between books — instant stake sizing and locked-in return.">
+<meta name="twitter:description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -410,6 +410,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -826,7 +828,7 @@
       <h1>Arbitrage Calculator</h1>
     </div>
     <p class="tagline">
-      <span>Two books disagree hard enough — bet both sides and profit no matter who wins.</span>
+      <span>When two books disagree hard enough, bet both sides and profit no matter who wins.</span>
     </p>
   </div>
 
@@ -851,7 +853,7 @@
         </div>
       </div>
       <div class="input-hint">
-        American (−650) or decimal (1.15) — auto-detected. An arb exists when the two implied percentages add up to <b>under 100%</b>.
+        American (−650) or decimal (1.15), auto-detected. An arb exists when the two implied percentages add up to <b>under 100%</b>.
       </div>
 
       <div class="status-banner neutral" id="statusBanner">Enter odds for both sides to check for an arb.</div>
@@ -859,7 +861,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Optimal Split</span>
-          <span class="output-section-sub">exact stakes — equal profit either way</span>
+          <span class="output-section-sub">exact stakes, equal profit either way</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-4">
@@ -885,7 +887,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Rounded</span>
-          <span class="output-section-sub">whole-dollar stakes — easier to place fast</span>
+          <span class="output-section-sub">whole-dollar stakes, easier to place fast</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-4">
@@ -915,7 +917,7 @@
       <div class="step-head">
         <span class="step-num">Counter</span>
         <span class="step-title">Already placed one side?</span>
-        <span class="step-sub">Bet one side already? Enter it — get the exact stake to lock the other.</span>
+        <span class="step-sub">Bet one side already? Enter it and get the exact stake to lock the other.</span>
       </div>
 
       <div class="sub-toolbar">
@@ -968,22 +970,22 @@
       <details class="edu-pill">
         <summary>What is arbitrage, in plain English?</summary>
         <div class="edu-body">
-          <p>Two sportsbooks priced the <strong>same game</strong> so far apart that the two sides' implied win chances add up to <em>less than 100%</em>. Bet both sides — one at each book — and you profit <strong>no matter who wins</strong>. This tool splits your stake so the profit lands equal either way.</p>
+          <p>Two sportsbooks priced the <strong>same game</strong> so far apart that the two sides' implied win chances add up to <em>less than 100%</em>. Bet both sides, one at each book, and you profit <strong>no matter who wins</strong>. This tool splits your stake so the profit lands equal either way.</p>
           <p>Speed matters: the arb has to be <strong>live when both bets land</strong>. If one line moves before you click the second, the lock is gone. Full story: <a href="/learn-arbitrage.html">Arbitrage (5 min) →</a></p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>The catch — arbing gets you limited</summary>
+        <summary>The catch: arbing gets you limited</summary>
         <div class="edu-body">
-          <p>An arb is real, guaranteed money — but it's also the <strong>fastest way to get your account limited</strong>. Books profile hard for it: both sides of a market, odd stake sizes, action only when there's an edge. They spot the pattern and cut your max bet to pocket change.</p>
-          <p>So <strong>vary your stakes, skip the thinnest arbs, and don't hammer the same book</strong> — a limited account can't make +EV bets later, either.</p>
+          <p>An arb is real, guaranteed money, but it's also the <strong>fastest way to get your account limited</strong>. Books profile hard for it: both sides of a market, odd stake sizes, action only when there's an edge. They spot the pattern and cut your max bet to pocket change.</p>
+          <p>So <strong>vary your stakes, skip the thinnest arbs, and don't hammer the same book</strong>. A limited account can't make +EV bets later, either.</p>
         </div>
       </details>
       <details class="edu-pill">
         <summary>Why show rounded stakes?</summary>
         <div class="edu-body">
-          <p>Most arb calculators hand you stakes like <em>$34.27 / $65.73</em> — fine on paper, awkward at the betslip and a flashing "I'm an arber" signal to the book. The <strong>Rounded</strong> row gives whole-dollar stakes that place faster and look like normal bets, at the cost of a few cents of guaranteed profit.</p>
-          <p>Already got one side down? Use the <strong>second panel</strong> — enter your existing stake and it returns the exact counter-bet to lock the other side.</p>
+          <p>Most arb calculators hand you stakes like <em>$34.27 / $65.73</em>. Fine on paper, but awkward at the betslip and a flashing "I'm an arber" signal to the book. The <strong>Rounded</strong> row gives whole-dollar stakes that place faster and look like normal bets, at the cost of a few cents of guaranteed profit.</p>
+          <p>Already got one side down? Use the <strong>second panel</strong>. Enter your existing stake and it returns the exact counter-bet to lock the other side.</p>
         </div>
       </details>
     </div>
@@ -1003,7 +1005,7 @@
         </a>
         <a class="next-step lesson" href="/learn-arbitrage.html">
           <div class="ns-title">▸ New to arbing?</div>
-          <div class="ns-tool">Arbitrage — 5 min</div>
+          <div class="ns-tool">Arbitrage · 5 min</div>
         </a>
       </div>
     </div>
@@ -1090,9 +1092,9 @@
     const isArb = margin < 1;
 
     if (isArb) {
-      setStatus('Arb found — ' + ((1 / margin - 1) * 100).toFixed(2) + '% guaranteed return on total stake.', 'positive');
+      setStatus('Arb found: ' + ((1 / margin - 1) * 100).toFixed(2) + '% guaranteed return on total stake.', 'positive');
     } else {
-      setStatus('No arb — the two prices carry ' + ((margin - 1) * 100).toFixed(2) + '% combined overround. Betting both sides loses.', 'negative');
+      setStatus('No arb. The two prices carry ' + ((margin - 1) * 100).toFixed(2) + '% combined overround. Betting both sides loses.', 'negative');
     }
 
     if (total === null || total <= 0) {

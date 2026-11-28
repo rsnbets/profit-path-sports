@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏀 NBA Prop Slate</title>
-  <meta name="description" content="Every prop on every NBA game tonight: hit rates over L5 / L10 / L20 / season against the live line, matchup rank by position and the injury designation, by market. Playoffs on or off. Free, no signup.">
+<title>NBA Prop Slate | PROFITPATH Sports</title>
+  <meta name="description" content="Every prop on every NBA game tonight: hit rates over recent games and the season, matchup rank by position and injury status. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🏀 NBA Prop Slate">
-  <meta property="og:description" content="Open a game, see every player prop with hit rates, live lines, matchup rank and injury status.">
+  <meta property="og:title" content="NBA Prop Slate | PROFITPATH Sports">
+  <meta property="og:description" content="Every prop on every NBA game tonight: hit rates over recent games and the season, matchup rank by position and injury status. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/nba-slate.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🏀 NBA Prop Slate">
-  <meta name="twitter:description" content="Open a game, see every player prop with hit rates, live lines, matchup rank and injury status.">
+  <meta name="twitter:title" content="NBA Prop Slate">
+  <meta name="twitter:description" content="Every prop on every NBA game tonight: hit rates over recent games and the season, matchup rank by position and injury status. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -444,7 +444,7 @@
     </div>
     <div class="p-hero hero-center">
       <div class="p-id">
-        <div class="p-title">NBA Prop Slate</div>
+        <h1 class="p-title" style="margin:0">NBA Prop Slate</h1>
         <div class="p-meta">Every prop on every game: <strong>how often he's cleared his number</strong> over L5 / L10 / L20 / season, his last game, the matchup by position, and the injury designation.</div>
       </div>
     </div>
@@ -633,7 +633,7 @@ function showGraded(on){
   document.getElementById('slateView').style.display=on?'none':'';
   document.getElementById('gradedSec').style.display=on?'':'none';
   const u=new URL(location.href); if(on) u.searchParams.set('view','graded'); else u.searchParams.delete('view'); history.replaceState({},'',u.pathname+(u.search||''));
-  document.title=on?'🏀 NBA Props — Graded':'🏀 NBA Prop Slate';
+  document.title=(on?'NBA Props, Graded':'NBA Prop Slate')+' | PROFITPATH Sports';
   if(on) window.scrollTo(0,0);
 }
 const fmtNight=ds=>{ const [Y,M,D]=ds.split('-').map(Number); return new Date(Y,M-1,D,12).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); };

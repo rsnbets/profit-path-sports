@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Consensus Devig Calculator | Profit Path Sports</title>
-<meta name="description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
+<title>Consensus Devig Calculator | PROFITPATH Sports</title>
+<meta name="description" content="Enter odds from several sportsbooks and get one consensus fair price: power de-vig per book, then the weighted median across books. Free, no signup.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Consensus Devig Calculator | Profit Path Sports">
-  <meta property="og:description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
+  <meta property="og:title" content="Consensus Devig Calculator | PROFITPATH Sports">
+  <meta property="og:description" content="Enter odds from several sportsbooks and get one consensus fair price: power de-vig per book, then the weighted median across books. Free, no signup.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/consensus-calculator.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Consensus Devig Calculator | Profit Path Sports">
-  <meta name="twitter:description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
+  <meta name="twitter:title" content="Consensus Devig Calculator">
+  <meta name="twitter:description" content="Enter odds from several sportsbooks and get one consensus fair price: power de-vig per book, then the weighted median across books. Free, no signup.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f1c'/%3E%3Cpolyline points='5,24 12,16 16,19 22,9 27,5' fill='none' stroke='%234ade80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -625,7 +625,7 @@
           <button class="pill" data-method="additive">Additive</button>
         </div>
         <div class="market-label" style="flex:1; min-width: 220px;">
-          <input type="text" id="marketLabel" placeholder="Market label (optional) — e.g. Aaron Judge Over 0.5 hits">
+          <input type="text" id="marketLabel" placeholder="Market label (optional), e.g. Aaron Judge Over 0.5 hits">
         </div>
       </div>
       <div class="method-help" id="methodHelp">
@@ -687,33 +687,33 @@
         <ul>
           <li>Type the sportsbook name in the first column.</li>
           <li>Enter the American odds for both sides (e.g. <em>−110</em> and <em>−110</em>, or <em>+135</em> and <em>−165</em>).</li>
-          <li>Set the <strong>weight</strong> — how much that book contributes to the consensus. Sharper books get higher weights; recreational books lower.</li>
+          <li>Set the <strong>weight</strong>: how much that book contributes to the consensus. Sharper books get higher weights; recreational books lower.</li>
           <li>Add as many books as you want. Remove any with the × button.</li>
         </ul>
 
         <p><strong>Suggested weights.</strong></p>
         <ul>
-          <li><em>5</em> — Pinnacle, Circa (the sharp benchmarks).</li>
-          <li><em>3</em> — Bet365, FanDuel, DraftKings (high-volume, generally tight).</li>
-          <li><em>2</em> — BetMGM, Caesars, ESPN BET (mainstream US books).</li>
-          <li><em>1</em> — Hard Rock, Fanatics, smaller regionals (looser pricing).</li>
+          <li><em>5</em>: Pinnacle, Circa (the sharp benchmarks).</li>
+          <li><em>3</em>: Bet365, FanDuel, DraftKings (high-volume, generally tight).</li>
+          <li><em>2</em>: BetMGM, Caesars, ESPN BET (mainstream US books).</li>
+          <li><em>1</em>: Hard Rock, Fanatics, smaller regionals (looser pricing).</li>
         </ul>
-        <p>If you don't have Pinnacle or Circa available, use what you have — the consensus is still useful, just less authoritative.</p>
+        <p>If you don't have Pinnacle or Circa available, use what you have. The consensus is still useful, just less authoritative.</p>
 
         <p><strong>Devig method.</strong></p>
         <ul>
           <li><strong>Power</strong> (default): solves for an exponent that pulls both sides down until they sum to exactly 100%. The method every PPS tool uses.</li>
           <li><strong>Proportional</strong>: divides each side's implied probability by the sum of both sides. The most common method on other sites.</li>
-          <li><strong>Additive</strong> — splits the total vig equally between both sides. A simpler approach, useful for symmetric markets like spreads. Slightly different result on lopsided markets.</li>
+          <li><strong>Additive</strong>: splits the total vig equally between both sides. A simpler approach, useful for symmetric markets like spreads. Slightly different result on lopsided markets.</li>
         </ul>
 
-        <p><strong>What to do with the output.</strong> The consensus price is your "fair" benchmark. Any book pricing the same outcome at a worse implied probability is <strong>−EV</strong>. Any book pricing it at a better implied probability is <strong>+EV</strong> — that's the bet. Plug both into the <a href="/ev-calculator.html">EV calculator</a> to size it.</p>
+        <p><strong>What to do with the output.</strong> The consensus price is your "fair" benchmark. Any book pricing the same outcome at a worse implied probability is <strong>−EV</strong>. Any book pricing it at a better implied probability is <strong>+EV</strong>. That's the bet. Plug both into the <a href="/ev-calculator.html">EV calculator</a> to size it.</p>
 
         <p><strong>Caveats.</strong></p>
         <ul>
           <li>Garbage in, garbage out. If you weight a soft book the same as Pinnacle, your consensus drifts toward that book's bias.</li>
           <li>Use the same point in time. Stale prices from one book pollute the consensus.</li>
-          <li>This is for 2-way markets. 3-way markets (with draw, e.g. soccer) need different math — coming later.</li>
+          <li>This is for 2-way markets. 3-way markets (with draw, e.g. soccer) need different math. Coming later.</li>
         </ul>
       </div>
     </details>
@@ -971,7 +971,7 @@
   const methodHelpText = {
     power: '<strong>Power</strong>: solves for an exponent that pulls both sides down until they sum to exactly 100%. The method every PPS tool uses. It handles lopsided markets better than the others. Pick this by default.',
     multiplicative: '<strong>Proportional</strong>: splits vig by each side\'s share of total implied probability. The most common method on other sites. Use it to match their number.',
-    additive: '<strong>Additive</strong> — splits the total vig evenly between both sides (each side loses half the vig). Best for symmetric markets like spreads. Gives slightly different results on lopsided odds.'
+    additive: '<strong>Additive</strong>: splits the total vig evenly between both sides (each side loses half the vig). Best for symmetric markets like spreads. Gives slightly different results on lopsided odds.'
   };
   document.getElementById('methodGroup').addEventListener('click', (e) => {
     if (e.target.classList.contains('pill')) {

@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏀 NBA Prop Finder</title>
-  <meta name="description" content="Search any NBA player and get every prop that matters: clear rates at any line over season/L20/L10/L5 and vs tonight\'s opponent, game-by-game charts, splits, matchup rank and injury status. Free, no signup.">
+<title>NBA Prop Finder | PROFITPATH Sports</title>
+  <meta name="description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🏀 NBA Prop Finder">
-  <meta property="og:description" content="Any NBA player, every prop: clear rates, charts, splits, matchup, tonight's game.">
+  <meta property="og:title" content="NBA Prop Finder | PROFITPATH Sports">
+  <meta property="og:description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/nba-player.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🏀 NBA Prop Finder">
-  <meta name="twitter:description" content="Any NBA player, every prop: clear rates, charts, splits, matchup, tonight's game.">
+  <meta name="twitter:title" content="NBA Prop Finder">
+  <meta name="twitter:description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -476,7 +476,7 @@
 <div class="card" id="landingCard" style="display:none;">
   <div class="header">
     <div class="hero-eyebrow">NBA · Every Rostered Player · Every Prop</div>
-    <div class="title">🏀 NBA Prop&nbsp;Finder&nbsp;🏀</div>
+    <h1 class="title" style="margin:0">🏀 NBA Prop&nbsp;Finder&nbsp;🏀</h1>
     <p class="title-sub">Type any NBA player. Get <strong>every prop that matters on him</strong>: how often he clears any line over the <strong>season, last 20/10/5</strong> and <strong>against tonight's opponent</strong>, his game-by-game chart, home/away splits, what the opponent allows to his position, and the injury designation. Playoff games can be switched in or out. The posted line sits right next to the history.</p>
   </div>
   <div data-gated class="section">
@@ -765,7 +765,7 @@ async function loadPlayer(id){
     status.textContent='No data for that player id ('+e.message+')';
     return;
   }
-  document.title='🏀 '+SHARD.name+' — NBA Prop Finder';
+  document.title=SHARD.name+': NBA Prop Finder | PROFITPATH Sports';
   COMBO=[]; SGPIN=''; GAMESEL=null;
   const hs=document.getElementById('headshot');
   hs.style.visibility='visible'; hs.src=SHARD.headshot||'';

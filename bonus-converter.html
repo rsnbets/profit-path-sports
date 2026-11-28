@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚡ Bonus Bet Converter</title>
-  <meta name="description" content="Bonus bet converter — calculate the exact hedge that locks in maximum cash value from any sportsbook bonus bet credit. Free, no signup.">
+<title>Bonus Bet Converter | PROFITPATH Sports</title>
+  <meta name="description" content="Work out the hedge that turns a sportsbook bonus bet into cash, and what percent of the bonus you keep. Free, no signup.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="⚡ Bonus Bet Converter">
-  <meta property="og:description" content="Convert sportsbook bonus bets to maximum cash with the right hedge.">
+  <meta property="og:title" content="Bonus Bet Converter | PROFITPATH Sports">
+  <meta property="og:description" content="Work out the hedge that turns a sportsbook bonus bet into cash, and what percent of the bonus you keep. Free, no signup.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/bonus-converter.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="⚡ Bonus Bet Converter">
-  <meta name="twitter:description" content="Convert sportsbook bonus bets to maximum cash with the right hedge.">
+  <meta name="twitter:title" content="Bonus Bet Converter">
+  <meta name="twitter:description" content="Work out the hedge that turns a sportsbook bonus bet into cash, and what percent of the bonus you keep. Free, no signup.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -225,8 +225,8 @@
 
 <div class="card">
   <div class="header">
-    <div class="title">⚡ Bonus Bet Converter ⚡</div>
-    <p class="title-sub">A clean welcome-offer conversion lands 70-80% of face value as withdrawable cash. <strong>Most users land 0-40%.</strong> Type your bonus amount, qualifier odds, and hedge price — get the exact hedge stake that converts bonus credit to real, guaranteed cash.</p>
+    <h1 class="title" style="margin:0">⚡ Bonus Bet Converter ⚡</h1>
+    <p class="title-sub">A clean welcome-offer conversion lands 70-80% of face value as withdrawable cash. <strong>Most users land 0-40%.</strong> Type your bonus amount, qualifier odds, and hedge price. Get the exact hedge stake that converts bonus credit to real, guaranteed cash.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
   <div class="status-bar" id="statusBar">Enter your bonus details to calculate conversion rate</div>
@@ -311,13 +311,13 @@
   <h3>Convert bonus bets to cash</h3>
   <ol class="how-to-steps">
     <li>Enter your <strong>bonus bet amount</strong> (e.g. $200).</li>
-    <li>Enter the <strong>long-odds line</strong> you'll bet the bonus on at Book A — typically <strong>+300 or longer</strong>, since long odds maximize conversion.</li>
-    <li>Enter the <strong>hedge line</strong> at Book B — the favorite at the matching odds (e.g. −300 to −400 if the bonus is on +400).</li>
+    <li>Enter the <strong>long-odds line</strong> you'll bet the bonus on at Book A, typically <strong>+300 or longer</strong>, since long odds maximize conversion.</li>
+    <li>Enter the <strong>hedge line</strong> at Book B: the favorite at the matching odds (e.g. −300 to −400 if the bonus is on +400).</li>
     <li>Read your <strong>hedge stake</strong> and the <strong>net profit</strong> locked in regardless of which side wins.</li>
   </ol>
   <div class="how-to-note">
     <strong>Why this version helps:</strong> We show both the <em>exact</em> hedge stake and a <em>rounded-to-the-nearest-dollar</em> version, since real-world stakes are easier to place. We also show profit on both outcomes side-by-side so you can sanity-check the lock before placing the bets. <br><br>
-    <strong>Pro tip:</strong> hedge on a sharp book or peer-to-peer exchange (ProphetX) for tightest pricing — and to avoid being flagged for matched-betting at recreational books.
+    <strong>Pro tip:</strong> hedge on a sharp book or peer-to-peer exchange (ProphetX) for tightest pricing, and to avoid being flagged for matched-betting at recreational books.
   </div>
 </div>
 
@@ -369,8 +369,8 @@
     document.getElementById('rRate').style.color   = rc(rRate);
 
     const bar=document.getElementById('statusBar');
-    const label=eRate>=0.7?'🔥  Excellent (≥70%)':eRate>=0.6?'✅  Good (60–70%)':'⚠️  Low (<60%) — not worth converting';
-    bar.textContent=label+' — '+fpc(eRate)+' of '+fm(amt)+' bonus = '+fm(eNet)+' guaranteed';
+    const label=eRate>=0.7?'🔥  Excellent (≥70%)':eRate>=0.6?'✅  Good (60-70%)':'⚠️  Low (<60%), not worth converting';
+    bar.textContent=label+'. '+fpc(eRate)+' of '+fm(amt)+' bonus = '+fm(eNet)+' guaranteed';
     bar.style.color=eRate>=0.7?'var(--green)':eRate>=0.6?'var(--gold)':'var(--red)';
     bar.style.background=eRate>=0.7?'#0d2317':eRate>=0.6?'#1f1a0d':'#2d0f0f';
 

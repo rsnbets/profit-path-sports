@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Middle Calculator: Win Both Sides | PROFITPATH Sports</title>
-<meta name="description" content="Middle calculator — bet both sides of a market at different numbers and see the worst case, the best case if the middle hits, and the break-even probability that tells you if it's +EV. Free.">
+<meta name="description" content="Bet both sides at different numbers. See the worst case, the payout if the middle hits and the break-even probability. Free, no signup.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Middle Calculator: Win Both Sides | PROFITPATH Sports">
-<meta property="og:description" content="Bet both sides at different numbers — worst case, best case, and the break-even hit rate. Free, no signup.">
+<meta property="og:description" content="Bet both sides at different numbers. See the worst case, the payout if the middle hits and the break-even probability. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Middle Calculator: Win Both Sides">
-<meta name="twitter:description" content="Bet both sides at different numbers — worst case, best case, and the break-even hit rate.">
+<meta name="twitter:description" content="Bet both sides at different numbers. See the worst case, the payout if the middle hits and the break-even probability. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -484,6 +484,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -900,7 +902,7 @@
       <h1>Middle Calculator</h1>
     </div>
     <p class="tagline">
-      <span>Bet both sides of a gap — if the result lands between the numbers, both tickets cash.</span>
+      <span>Bet both sides of a gap. If the result lands between the numbers, both tickets cash.</span>
     </p>
   </div>
 
@@ -910,7 +912,7 @@
       <div class="sub-toolbar">
         <span class="sub-label">Side B sizing</span>
         <div class="pill-group" id="sizeGroup">
-          <button class="pill active" data-size="auto">Auto — equal worst case</button>
+          <button class="pill active" data-size="auto">Auto: equal worst case</button>
           <button class="pill" data-size="manual">Manual</button>
         </div>
       </div>
@@ -943,7 +945,7 @@
         </div>
       </div>
       <div class="input-hint">
-        American (−110) or decimal (1.91) — auto-detected. <b>Auto</b> sizes Side B so the loss is equal whichever side misses the middle.
+        American (−110) or decimal (1.91), auto-detected. <b>Auto</b> sizes Side B so the loss is equal whichever side misses the middle.
       </div>
 
       <div class="status-banner neutral" id="statusBanner">Enter both sides to size the middle.</div>
@@ -967,7 +969,7 @@
           <div class="out-box">
             <div class="out-label">Best Case</div>
             <div class="out-value pos empty" id="oBest">—</div>
-            <div class="out-sub" id="oBestSub">middle hits — both cash</div>
+            <div class="out-sub" id="oBestSub">middle hits, both cash</div>
           </div>
           <div class="out-box">
             <div class="out-label">Risk : Reward</div>
@@ -1018,7 +1020,7 @@
           </div>
         </div>
         <div class="input-hint" style="margin-top:8px;">
-          How often the result actually lands in the gap. Don't guess — back it out of a sharp book's price on that exact range.
+          How often the result actually lands in the gap. Don't guess. Back it out of a sharp book's price on that exact range.
         </div>
         <div class="outputs-grid cols-3" style="margin-top:16px;">
           <div class="out-box">
@@ -1049,22 +1051,22 @@
       <details class="edu-pill">
         <summary>What is a middle, in plain English?</summary>
         <div class="edu-body">
-          <p>Two books disagree on the number for the same market. You bet the <strong>over at the lower number</strong> and the <strong>under at the higher number</strong> — far enough apart that the result can land <em>between</em> them. If it does, <strong>both tickets cash</strong>. If it misses, you only lose the juice on the losing side.</p>
-          <p>Example: Over <strong>47.5</strong> at one book, Under <strong>50.5</strong> at another — a final total of 48, 49, or 50 wins both. Full story: <a href="/learn-middles.html">the middles deep dive →</a></p>
+          <p>Two books disagree on the number for the same market. You bet the <strong>over at the lower number</strong> and the <strong>under at the higher number</strong>, far enough apart that the result can land <em>between</em> them. If it does, <strong>both tickets cash</strong>. If it misses, you only lose the juice on the losing side.</p>
+          <p>Example: Over <strong>47.5</strong> at one book, Under <strong>50.5</strong> at another. A final total of 48, 49, or 50 wins both. Full story: <a href="/learn-middles.html">the middles deep dive →</a></p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>The catch — most middles are −EV</summary>
+        <summary>The catch: most middles are −EV</summary>
         <div class="edu-body">
-          <p>A middle <em>feels</em> free — you only drop a little juice when it misses. But it misses <strong>most of the time</strong>, and that juice adds up. The bet is only +EV if the gap lands often enough to clear the <strong>break-even hit rate</strong> the calculator shows.</p>
-          <p>Realistic numbers are low: even a real 3-point NFL total middle around the closing line only lands maybe <strong>6–9%</strong> of the time, and clustered or narrow middles are far thinner. If your honest hit-rate estimate doesn't beat break-even — or you can't estimate it — you're gambling, not middling.</p>
+          <p>A middle <em>feels</em> free. You only drop a little juice when it misses. But it misses <strong>most of the time</strong>, and that juice adds up. The bet is only +EV if the gap lands often enough to clear the <strong>break-even hit rate</strong> the calculator shows.</p>
+          <p>Realistic numbers are low: even a real 3-point NFL total middle around the closing line only lands maybe <strong>6 to 9%</strong> of the time, and clustered or narrow middles are far thinner. If your honest hit-rate estimate doesn't beat break-even, or you can't estimate it, you're gambling, not middling.</p>
         </div>
       </details>
       <details class="edu-pill">
         <summary>Where does the middle-hit probability come from?</summary>
         <div class="edu-body">
-          <p><strong>Don't guess.</strong> Back the number out of a sharp book's price on that exact result range — never your gut. Wide gaps created by a <em>real line move</em> are where genuine middles live; the same gap width on clustered distributions (spreads, low-scoring sports, quarter totals) is far thinner.</p>
-          <p>One more thing: betting both sides of markets is a pattern books profile for — see the <a href="/arb-calculator.html">Arbitrage Calculator</a>'s note on staying under the radar.</p>
+          <p><strong>Don't guess.</strong> Back the number out of a sharp book's price on that exact result range, never your gut. Wide gaps created by a <em>real line move</em> are where genuine middles live; the same gap width on clustered distributions (spreads, low-scoring sports, quarter totals) is far thinner.</p>
+          <p>One more thing: betting both sides of markets is a pattern books profile for. See the <a href="/arb-calculator.html">Arbitrage Calculator</a>'s note on staying under the radar.</p>
         </div>
       </details>
     </div>
@@ -1084,7 +1086,7 @@
         </a>
         <a class="next-step lesson" href="/learn-middles.html">
           <div class="ns-title">▸ New to middles?</div>
-          <div class="ns-tool">Middles Deep Dive — 7 min</div>
+          <div class="ns-tool">Middles Deep Dive · 7 min</div>
         </a>
       </div>
     </div>
@@ -1213,7 +1215,7 @@
 
     // ─── status banner ───
     if (worst >= -0.005) {
-      setStatus('Risk-free middle — you cannot lose, and you win both if the result lands in the gap.', 'positive');
+      setStatus('Risk-free middle. You cannot lose, and you win both if the result lands in the gap.', 'positive');
     } else {
       setStatus('Worst case ' + fmtSigned(worst) + ' if the result misses the gap · ' + fmtSigned(netMiddle) + ' if it lands inside.', 'neutral');
     }
