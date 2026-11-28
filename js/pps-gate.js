@@ -4,7 +4,8 @@
    1. Tool gate. A page marks its data area with [data-gated] and carries
         <div data-pps-gate data-tags="tool-user" data-source="nfl-player"></div>
       Until the reader gives an email the data area is hidden and the card
-      shows. One email unlocks every tool page (shared storage key).
+      shows. One email unlocks every tool page (shared storage key). A signup
+      on any other form on the site unlocks the tools too.
    2. Plain form. A coming-soon page carries
         <div data-pps-form data-tags="lane-march" data-source="pro"></div>
       Nothing to unlock; success says "You're on the list."
@@ -116,7 +117,7 @@
       if (!validEmail(v)) { msg.textContent = 'That email does not look right.'; return; }
       btn.disabled = true; msg.textContent = 'Sending...';
       send(v, tags, source, hp.value).then(function (res) {
-        if (res && res.ok) { markSigned(); onOK(msg, form); return; }
+        if (res && res.ok) { markSigned(); remember(); root.classList.remove('pps-gated'); onOK(msg, form); return; }
         if (res && res.error === 'not_configured') { onOK(msg, form, true); return; }
         btn.disabled = false;
         msg.textContent = res && res.error === 'slow_down' ? 'Too many tries. Wait a minute and try again.' : 'Something went wrong. Try again.';
