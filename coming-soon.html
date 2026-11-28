@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coming Soon | PROFITPATH Sports</title>
-<meta name="description" content="What Profit Path Sports is building next: the Exchange Board, the Exchange Guide and lessons, Pro, and more calculators.">
+<meta name="description" content="What Profit Path Sports is building next: the Profit Path lessons, the EV Board, Pro and more.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coming Soon | PROFITPATH Sports">
-<meta property="og:description" content="What Profit Path Sports is building next: the Exchange Board, the Exchange Guide and lessons, Pro, and more calculators.">
+<meta property="og:description" content="What Profit Path Sports is building next: the Profit Path lessons, the EV Board, Pro and more.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Coming Soon">
-<meta name="twitter:description" content="What Profit Path Sports is building next: the Exchange Board, the Exchange Guide and lessons, Pro, and more calculators.">
+<meta name="twitter:description" content="What Profit Path Sports is building next: the Profit Path lessons, the EV Board, Pro and more.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -90,6 +90,9 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 /* ── Coming-soon page pieces ── */
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .cards .bcard{min-height:0}
+.cards.cards-1{grid-template-columns:minmax(0,640px);justify-content:center}
+.cards.cards-1 .bc-name{font-size:21px}
+.cards.cards-1 .bc-desc{font-size:14.5px}
 .lead{font-size:16px;line-height:1.6;color:var(--text);max-width:62ch;margin:0 auto;text-align:center}
 .bc-list{margin:0;padding-left:18px;font:400 13px/1.6 var(--data);color:var(--muted)}
 /* Signup slot. Empty on purpose: the signup session drops the form in here. */
@@ -197,42 +200,42 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 
   <div>
     <h1>Coming <span>soon</span></h1>
-    <p class="tagline">What is being built next, and where to sign up to hear when it opens.</p>
+    <p class="tagline">The Profit Path lessons come first. Then the EV Board, and more after that.</p>
   </div>
 
-  <div class="grid-label">Sign up to hear when these open</div>
-  <div class="cards">
-    <a class="bcard" href="/exchange-board.html">
-      <div class="bc-top"><span class="sport">Exchanges</span><span class="pill planned">Coming soon</span></div>
-      <div class="bc-name">Exchange Board</div>
-      <div class="bc-desc">A new tool for bettors who use exchanges. Details when it opens.</div>
-      <div class="bc-foot"><span class="cta">Sign up to hear when it opens →</span></div>
-    </a>
+  <div class="grid-label">Up first</div>
+  <div class="cards cards-1">
     <a class="bcard" href="/learn.html">
       <div class="bc-top"><span class="sport">Lessons</span><span class="pill planned">Coming soon</span></div>
-      <div class="bc-name">The Exchange Guide and the Path lessons</div>
-      <div class="bc-desc">How betting exchanges work, and betting math from the start. The glossary is open now.</div>
-      <div class="bc-foot"><span class="cta">See what is coming and sign up →</span></div>
+      <div class="bc-name">The Profit Path lessons</div>
+      <div class="bc-desc">Betting math from the start, in order: reading odds, implied probability, the vig, expected value, bet sizing and closing line value. Each lesson pairs with a free calculator, so you learn it and use it in the same sitting.</div>
+      <div class="bc-foot"><span class="cta">See the lessons and sign up →</span></div>
     </a>
+  </div>
+
+  <div class="grid-label">Then</div>
+  <div class="cards cards-1">
     <a class="bcard" href="/pro.html">
       <div class="bc-top"><span class="sport">Pro</span><span class="pill planned">Coming soon</span></div>
-      <div class="bc-name">Pro</div>
-      <div class="bc-desc">The tools on this site are free now. Pro opens with baseball.</div>
+      <div class="bc-name">EV Board</div>
+      <div class="bc-desc">Prices across books against the de-vigged fair price, for every sport in season. Odds are part of Pro.</div>
       <div class="bc-foot"><span class="cta">Join the founding list →</span></div>
     </a>
   </div>
 
-  <div class="grid-label">With Pro</div>
+  <div class="grid-label">Also coming</div>
   <div class="cards">
+    <a class="bcard" href="/pro.html">
+      <div class="bc-top"><span class="sport">Pro</span><span class="pill planned">Coming soon</span></div>
+      <div class="bc-name">Pro</div>
+      <div class="bc-desc">The tools on this site are free now. Pro adds prices to them and opens with baseball.</div>
+      <div class="bc-foot"><span class="cta">Join the founding list →</span></div>
+    </a>
     <div class="bcard soon">
-      <div class="bc-top"><span class="sport">All sports</span><span class="pill planned">Coming soon</span></div>
-      <div class="bc-name">EV Board</div>
-      <div class="bc-desc">Prices across books against the de-vigged fair price. Odds are part of Pro.</div>
+      <div class="bc-top"><span class="sport">MLB</span><span class="pill planned">In season</span></div>
+      <div class="bc-name">Baseball tools</div>
+      <div class="bc-desc">Player Prop Finder, Hot Streak Scanner and Starting Pitcher Board, when the season starts.</div>
     </div>
-  </div>
-
-  <div class="grid-label">Calculators in the works</div>
-  <div class="cards">
     <div class="bcard soon">
       <div class="bc-top"><span class="sport">Calculator</span><span class="pill planned">Coming soon</span></div>
       <div class="bc-name">Bet Tracker</div>
@@ -243,15 +246,12 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
       <div class="bc-name">DFS Slip Checker</div>
       <div class="bc-desc">Check a pick'em slip against its break-even bar.</div>
     </div>
-  </div>
-
-  <div class="grid-label">Back in season</div>
-  <div class="cards">
-    <div class="bcard soon">
-      <div class="bc-top"><span class="sport">MLB</span><span class="pill planned">March</span></div>
-      <div class="bc-name">Baseball boards</div>
-      <div class="bc-desc">Player Prop Finder, Hot Streak Scanner and the Starting Pitcher Board return in March.</div>
-    </div>
+    <a class="bcard" href="/exchange-board.html">
+      <div class="bc-top"><span class="sport">Exchanges</span><span class="pill planned">Coming soon</span></div>
+      <div class="bc-name">Exchange Board</div>
+      <div class="bc-desc">A new tool for bettors who use exchanges. Details when it opens.</div>
+      <div class="bc-foot"><span class="cta">Sign up to hear when it opens →</span></div>
+    </a>
   </div>
 
   <p class="foot">Everything that works today is on the <a href="/tools.html">Tools</a> and <a href="/calculators.html">Calculators</a> pages.</p>
