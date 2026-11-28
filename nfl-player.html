@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex" data-docile-noindex="1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏈 NFL Prop Finder</title>
   <meta name="description" content="Search any NFL skill player and get every prop that matters — clear rates at any line over season/L10/L5/L3 and vs this week's opponent, game-by-game charts, and home/away splits. Free, no signup.">
@@ -155,6 +154,7 @@
   .ln.sel .ln-line { color:var(--green); }
   .ln-odds { font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--text);margin-top:2px; }
   .ln-fair { font-family:'DM Mono',monospace;font-size:10px;color:var(--cyan); }
+  .mb-wrap { display:none !important; }   /* free site: no prices, so no book picker */
   /* Pro odds lock */
   .odds-lock { display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;background:var(--inset);
     border:1px solid var(--green-border);border-radius:10px;padding:0.85rem 1.1rem;margin:0.4rem 0; }
@@ -374,197 +374,36 @@
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bonus-finder.html">Bonus Finder</a>
-        <a class="pps-nav-link" href="/hot-streaks.html">Hot Streaks</a>
-        <a class="pps-nav-link" href="/starting-pitchers.html">Starting Pitchers</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-          <a href="/starting-pitchers.html">Starting Pitcher Board</a>
-          <a href="/player.html">Player Prop Finder</a>
-          <a href="/nfl-hot-streaks.html">NFL Streak Scanner</a>
-          <a href="/nfl-player.html">NFL Prop Finder</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -572,20 +411,35 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -609,7 +463,7 @@
   <div class="header">
     <div class="hero-eyebrow">NFL · Every Skill Player · Every Prop</div>
     <div class="title">🏈 NFL Prop&nbsp;Finder&nbsp;🏈</div>
-    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong> — how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. Live lines, alt ladders and vig-free fair prices from every book sit right next to the history.</p>
+    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong> — how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
   </div>
   <div class="section">
     <div class="search-wrap big">
@@ -672,7 +526,7 @@
     <div class="mu-line" id="matchupLine" style="display:none"></div>
     <div id="linesBox"></div>
     <div class="ln-note" id="lnNote">Live lines load with the player.</div>
-    <div class="det-note">Lines from NFL_EV (every US book + Novig/ProphetX, live quotes only). The highlighted line is the market's main number; tap any alt line to price it. Fair = power de-vig per two-sided book, median across books.</div>
+    <div class="det-note">The highlighted line is the market's main number. Tap any other posted line to see how often he clears it. Prices are part of Pro.</div>
   </div>
 
   <div class="section">
@@ -698,7 +552,7 @@
       <div class="cb-badge">SGP X-Ray</div>
       <h3 class="cb-title">Same-Game Combo</h3>
       <div class="cb-rule"></div>
-      <p class="cb-lede">Two props on one player are <strong>not</strong> independent — 100 yards and 8 catches happen in the same kind of game. Pick his legs below and we count the games where <strong>all of them actually landed</strong>, then show what your book's parlay price is really charging for that correlation.</p>
+      <p class="cb-lede">Two props on one player are <strong>not</strong> independent — 100 yards and 8 catches happen in the same kind of game. Pick his legs below and we count the games where <strong>all of them actually landed</strong>.</p>
     </div>
     <div id="comboBox"></div>
   </div>
@@ -715,12 +569,12 @@
     <li><strong>Read the matchup and the report.</strong> The matchup line is what this week&rsquo;s opponent has allowed per game to his position, ranked against all 32 (green = soft). The badge on his name is the official injury report; questionable players are the ones JD skips.</li>
     <li><strong>Read the clear rates.</strong> L10/L5/L3 show form; "vs" his upcoming opponent shows the head-to-head — with the sample printed on it, because two meetings is trivia, not a trend.</li>
     <li><strong>Flip Over/Under</strong> — every panel follows the side you're actually betting.</li>
-    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of his props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than multiplying the prices — paste your book's parlay price to see how much of that correlation it's keeping.</li>
+    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of his props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than treating them as separate bets.</li>
     <li><strong>Mind the season boundary.</strong> Until 2026 weeks pile up, most of what you're reading is 2025 — same player, new defensive coordinators everywhere.</li>
   </ol>
   <div class="lock-in">
     <span class="lock-lbl">🔒 Lock this in</span>
-    Stats are snapshotted daily from official league data; lines refresh four times a day on game days. <strong>History finds the spot, the price makes the bet</strong> — and the fair price tells you whether the book is charging for it.
+    Stats are snapshotted daily from official league data; lines refresh four times a day on game days. <strong>History finds the spot.</strong> The price decides whether it is worth a bet, and prices are part of Pro.
   </div>
 </div>
 
@@ -747,6 +601,7 @@ async function loadSide(){
   if(MU===null){ try{ const r=await fetch('/data/nfl/matchups.json?_='+Math.floor(Date.now()/3600000),{cache:'no-store'}); MU=r.ok?await r.json():false; }catch(e){ MU=false; } }
   if(INJ===null){ try{ const r=await fetch('/data/nfl/injuries.json?_='+Math.floor(Date.now()/3600000),{cache:'no-store'}); INJ=r.ok?await r.json():false; }catch(e){ INJ=false; } }
 }
+const FREE_NO_ODDS=true;   // free site shows the line, never a price (Rob, 2026-11-28). Pro sets this false.
 const ODDS_URL='https://nfl-ev-sigma.vercel.app/props.json';
 let ODDS=null,ODDS_IDX=null,LAD=null;   // feed, name index, current player's ladders
 let MYBOOKS=new Set(); try{ MYBOOKS=new Set(JSON.parse(localStorage.getItem('ppz_mybooks')||'[]')); }catch(e){}
@@ -989,6 +844,7 @@ function lineCard(){
   const mine=p?(SIDE?p.bestUnder:p.bestOver):null; const fair=p&&p.fairOver!=null?(SIDE?1-p.fairOver:p.fairOver):null;
   const ev=(fair!=null&&mine)?fair*toDec(mine[1])-1:null; const ml=mainLine(lad,MKT[PROP.key]);
   const cls=ev==null?'off':ev>0?'soft':ev<-0.04?'tough':'mid';
+  if(FREE_NO_ODDS) return '<div class="mu-card off"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div><div class="mu-big">'+sideTxt+'</div><div class="mu-sub">'+(p?'posted at '+p.n+' book'+(p.n===1?'':'s'):'no book posts this number')+'</div></div>';
   return '<div class="mu-card '+cls+'"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div>'
     +'<div class="mu-big">'+sideTxt+(mine?' <span class="mu-odds">'+fmtOdds(mine[1])+'</span>':'')+'</div>'
     +'<div class="mu-sub">'+(mine?'best at <strong>'+esc(bookName(mine[0]))+'</strong>':'no book quotes this side')+(fair!=null?' · fair <strong>'+fromProb(fair)+'</strong>':'')+(ev!=null?' · EV <strong class="'+(ev>0?'ev-pos':'ev-neg')+'">'+(ev>0?'+':'')+(100*ev).toFixed(1)+'%</strong>':'')+'</div></div>';
@@ -1013,7 +869,7 @@ function renderMatchup(){
       cards+='<div class="mu-card '+hc+'"><div class="mu-k">vs defenses like '+esc(g.opp)+' <span class="mu-tag">'+esc(tw.tier)+'</span></div>'
         +'<div class="mu-big">'+(cr?cr.hits+'<span class="mu-of">/'+cr.n+'</span>':'—')+'</div>'
         +'<div class="mu-sub">'+(cr?(SIDE?'stayed under ':'cleared ')+(SIDE?'U':'O')+LINE+(avg!=null?' · avg <strong>'+avg.toFixed(1)+'</strong>':'')+(cr.n<3?' · tiny sample':''):'no games vs this tier')+'</div></div>'; }
-    foot='<div class="mu-foot">Rank 1 = allows the least this season. "Like '+esc(g.opp)+'" = defenses in the same tier (top-8 / mid / bottom-8); 2025 games use last season\'s final ranks. Fair = vig-free price from the two-sided books.</div>';
+    foot='<div class="mu-foot">Rank 1 = allows the least this season. "Like '+esc(g.opp)+'" = defenses in the same tier (top-8 / mid / bottom-8); 2025 games use last season\'s final ranks.</div>';
   }
   el.style.display='grid'; el.innerHTML=cards+foot;
 }
@@ -1076,8 +932,8 @@ function renderCombo(){
         +'<td><strong>'+esc(l.label)+'</strong>'+(off?' <span class="cb-offtag">no book posts this number</span>':'')+'</td>'
         +'<td class="r"><button type="button" class="cb-side" data-k="'+l.key+'">'+(l.side?'Under':'Over')+'</button></td>'
         +'<td class="r cb-step"><button type="button" class="cb-m" data-k="'+l.key+'"'+(atLo?' disabled':'')+'>\u2212</button><span class="mono">'+l.line+'</span><button type="button" class="cb-p" data-k="'+l.key+'"'+(atHi?' disabled':'')+'>+</button></td>'
-        +'<td class="r mono">'+(b?fmtOdds(b[1]):'\u2014')+'</td>'
-        +'<td class="r mono thin">'+(f!=null?fromProb(f)+' <span class="cb-pc">'+Math.round(100*f)+'%</span>':'\u2014')+'</td>'
+        +(FREE_NO_ODDS?'':'<td class="r mono">'+(b?fmtOdds(b[1]):'\u2014')+'</td>')
+        +(FREE_NO_ODDS?'':'<td class="r mono thin">'+(f!=null?fromProb(f)+' <span class="cb-pc">'+Math.round(100*f)+'%</span>':'\u2014')+'</td>')
         +'<td class="r mono">'+(one?one.hits+'/'+one.n:'\u2014')+'</td></tr>';
     }).join('');
     const fairs=COMBO.map(legFair), haveAll=fairs.every(f=>f!=null);
@@ -1088,20 +944,20 @@ function renderCombo(){
     const evEmp=(sgpP!=null&&jAll&&jAll.p!=null)?(jAll.p*toDec(SGPIN)-1):null;
     const evInd=(sgpP!=null&&indep!=null)?(indep*toDec(SGPIN)-1):null;
     const n=jAll?jAll.n:0, small=n<12;
-    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th><th class="r">Best</th><th class="r">Fair</th><th class="r" title="his games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
+    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th>'+(FREE_NO_ODDS?'':'<th class="r">Best</th><th class="r">Fair</th>')+'<th class="r" title="his games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
       +'<div class="cb-grid">'
-      +'<div class="cb-card"><div class="cb-k">If the legs were independent</div><div class="cb-v">'+(indep!=null?fromProb(indep)+' <span class="cb-pc">'+(100*indep).toFixed(1)+'%</span>':'\u2014')+'</div><div class="cb-s">'+(indep!=null?'multiply the fair prices — what a parlay of different games would pay':'one leg has no two-sided price at its line — the games count below still works')+'</div></div>'
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">If the legs were independent</div><div class="cb-v">'+(indep!=null?fromProb(indep)+' <span class="cb-pc">'+(100*indep).toFixed(1)+'%</span>':'\u2014')+'</div><div class="cb-s">'+(indep!=null?'multiply the fair prices — what a parlay of different games would pay':'one leg has no two-sided price at its line — the games count below still works')+'</div></div>')
       +'<div class="cb-card hit"><div class="cb-k">His games where all '+COMBO.length+' landed</div><div class="cb-v">'+(jAll&&jAll.p!=null?jAll.hits+'<span class="cb-of">/'+jAll.n+'</span> <span class="cb-pc">'+(100*jAll.p).toFixed(0)+'%</span>':'\u2014')+'</div><div class="cb-s">L10 '+(j10?j10.hits+'/'+j10.n:'\u2014')+' \u00b7 '+IDX.season+' '+(jCur?jCur.hits+'/'+jCur.n:'\u2014')+(small?' \u00b7 <span class="cb-warn">small sample</span>':'')+'</div></div>'
-      +'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together — the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other — worth LESS than the multiplication':'roughly independent in his games')+'</div></div>'
-      +'<div class="cb-card"><div class="cb-k">Fair price from his games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if his rate is the truth</div></div>'
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together — the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other — worth LESS than the multiplication':'roughly independent in his games')+'</div></div>')
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Fair price from his games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if his rate is the truth</div></div>')
       +'</div>'
-      +'<div class="cb-sgp"><label>Book\'s SGP price <input type="text" id="sgpIn" value="'+esc(SGPIN)+'" placeholder="+450" inputmode="text" size="7"></label>'
+      +(FREE_NO_ODDS?'':'<div class="cb-sgp"><label>Book\'s SGP price <input type="text" id="sgpIn" value="'+esc(SGPIN)+'" placeholder="+450" inputmode="text" size="7"></label>'
       +(sgpP!=null?'<span class="cb-sgpout">pays '+fmtOdds(SGPIN)+' \u00b7 implies <strong>'+(100*sgpP).toFixed(1)+'%</strong>'
         +(jAll&&jAll.p!=null?' \u00b7 vs his <strong>'+(100*jAll.p).toFixed(0)+'%</strong> \u2192 EV <strong class="'+(evEmp>0?'ev-pos':'ev-neg')+'">'+(evEmp>0?'+':'')+(100*evEmp).toFixed(1)+'%</strong>':'')
         +(evInd!=null?' <span class="thin">(against the independent price: '+(evInd>0?'+':'')+(100*evInd).toFixed(1)+'%)</span>':'')+'</span>'
-        :'<span class="cb-sgpout thin">paste the parlay price your book shows to see what it is really charging</span>')+'</div>'
+        :'<span class="cb-sgpout thin">paste the parlay price your book shows to see what it is really charging</span>')+'</div>')
       +'<div class="cb-foot">Counted over '+n+' of his games ('+IDX.prevSeason+' plus '+IDX.season+'), graded at the lines above. '
-      +'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>his games</em> and what the book implies is that cut. '
+      +(FREE_NO_ODDS?'':'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>his games</em> and what the book implies is that cut. ')
       +(small?'With '+n+' games this is a hint, not a hit rate — two or three games either way swings it double digits.':'')+'</div>';
   }
   box.innerHTML='<div class="cb-picker">'+picker+'</div>'+body;
@@ -1149,10 +1005,11 @@ function renderLines(){
   const ml=mainLine(lad,MKT[PROP.key]);
   const strip=keys.map(k=>{ const p=priceAt(lad,k); const b=SIDE?p.bestUnder:p.bestOver; if(!b) return '';
     return '<button type="button" class="ln'+(k===LINE?' sel':'')+(k===ml?' main':'')+'" data-l="'+k+'" title="'+esc(bookName(b[0]))+' · '+p.n+' book'+(p.n===1?'':'s')+'">'
-      +'<div class="ln-l">'+(SIDE?'U':'O')+k+'</div><div class="ln-odds">'+fmtOdds(b[1])+'</div></button>'; }).join('');
+      +'<div class="ln-l">'+(SIDE?'U':'O')+k+'</div>'+(FREE_NO_ODDS?'':'<div class="ln-odds">'+fmtOdds(b[1])+'</div>')+'</button>'; }).join('');
   const p=priceAt(lad,LINE);
   let price='';
-  if(p){
+  if(FREE_NO_ODDS){ price=''; }
+  else if(p){
     const mine=SIDE?p.bestUnder:p.bestOver, other=SIDE?p.bestOver:p.bestUnder;
     const fair=p.fairOver!=null?(SIDE?1-p.fairOver:p.fairOver):null;
     const ev=(fair!=null&&mine)?fair*toDec(mine[1])-1:null;
@@ -1305,5 +1162,9 @@ async function boot(){
 boot();
 </script>
 
+<div class="pps-footer">
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+  <div class="pps-footer-note">Stats from nflverse. Lines from the PPS NFL odds feed.</div>
+</div>
 </body>
 </html>

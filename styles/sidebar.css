@@ -199,3 +199,43 @@ body.pps-sidebar-open .pps-sidebar-toggle { left: 258px !important; }
   color: var(--pps-sb-green) !important;
   font-weight: 600 !important;
 }
+
+/* ───── Six-item nav: tags and the disabled Log in ───── */
+.pps-nav-group .pps-nav-group-label { padding: 12px 10px 4px 24px !important; margin-top: 0 !important; }
+.pps-sidebar .nav-soon {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  padding: 2px 7px !important;
+}
+.pps-sidebar .nav-ext {
+  font-size: 10px !important;
+  color: var(--pps-sb-dim) !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+}
+/* Log in is a dead link until the board gate ships. */
+.pps-nav-link.nav-disabled, .pps-nav-link.nav-disabled:hover {
+  color: var(--pps-sb-dim) !important;
+  background: none !important;
+  border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+  margin-top: 8px !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* Tools not finished yet: listed, no link. */
+.pps-nav-link.nav-off, .pps-nav-link.nav-off:hover {
+  color: var(--pps-sb-dim) !important;
+  background: none !important;
+  cursor: default !important;
+}
+/* Drawer is narrow: the tag reads "soon" so item names stay on one line. */
+.pps-sidebar .nav-soon .ns-long { display: none !important; }
+.pps-sidebar .pps-nav-link { white-space: nowrap !important; }
+.pps-sidebar .pps-nav-link .nav-ext { white-space: nowrap !important; }
+.pps-sidebar .pps-nav-link[target="_blank"] { white-space: normal !important; }

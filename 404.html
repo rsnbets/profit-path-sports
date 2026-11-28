@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Off the Board | Profit Path Sports</title>
+  <title>404: Off the Board | Profit Path Sports</title>
   <meta name="description" content="That page didn't land. Find your way back to the tools and lessons that did.">
   <meta name="robots" content="noindex,nofollow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="404 — Off the Board | Profit Path Sports">
+  <meta property="og:title" content="404: Off the Board | Profit Path Sports">
   <meta property="og:description" content="That page didn't land. Find your way back to the tools and lessons that did.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -188,8 +188,95 @@
     .footer-note a:hover { color: var(--accent); }
   </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/styles/sidebar.css">
+<link rel="stylesheet" href="/styles/topbar.css">
 </head>
 <body>
+<!-- ═══ SIDEBAR NAVIGATION ═══ -->
+<button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<aside class="pps-sidebar" id="ppsSidebar">
+  <div class="pps-sidebar-inner">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
+      <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
+    </a>
+    <nav class="pps-sidebar-nav">
+      <a class="pps-nav-link" href="/index.html">Home</a>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </nav>
+  </div>
+</aside>
+<!-- ═══ END SIDEBAR ═══ -->
+<!-- ═══ TOPBAR NAVIGATION ═══ -->
+<nav class="pps-topbar" id="ppsTopbar">
+  <div class="pps-topbar-inner">
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
+    <div class="tb-links">
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </div>
+  </div>
+</nav>
+<script>
+(function () {
+  var bar = document.getElementById('ppsTopbar');
+  if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
+  document.querySelectorAll('.tb-item > button').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  if (bar.hasAttribute('data-below-hero')) {
+    var logo = null;
+    var onScroll = function () {
+      if (!logo) logo = document.querySelector('.hero-logo');
+      var past = logo ? logo.getBoundingClientRect().bottom <= bar.offsetHeight
+                      : bar.getBoundingClientRect().top <= 0;
+      if (past) bar.classList.add('stuck');
+      else bar.classList.remove('stuck');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onScroll);
+    else onScroll();
+  }
+})();
+</script>
+<!-- ═══ END TOPBAR ═══ -->
 
   <div class="brand-bar">
     <a href="/index.html">
@@ -241,7 +328,7 @@
 
   <div class="footer-note">
     Looking for something specific? Try the <a href="/index.html#tools">Toolbox</a> or <a href="/index.html#guides">Strategy Guides</a> on the homepage.<br>
-    &copy; 2026 Profit Path Sports &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/disclaimer.html">Disclaimer</a>
+    © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
   </div>
 
 </body>

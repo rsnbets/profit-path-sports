@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>⚡ The Triple Stack — Boost · Sharp Legs · Arb Middle — Profit Path Sports</title>
+  <title>⚡ The Triple Stack: Boost · Sharp Legs · Arb Middle | PROFITPATH Sports</title>
   <meta name="description" content="The boosted parlay → arb-middle hedge strategy. Stack three edges on one ticket. Free calculator: per-leg odds, boost %, hedge price, middle hit rate → per-parlay EV and ROI.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="⚡ The Triple Stack — Profit Path Sports">
+  <meta property="og:title" content="⚡ The Triple Stack | PROFITPATH Sports">
   <meta property="og:description" content="Boost, sharp legs, arb middle — three edges on one ticket. Calculate strategy EV and ROI per parlay.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://profitpathsports.com/triple-stack.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="⚡ The Triple Stack — Profit Path Sports">
+  <meta name="twitter:title" content="⚡ The Triple Stack | PROFITPATH Sports">
   <meta name="twitter:description" content="Boost, sharp legs, arb middle — three edges on one ticket.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f1c'/%3E%3Cpolyline points='5,24 12,16 16,19 22,9 27,5' fill='none' stroke='%234ade80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -38,6 +38,7 @@
     .bt-header{background:var(--surface);border-bottom:1px solid var(--border);padding:22px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;}
     .bt-brand-text{font-family:var(--title);font-size:28px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);white-space:nowrap;}
     .bt-brand-text .bolt{color:var(--accent);}
+    @media (max-width:480px){.bt-brand-text{font-size:18px;letter-spacing:0.04em;}}
     .bt-sub{font-family:var(--title);font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
 
     .back-bar{padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--border);}
@@ -167,8 +168,95 @@
     .footer a:hover{color:var(--text);}
   </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/styles/sidebar.css">
+<link rel="stylesheet" href="/styles/topbar.css">
 </head>
 <body>
+<!-- ═══ SIDEBAR NAVIGATION ═══ -->
+<button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<aside class="pps-sidebar" id="ppsSidebar">
+  <div class="pps-sidebar-inner">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
+      <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
+    </a>
+    <nav class="pps-sidebar-nav">
+      <a class="pps-nav-link" href="/index.html">Home</a>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </nav>
+  </div>
+</aside>
+<!-- ═══ END SIDEBAR ═══ -->
+<!-- ═══ TOPBAR NAVIGATION ═══ -->
+<nav class="pps-topbar" id="ppsTopbar">
+  <div class="pps-topbar-inner">
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
+    <div class="tb-links">
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </div>
+  </div>
+</nav>
+<script>
+(function () {
+  var bar = document.getElementById('ppsTopbar');
+  if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
+  document.querySelectorAll('.tb-item > button').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  if (bar.hasAttribute('data-below-hero')) {
+    var logo = null;
+    var onScroll = function () {
+      if (!logo) logo = document.querySelector('.hero-logo');
+      var past = logo ? logo.getBoundingClientRect().bottom <= bar.offsetHeight
+                      : bar.getBoundingClientRect().top <= 0;
+      if (past) bar.classList.add('stuck');
+      else bar.classList.remove('stuck');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onScroll);
+    else onScroll();
+  }
+})();
+</script>
+<!-- ═══ END TOPBAR ═══ -->
 
 <header class="bt-header">
   <div class="bt-brand-text"><span class="bolt">⚡</span> PROFIT PATH SPORTS</div>
@@ -248,7 +336,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Per-leg odds (American)</label>
-          <input type="number" id="legOdds" class="form-input" value="-200" step="5">
+          <input type="text" inputmode="text" autocomplete="off" id="legOdds" class="form-input" value="-200">
           <div class="form-hint" id="legOddsHint"></div>
         </div>
         <div class="form-group">
@@ -267,7 +355,7 @@
       <div class="form-grid">
         <div class="form-group">
           <label class="form-label">Hedge side odds (American)</label>
-          <input type="number" id="hedgeOdds" class="form-input" value="300" step="5">
+          <input type="text" inputmode="text" autocomplete="off" id="hedgeOdds" class="form-input" value="300">
           <div class="form-hint" id="hedgeOddsHint"></div>
         </div>
         <div class="form-group">
@@ -326,7 +414,7 @@
           <div class="scenario-tag">When middle hits</div>
           <div class="scenario-title">Middle payoff</div>
           <div class="scenario-pnl pos" id="middlePayoff">—</div>
-          <div class="scenario-detail">Total cash if both sides win</div>
+          <div class="scenario-detail">Net profit if both sides win</div>
           <div class="scenario-roi" id="middleRoi">—</div>
         </div>
       </div>
@@ -372,7 +460,7 @@
 
 <div class="footer">
   Educational tool — not betting advice. Sports betting carries risk; bet responsibly. 21+ where legal. <strong>1-800-GAMBLER</strong>.<br>
-  &copy; 2026 Profit Path Sports · <a href="/index.html">Home</a> · <a href="/disclaimer.html">Disclaimer</a>
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
 </div>
 
 <script>
@@ -447,34 +535,28 @@
     var baseEV = pAllWin * parlayProfit + (1 - pAllWin) * (-stake);
     var baseROI = baseEV / stake;
 
-    // Hedge math (when reaching final leg AND hedge available)
-    // Ticket at reach state: pays "parlayProfit" if final leg wins, $0 otherwise (in addition to recovering stake which was sunk).
-    // From the reach state, decision is to optionally bet H additional on hedge side at hedgeDec.
-    // For an arb-style hedge to lock equal profit in the two non-middle outcomes:
-    //   Parlay-side wins (no middle): +parlayProfit - H
-    //   Hedge wins (no middle):       +H * (hedgeDec - 1)
-    // Equalize: parlayProfit - H = H*(hedgeDec - 1) => H = parlayProfit / hedgeDec
-    var H = parlayProfit / hedgeDec;
-    var lockNoMiddle = parlayProfit - H; // = H*(hedgeDec-1) confirmed
-    // Middle scenario: both sides win
-    //   Parlay leg wins (collect parlayProfit) AND hedge wins (collect H*(hedgeDec-1))
-    //   Net: parlayProfit + H*(hedgeDec-1) - 0 (we already paid the H stake but get it back since hedge won)
-    //   Wait: H staked, hedge wins so collect H + H*(hedgeDec-1) = H*hedgeDec back. Net hedge gain = H*(hedgeDec-1).
+    // Hedge math (when reaching final leg AND hedge available).
+    // Every number below is NET of the original stake, measured from before the parlay was placed:
+    //   Parlay wins, hedge loses (no middle): +parlayProfit - H        (the stake comes back inside the payout)
+    //   Hedge wins, parlay loses (no middle): -stake + H*(hedgeDec - 1)
+    // Equalize the two: parlayProfit - H = -stake + H*(hedgeDec - 1)  =>  H = parlayPayout / hedgeDec
+    var H = parlayPayout / hedgeDec;
+    var lockNoMiddle = parlayProfit - H; // same as -stake + H*(hedgeDec-1)
+    // Middle: both win. Net = parlayProfit + H*(hedgeDec - 1).
     var middleProfit = parlayProfit + H * (hedgeDec - 1);
 
-    // EV per reach if hedge executed:
-    // Assume middleProb is conditional probability of middle zone given we reached this point.
-    // Outside middle, the two non-middle outcomes split the remaining probability.
-    // Both lock the same amount, so we don't need to know which one.
+    // Net EV per reach state. middleProb is the chance of the middle zone given we reached the final leg.
+    // Outside the middle exactly one side wins and both pay the same locked amount.
     var evPerReachHedged = middleProb * middleProfit + (1 - middleProb) * lockNoMiddle;
-    var evPerReachUnhedged = pFinalLegWins * parlayProfit; // (1 - pFinalLegWins)*0 = 0
+    var evPerReachUnhedged = pFinalLegWins * parlayProfit - (1 - pFinalLegWins) * stake;
 
-    // Strategy EV: per parlay
-    //   - With prob pBustBeforeFinal: lose stake (-stake)
-    //   - With prob pReach * execRate: hedge → evPerReachHedged - stake (net of original stake)
-    //   - With prob pReach * (1 - execRate): no hedge → evPerReachUnhedged - stake
-    var evIfHedged = pReach * execRate * (evPerReachHedged - stake);
-    var evIfNoHedge = pReach * (1 - execRate) * (evPerReachUnhedged - stake);
+    // Strategy EV per parlay:
+    //   bust before the final leg: -stake
+    //   reach and hedge:           evPerReachHedged
+    //   reach, no hedge available: evPerReachUnhedged
+    // At execRate 0 this equals baseEV exactly.
+    var evIfHedged = pReach * execRate * evPerReachHedged;
+    var evIfNoHedge = pReach * (1 - execRate) * evPerReachUnhedged;
     var evBust = pBustBeforeFinal * (-stake);
     var stackEV = evBust + evIfHedged + evIfNoHedge;
     var stackROI = stackEV / stake;
@@ -483,9 +565,9 @@
     var hedgeBonus = stackEV - baseEV;
 
     // Break-even exec rate: at what execRate does stackEV = baseEV?
-    // stackEV(e) = evBust + pReach*e*(evPerReachHedged - stake) + pReach*(1-e)*(evPerReachUnhedged - stake)
-    // = evBust + pReach*(evPerReachUnhedged - stake) + pReach*e*(evPerReachHedged - evPerReachUnhedged)
-    // At e=0: stackEV(0) = evBust + pReach*(evPerReachUnhedged - stake) = baseEV (sanity check)
+    // stackEV(e) = evBust + pReach*e*evPerReachHedged + pReach*(1-e)*evPerReachUnhedged
+    // = evBust + pReach*evPerReachUnhedged + pReach*e*(evPerReachHedged - evPerReachUnhedged)
+    // At e=0: stackEV(0) = evBust + pReach*evPerReachUnhedged = baseEV (sanity check)
     // So hedgeBonus = pReach*e*(evPerReachHedged - evPerReachUnhedged)
     // If hedging is +EV (evPerReachHedged > evPerReachUnhedged), any e>0 helps → "break-even" = 0%
     // If hedging is -EV from EV perspective (evPerReachHedged < evPerReachUnhedged), no exec rate helps → "negative — skip hedge"
@@ -532,7 +614,7 @@
     document.getElementById('totalWagered').textContent = fmt$(totalWagered).replace('+', '');
     document.getElementById('totalReturn').textContent = fmt$(totalReturn).replace('+', '');
     document.getElementById('hedgeBonus').textContent = fmt$(hedgeBonus);
-    document.getElementById('hedgeBonus').className = hedgeBonus > 0 ? 'pos' : '';
+    document.getElementById('hedgeBonus').className = hedgeBonus > 0 ? 'pos' : (hedgeBonus < 0 ? 'neg' : '');
     document.getElementById('breakeven').textContent = breakevenStr;
     document.getElementById('netProfit').textContent = fmt$(netProfit);
 

@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROFITPATH Sports — Learn the Math. Follow The Path.</title>
-<meta name="description" content="Bet with your gut, fall in a rut — bet with the math, follow the path. Free sports-betting tools, stats, and lessons. Your edge starts here.">
+<title>PROFITPATH Sports: Honest Math for Sports Bettors</title>
+<meta name="description" content="Free sports betting calculators and live boards that show what a bet is worth before you place it. Math, not picks.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PROFITPATH Sports — Learn the Math. Follow The Path.">
-  <meta property="og:description" content="Bet with your gut, fall in a rut — bet with the math, follow the path. Free sports-betting tools, stats, and lessons. Your edge starts here.">
+  <meta property="og:title" content="PROFITPATH Sports: Honest Math for Sports Bettors">
+  <meta property="og:description" content="Free sports betting calculators and live boards that show what a bet is worth before you place it. Math, not picks.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/">
   <meta property="og:site_name" content="PROFITPATH Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PROFITPATH Sports — Learn the Math. Follow The Path.">
-  <meta name="twitter:description" content="Bet with your gut, fall in a rut — bet with the math, follow the path. Free sports-betting tools, stats, and lessons. Your edge starts here.">
+  <meta name="twitter:title" content="PROFITPATH Sports: Honest Math for Sports Bettors">
+  <meta name="twitter:description" content="Free sports betting calculators and live boards that show what a bet is worth before you place it. Math, not picks.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -1116,6 +1116,67 @@
     background-clip: text;
   }
 
+
+  /* Hero: two buttons and the Exchange Board card */
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px auto 0; }
+  .hero-btn {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700;
+    padding: 14px 24px; border-radius: 12px; text-decoration: none; white-space: nowrap;
+    color: #F0EEE8; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.03);
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .hero-btn:hover { border-color: #00D4FF; transform: translateY(-1px); }
+  .hero-btn.primary { background: #00D4FF; border-color: #00D4FF; color: #090909; }
+  .hero-btn.primary:hover { filter: brightness(1.08); }
+  .hero-board {
+    display: block; max-width: 560px; margin: 28px auto 0; padding: 20px 22px; text-align: left;
+    text-decoration: none; color: #F0EEE8; background: #0D0D0D;
+    border: 1px solid rgba(0,212,255,0.22); border-radius: 14px; transition: border-color .15s, transform .15s;
+  }
+  .hero-board:hover { border-color: #00D4FF; transform: translateY(-2px); }
+  .hero-board-eyebrow { font: 600 10.5px 'Plus Jakarta Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #00D4FF; margin-bottom: 8px; }
+  .hero-board-title { font: 700 19px/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: -.01em; margin-bottom: 6px; }
+  .hero-board-desc { font: 400 14.5px/1.5 'Plus Jakarta Sans', sans-serif; color: rgba(255,255,255,0.62); }
+  .hero-board-cta { font: 600 13px 'Plus Jakarta Sans', sans-serif; color: #00D4FF; margin-top: 12px; }
+  @media (max-width: 560px) { .hero-btn { width: 100%; text-align: center; } }
+
+
+  /* Home: three doors under the hero */
+  .home-sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1160px; margin: 8px auto 56px; padding: 0 20px; }
+  .home-section {
+    --acc: #00D4FF; --acc-soft: rgba(0,212,255,0.14);
+    position: relative; display: flex; flex-direction: column; padding: 28px 26px 24px; overflow: hidden;
+    text-decoration: none; color: #F0EEE8; background: #0D0D0D;
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 18px;
+    transition: border-color .18s, transform .18s, box-shadow .18s;
+  }
+  .home-section.is-calcs { --acc: #F5B545; --acc-soft: rgba(245,181,69,0.14); }
+  .home-section.is-soon  { --acc: #BC8CFF; --acc-soft: rgba(188,140,255,0.14); }
+  /* accent bar and a soft glow in the card's own colour */
+  .home-section::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--acc); }
+  .home-section::after {
+    content: ''; position: absolute; left: -20%; right: -20%; top: -90px; height: 220px; pointer-events: none;
+    background: radial-gradient(ellipse at center, var(--acc-soft) 0%, rgba(0,0,0,0) 70%);
+  }
+  .home-section > * { position: relative; z-index: 1; }
+  .home-section:hover { border-color: var(--acc); transform: translateY(-4px); box-shadow: 0 18px 44px rgba(0,0,0,0.55); }
+  .home-section-icon {
+    width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    color: var(--acc); background: var(--acc-soft); border: 1px solid var(--acc); margin-bottom: 18px;
+  }
+  .home-section-eyebrow { font: 700 10.5px 'Plus Jakarta Sans', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+  .home-section-title { font: 800 25px/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; margin-bottom: 12px; }
+  .home-section-value { font: 700 16.5px/1.35 'Plus Jakarta Sans', sans-serif; color: #F0EEE8; margin-bottom: 8px; }
+  .home-section-desc { font: 400 14.5px/1.55 'Plus Jakarta Sans', sans-serif; color: rgba(255,255,255,0.64); }
+  .home-section-list { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,0.07); display: grid; gap: 7px; }
+  .home-section-list li { font: 500 13.5px/1.3 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; color: rgba(240,238,232,0.86); padding-left: 18px; position: relative; }
+  .home-section-list li::before { content: ''; position: absolute; left: 0; top: 5px; width: 8px; height: 8px; background: var(--acc); }
+  .home-section-cta {
+    margin-top: auto; padding-top: 20px; font: 700 14px 'Plus Jakarta Sans', sans-serif; color: var(--acc);
+  }
+  .home-section:hover .home-section-cta { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 900px) { .home-sections { grid-template-columns: 1fr; max-width: 560px; } }
+
   .skip-link {
     display: inline-block;
     margin-top: 22px;
@@ -1664,7 +1725,7 @@
   /* "Find the opportunities" — 3-tier finder cards */
   .find-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-top: 24px;
   }
@@ -2805,115 +2866,22 @@
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 
 
@@ -2922,77 +2890,16 @@
   <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar" data-below-hero>
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -3000,20 +2907,35 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -3036,7 +2958,7 @@
   <div class="hero">
     <div class="hero-inner" style="padding-bottom: 20px;">
 
-      <div class="hero-eyebrow">Tools · Stats · Lessons</div>
+      <div class="hero-eyebrow">Tools · Calculators · Math</div>
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="hero-logo" style="margin-bottom: 0;">
     </div>
   </div>
@@ -3046,531 +2968,41 @@
   <div class="hero">
     <div class="hero-inner" style="padding-top: 34px;">
 
-      <h1 class="hero-headline">Learn the Math. <span class="accent">Follow The Path.</span></h1>
-      <p class="hero-pitch">Your edge starts here — free calculators, beginner lessons, and deep-dive guides. <strong>Everything you need to make sharper, math-first decisions.</strong></p>
-
-      <div class="path-fork-intro" id="paths">
-        <div class="path-fork-eyebrow">Start here</div>
-        <h2 class="path-fork-title">Follow The Path</h2>
-        <p class="path-fork-sub">Three stages, recommended in order. Skip what you already know — absorb what you don't.</p>
-      </div>
-
-      <div class="hero-paths">
-        <a class="hero-path blue" href="lane-new.html">
-          <div class="hero-path-eyebrow">Path 01</div>
-          <div class="hero-path-title">Begin</div>
-          <div class="hero-path-desc">The basics every winning bettor uses every day — taught in six short lessons. <strong>Most bettors think they already know this stuff. Most bettors are losing. The two facts are related.</strong></div>
-          <ul class="hero-path-list">
-            <li>How odds and prices actually work</li>
-            <li>Why most bettors lose (and how to not)</li>
-            <li>First-time or refresher — same page</li>
-          </ul>
-          <div class="hero-path-cta">Enter Path 01 →</div>
-        </a>
-        <a class="hero-path green" href="lane-bonus.html">
-          <div class="hero-path-eyebrow">Path 02</div>
-          <div class="hero-path-title">Convert</div>
-          <div class="hero-path-desc">New-customer promotions advertise <strong>hundreds of dollars in bet credits</strong> — but the fine print decides what they're actually worth. <strong>Most people misread the terms and get far less than they expected.</strong> Path 02 explains how these offers really work and how to evaluate them with math, not hype.</div>
-          <ul class="hero-path-list">
-            <li>How welcome offers actually work</li>
-            <li>Step-by-step: reading the fine print</li>
-            <li>Best after Path 01 basics</li>
-          </ul>
-          <div class="hero-path-cta">Enter Path 02 →</div>
-        </a>
-        <a class="hero-path gold" href="lane-maintain.html">
-          <div class="hero-path-eyebrow">Path 03</div>
-          <div class="hero-path-title">Maintain</div>
-          <div class="hero-path-desc">Now make it stick. Track every bet, find the good ones consistently, and ride out losing streaks without going broke. <strong>The long game</strong> — the one you'll live in once the basics are behind you.</div>
-          <ul class="hero-path-list">
-            <li>Track · Find · Manage</li>
-            <li>The bets that actually pay over time</li>
-            <li>Full free-tool toolkit</li>
-          </ul>
-          <div class="hero-path-cta">Enter Path 03 →</div>
-        </a>
-      </div>
-
-      <!-- Starter Kit callout — sits after the path fork as a bonus entry point -->
-      <a href="/free-money-guide.html" class="v2-starter-kit" data-docile-hidden="1" style="display:none">
-        <div class="v2-starter-eyebrow">★ The Starter Kit · Beginner-Friendly ★</div>
-        <div class="v2-starter-headline">The 4-Step Welcome Offer Guide</div>
-        <p class="v2-starter-body">Sportsbooks hand new users <strong>$100-$1,500 in free bet credits</strong>. Most people gamble them away. <strong>Here's how to convert them into real, withdrawable cash</strong> — no predictions, just math.</p>
-        <ol class="v2-starter-steps">
-          <li><span class="num">01</span><span><strong>Open two accounts</strong> — FanDuel + ProphetX. ~5 minutes.</span></li>
-          <li><span class="num">02</span><span><strong>Find a long-shot bet</strong> at FanDuel with a matching opposite at ProphetX.</span></li>
-          <li><span class="num">03</span><span><strong>Use the free calculator</strong> to size both bets so one side always pays.</span></li>
-          <li><span class="num">04</span><span><strong>Place both — collect the cash.</strong> ~$19 from a $25 credit, mathematically guaranteed.</span></li>
-        </ol>
-        <div class="v2-starter-cta">Read the full guide →</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- ═══ PPS ORIGINAL — Bet X-Ray (built in-house, nothing else like it) ═══ -->
-  <section class="v2-originals">
-    <div class="v2-originals-head">
-      <div class="v2-originals-eyebrow">★ PPS Exclusives · Built In-House ★</div>
-      <h2 class="v2-originals-title">Tools you won't find anywhere else.</h2>
-      <p class="v2-originals-sub">Built from scratch because nothing like them existed publicly. <strong>Free to use — they're here because they should be.</strong></p>
-    </div>
-
-    <div class="v2-originals-grid trio">
-      <a class="v2-original" href="/bet-x-ray.html">
-        <div class="v2-original-tag">Exclusive 01 · Flagship Tool</div>
-        <div class="v2-original-name">Bet <span class="accent">X-Ray</span></div>
-        <div class="v2-original-tagline">Type in a bet. See if it's worth taking.</div>
-        <p class="v2-original-desc">See through any sports bet in one shot. <strong>What's it worth? Should you take it? How much should you bet?</strong> All three answers at once — with a confidence read on each.</p>
-        <span class="v2-original-cta">Launch Bet X-Ray →</span>
-      </a>
-      <a class="v2-original" href="/sharp-snapshot.html">
-        <div class="v2-original-tag">Exclusive 02 · Exchange Reader</div>
-        <div class="v2-original-name">Sharp <span class="accent">Snapshot</span></div>
-        <div class="v2-original-tagline">See how professional markets move in real time.</div>
-        <p class="v2-original-desc">Turns exchange offers and sharp-book limits into <strong>the winning bettors' actual position, the consensus fair price, and your soft-book target</strong> — one screen.</p>
-        <span class="v2-original-cta">Launch Sharp Snapshot →</span>
-      </a>
-      <a class="v2-original" href="/dfs-slip-checker.html">
-        <div class="v2-original-tag">Exclusive 03 · Pick'em Math</div>
-        <div class="v2-original-name">DFS <span class="accent">Slip Checker</span></div>
-        <div class="v2-original-tagline">Know if your slip clears the bar.</div>
-        <p class="v2-original-desc">Underdog, PrizePicks, DK Pick6 — every platform sets a break-even bar. <strong>See whether your picks actually clear it</strong> before you pay the entry.</p>
-        <span class="v2-original-cta">Launch Slip Checker →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- TOOLBOX — every free tool, grouped by what you'd actually use them for -->
-  <div class="section" id="tools">
-    <div class="section-head">
-      <div class="section-eyebrow">★ The math, <span class="accent">done for you.</span> ★</div>
-      <div class="section-title">The toolbox</div>
-      <div class="toolbox-sub">
-        <span>The everyday calculators — <strong>price a bet, size it, protect it.</strong> All free, no signup.</span>
-      </div>
-    </div>
-
-    <div class="tools-grid">
-
-      <a class="tool-card" href="hedge-calculator.html">
-        <div class="icon">🛡️</div>
-        <div class="tool-name">Hedge Calculator</div>
-        <div class="tool-desc">The math of balancing a live position — optimal or custom sizing, worst case and best case side by side.</div>
-        <div class="tool-cta">Launch →</div>
-      </a>
-
-      <a class="tool-card" href="arb-calculator.html">
-        <div class="icon">🔀</div>
-        <div class="tool-name">Arbitrage Calculator</div>
-        <div class="tool-desc">Bet both sides at different books when they disagree — and the stake math that describes it, both sides sized exactly.</div>
-        <div class="tool-cta">Launch →</div>
-      </a>
-
-      <a class="tool-card" href="middle-calculator.html">
-        <div class="icon">🎯</div>
-        <div class="tool-name">Middle Calculator</div>
-        <div class="tool-desc">Bet both sides at different numbers. See worst-case loss, best-case middle payout, and the gap-zone math.</div>
-        <div class="tool-cta">Launch →</div>
-      </a>
-
-      <a class="tool-card" href="devig_calculator.html">
-        <div class="icon">⚖️</div>
-        <div class="tool-name">Devig Calculator</div>
-        <div class="tool-desc">Strip the built-in fee out of any price to reveal what the bet is actually worth.</div>
-        <div class="tool-cta">Launch →</div>
-      </a>
-
-      <a class="tool-card" href="odds_calculator.html">
-        <div class="icon">🔁</div>
-        <div class="tool-name">Odds Converter</div>
-        <div class="tool-desc">Convert American odds to win probability and back, instantly. The 30-second sanity-check for any line.</div>
-        <div class="tool-cta">Launch →</div>
-      </a>
+      <h1 class="hero-headline">Honest math <span class="accent">for sports bettors.</span></h1>
+      <p class="hero-pitch">Profit Path Sports makes free calculators and live boards that show what a bet is worth before you place it. <strong>No picks. We earn nothing from how much you bet.</strong></p>
 
     </div>
   </div>
 
-  <!-- WHERE TO BET — combined disclosure -->
-  <details class="section" id="books" data-docile-hidden="1" style="display:none" open>
-    <summary class="section-head">
-      <div class="section-eyebrow gold">Where to Bet</div>
-      <div class="section-title">Sportsbooks</div>
-      <div class="section-sub">The books we use, others worth a look, and the ones to avoid. PPS has no referral or affiliate relationship with any of them.</div>
-    </summary>
-
-    <div class="subsection">
-      <div class="subsection-head">
-        <div class="section-eyebrow gold">Sportsbook Offers</div>
-        <div class="subsection-title">Books we recommend</div>
-        <div class="subsection-sub"><strong>Start with ProphetX</strong> — the sharp exchange is the hedge counterpart you'll need at every other book. Then claim the recreational offers in order. Sign up direct at each book. PPS earns nothing when you do.</div>
-      </div>
-      <div class="book-grid">
-      <a class="book-card anchor" href="book-prophetx.html">
-        <div class="book-badge">★ Start Here · Hedge Anchor</div>
-        <div class="book-promo-flag">● Recommended first</div>
-        <div class="book-name">ProphetX</div>
-        <div class="book-bonus">Betting exchange</div>
-        <div class="book-tag">The hedge book · Read more →</div>
-      </a>
-      <a class="book-card featured" href="book-draftkings.html">
-        <div class="book-badge">★ Starter Pick</div>
-        <div class="book-promo-flag">● Live promo</div>
-        <div class="book-name">DraftKings</div>
-        <div class="book-bonus">Bet $5 → 4 × $25</div>
-        <div class="book-tag">~$70 cash · Read more →</div>
-      </a>
-      <a class="book-card featured" href="book-fanduel.html">
-        <div class="book-badge">★ Starter Pick</div>
-        <div class="book-promo-flag">● Live promo</div>
-        <div class="book-name">FanDuel</div>
-        <div class="book-bonus">Bet $5 → $150</div>
-        <div class="book-tag">~$105 cash · Read more →</div>
-      </a>
-      <a class="book-card endgame" href="book-betmgm.html">
-        <div class="book-badge">★ Endgame Pick</div>
-        <div class="book-promo-flag">● Live promo</div>
-        <div class="book-name">BetMGM</div>
-        <div class="book-bonus">First bet up to $1,500</div>
-        <div class="book-tag">~$700-$1,050 cash · Read more →</div>
-      </a>
-      <a class="book-card featured" href="book-hardrock.html">
-        <div class="book-badge">★ Win-Trigger</div>
-        <div class="book-promo-flag">● Live promo</div>
-        <div class="book-name">Hard Rock Bet</div>
-        <div class="book-bonus">Bet $5, win → $150</div>
-        <div class="book-tag">~$80 cash · Read more →</div>
-      </a>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Fanatics</div>
-        <div class="book-bonus">Welcome Offer</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Caesars</div>
-        <div class="book-bonus">Welcome Offer</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Bet105</div>
-        <div class="book-bonus">Reduced Juice</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Bookmaker</div>
-        <div class="book-bonus">Sharp Lines & Limits</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Underdog</div>
-        <div class="book-bonus">Pick'em</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      <div class="book-card" data-signup-hidden="1" style="display:none">
-        <div class="book-name">PrizePicks</div>
-        <div class="book-bonus">Pick'em</div>
-        <div class="book-tag">Sign up direct</div>
-      </div>
-      </div>
-    </div>
-
-    <div class="subsection">
-      <div class="subsection-head">
-        <div class="section-eyebrow">Also worth a look</div>
-        <div class="subsection-title">Other books worth claiming</div>
-        <div class="subsection-sub">Welcome offers worth claiming. Sign up direct, the bonus is the same.</div>
-      </div>
-      <div class="book-grid">
-      <a class="book-card" data-docile-stripped="1" target="_blank" rel="nofollow noopener" data-signup-hidden="1" style="display:none">
-        <div class="book-name">bet365</div>
-        <div class="book-bonus">Welcome Offer</div>
-        <div class="book-tag">Direct signup →</div>
-      </a>
-      <a class="book-card" data-docile-stripped="1" target="_blank" rel="nofollow noopener" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Bally Bet</div>
-        <div class="book-bonus">Welcome Offer</div>
-        <div class="book-tag">Direct signup →</div>
-      </a>
-      <a class="book-card" data-docile-stripped="1" target="_blank" rel="nofollow noopener" data-signup-hidden="1" style="display:none">
-        <div class="book-name">ESPN BET</div>
-        <div class="book-bonus">Welcome Offer</div>
-        <div class="book-tag">Direct signup →</div>
-      </a>
-      <a class="book-card" data-docile-stripped="1" target="_blank" rel="nofollow noopener" data-signup-hidden="1" style="display:none">
-        <div class="book-name">Circa Sports</div>
-        <div class="book-bonus">Sharp Lines &amp; High Limits</div>
-        <div class="book-tag">Direct signup →</div>
-      </a>
-      </div>
-    </div>
-
-    <div class="subsection">
-      <div class="subsection-head">
-        <div class="section-eyebrow red">Warning</div>
-        <div class="subsection-title">Books to avoid</div>
-        <div class="subsection-sub">Some books have track records that aren't worth the risk. We don't link these because we don't recommend them.</div>
-      </div>
-      <div class="warn-grid">
-      <div class="warn-card">
-        <div class="warn-tag">⚠ Avoid</div>
-        <div class="warn-name">Bovada</div>
-        <div class="warn-desc">
-          <p>Offshore book operating out of Curaçao — outside U.S. legal protections. If they refuse to pay, there's no realistic path to recovery.</p>
-          <p><strong class="label">Personal experience</strong></p>
-          <p>I deposited, claimed a deposit bonus, and got about halfway through the rollover when Bovada limited my account. Bets started showing <em>"under review"</em> — they'd pend for a minute, then the odds would change. Eventually they disabled the account entirely. After <strong>five months</strong> of emails and support tickets, they re-opened it — but by then the rollover window had passed, so the funds were effectively locked. Never got that money out.</p>
-          <p>This isn't a one-off. Search matched-betting forums and you'll see the same pattern repeatedly: deposit bonus claimed → halfway through rollover → account limited → funds inaccessible.</p>
-          <p><strong class="label">If you use them anyway</strong></p>
-          <p>Deposit small, withdraw fast, and never claim a rollover-attached bonus. Don't keep meaningful balances on the platform.</p>
-        </div>
-      </div>
-
-      <div class="warn-card">
-        <div class="warn-tag">⚠ Avoid</div>
-        <div class="warn-name">Borgata</div>
-        <div class="warn-desc">
-          <p>NJ-licensed book with weak geolocation enforcement on signup and a customer-service response to security concerns that should make you walk away. <strong>Don't give them personal info.</strong></p>
-          <p><strong class="label">Personal experience</strong></p>
-          <p>I'm in Colorado. Borgata operates only in New Jersey. I signed up on their site and made a deposit — no problem. The platform happily took my card and identity. When I tried to place a bet, the geolocation check finally caught up and blocked me. Fine, no big deal — I withdrew the money cleanly.</p>
-          <p><strong>Shortly after, my card information was compromised.</strong> I contacted Borgata to close the account and flag what had happened. They closed it — but didn't seem the least bit concerned that my data had been exposed from their platform.</p>
-          <p>Books make mistakes; geolocation lags, payment processors get breached, things happen. <em>How a book handles a customer reporting compromised data is the signal.</em> The right response is alarm, an investigation, escalation. Borgata's response was a shrug.</p>
-          <p><strong class="label">The take</strong></p>
-          <p>Don't give Borgata any personal information. If you're outside NJ and the signup flow lets you create an account, that's not a feature — it's a control failure, and the data you hand over goes to a system that just demonstrated it doesn't take customer security seriously.</p>
-        </div>
-      </div>
-      </div>
-    </div>
-  </details>
-
-  <!-- FIND THE OPPORTUNITIES — how to actually surface +EV / arbs / bonus angles -->
-  <details class="section" id="find" data-docile-hidden="1" style="display:none">
-    <summary class="section-head">
-      <div class="section-eyebrow purple">Find the opportunities</div>
-      <div class="section-title">How do you actually find these bets?</div>
-      <div class="section-sub">The math (devig, EV, Kelly) is the easy part. <strong>Finding +EV bets, arbs, and bonus angles fast enough to act on them is where most bettors stall.</strong> Three honest paths — pay for ease, or do the work for free.</div>
-    </summary>
-
-    <div class="find-grid">
-      <!-- Tier 1: OddsJam (easiest, premium) -->
-      <a class="find-card featured" href="https://oddsjam.com" target="_blank" rel="noopener" data-docile-hidden="1" style="display:none">
-        <div class="find-badge">★ Best for bonus weekends</div>
-        <div class="find-tier">Tier 1 · Easiest</div>
-        <div class="find-name">OddsJam</div>
-        <div class="find-tagline">7-day free trial · turn-key scanner</div>
-        <div class="find-desc">The most polished bet scanner on the market. Real-time +EV, arbs, middles, and lows across the widest book coverage and the deepest sport list. <strong>The 7-day free trial fits an entire Path 02 bonus-churn weekend</strong> — claim the trial, churn fast, then decide if the monthly is worth keeping for ongoing +EV.</div>
-        <div class="find-cta">Visit OddsJam →</div>
-      </a>
-
-      <!-- Tier 2: PTO Premium (pretty easy, cheaper paid) -->
-      <a class="find-card" href="https://picktheodds.app" target="_blank" rel="noopener">
-        <div class="find-tier">Tier 2 · Pretty easy</div>
-        <div class="find-name">PTO Premium</div>
-        <div class="find-tagline">Same core scans, smaller price tag</div>
-        <div class="find-desc">Pick the Odds' paid tier handles the essentials — +EV finder, arb finder, line shopping across the main US books — at a fraction of OddsJam's monthly. <strong>Less polish and fewer advanced filters</strong>, but if your edge is in the major markets, it's plenty. The honest middle ground.</div>
-        <div class="find-cta">Visit Pick the Odds →</div>
-      </a>
-
-      <!-- Tier 3: Manual scan on PTO free (hardest, but free) -->
-      <a class="find-card" href="learn-manual-scan.html">
-        <div class="find-tier">Tier 3 · Free, slower, deeper</div>
-        <div class="find-name">Manual scan</div>
-        <div class="find-tagline">PTO free tier + your eye</div>
-        <div class="find-desc">No paid tool. Open Pick the Odds' free tier, calibrate your eye to typical liquidity, flag the outliers, drill in. <strong>Way more time per bet — but you'll understand the market at a level most paid-tool users never reach.</strong> The free education most bettors skip.</div>
-        <div class="find-cta">Learn the manual scan →</div>
-      </a>
-    </div>
-  </details>
-
-  <!-- STRATEGY GUIDES -->
-  <details class="section" id="guides">
-    <summary class="section-head">
-      <div class="section-eyebrow">Strategy Guides</div>
-      <div class="section-title">Topics &amp; deep dives</div>
-      <div class="section-sub">Standalone lessons on specific concepts — outside the structured lanes. Read in any order, return whenever you want a refresher.</div>
-    </summary>
-
-    <div class="guide-grid">
-      <a class="guide-card" href="learn-cross-market-ev.html" style="border-color: var(--green); background: linear-gradient(135deg, rgba(74,222,128,0.07), rgba(74,222,128,0.01));">
-        <div class="guide-icon">🎯</div>
-        <div class="guide-name">Cross-Market EV <span style="font-size: 10px; color: var(--green); letter-spacing: 1.5px; margin-left: 6px; padding: 3px 8px; background: rgba(74,222,128,0.15); border-radius: 4px; vertical-align: middle;">CORE STRATEGY</span></div>
-        <div class="guide-desc">The headline play of modern sports betting. When an arb exists between a soft book and a sharp book, one side HAS to be +EV. Stop hedging — bet only the soft side and capture the full edge.</div>
-        <div class="guide-cta" style="color: var(--green);">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-finding-bonus-bets.html" style="border-color: var(--green); background: linear-gradient(135deg, rgba(74,222,128,0.07), rgba(74,222,128,0.01));">
-        <div class="guide-icon">🎁</div>
-        <div class="guide-name">Finding Bonus Conversion Plays <span style="font-size: 10px; color: var(--green); letter-spacing: 1.5px; margin-left: 6px; padding: 3px 8px; background: rgba(74,222,128,0.15); border-radius: 4px; vertical-align: middle;">PATH 02</span></div>
-        <div class="guide-desc">You have a bonus bet. Now you need a long-odds bet on the bonus book and a clean hedge on a second. Three ways to find that pair fast: OddsJam Promo Converter, PTO Premium arb finder, or manual scan. What each does, what each costs, when each wins.</div>
-        <div class="guide-cta" style="color: var(--green);">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-bonus-step-by-step.html" style="border-color: var(--green); background: linear-gradient(135deg, rgba(74,222,128,0.07), rgba(74,222,128,0.01));">
-        <div class="guide-icon">🪜</div>
-        <div class="guide-name">Step-by-Step: Convert Your First Bonus Bet <span style="font-size: 10px; color: var(--green); letter-spacing: 1.5px; margin-left: 6px; padding: 3px 8px; background: rgba(74,222,128,0.15); border-radius: 4px; vertical-align: middle;">PATH 02</span></div>
-        <div class="guide-desc">The click-by-click. $25 DraftKings bonus → long-odds alt run line on DK → hedge on FanDuel → ~$19 cash, guaranteed either way. Every button, every screen, every common gotcha. Read once, then execute.</div>
-        <div class="guide-cta" style="color: var(--green);">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-prop-void-rules.html" style="border-color: var(--green); background: linear-gradient(135deg, rgba(74,222,128,0.07), rgba(74,222,128,0.01));">
-        <div class="guide-icon">⚠️</div>
-        <div class="guide-name">Player Prop Void Rules: The Settlement Map <span style="font-size: 10px; color: var(--green); letter-spacing: 1.5px; margin-left: 6px; padding: 3px 8px; background: rgba(74,222,128,0.15); border-radius: 4px; vertical-align: middle;">PATH 02</span></div>
-        <div class="guide-desc">What happens to your locked-in conversion when a player gets scratched. The cross-book outcome matrix, sport-by-sport void quirks (MLB / NBA / NFL / NHL), book-by-book settlement reference, and the lineup-check protocol that eliminates the risk.</div>
-        <div class="guide-cta" style="color: var(--green);">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-parlays.html">
-        <div class="guide-icon">🧩</div>
-        <div class="guide-name">Parlays &amp; SGPs</div>
-        <div class="guide-desc">Parlays carry the biggest built-in margin of any bet type. <strong>Most bettors don't know why.</strong> The reason: vig compounds across legs, and same-game parlays add a hidden markup on top. The math, the markup, and when (rarely) parlays actually make sense.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-alt-lines.html">
-        <div class="guide-icon">🪞</div>
-        <div class="guide-name">Same Bet, Two Prices</div>
-        <div class="guide-desc">"Over 0.5 hits" and "1+ hits" are the exact same bet — but the same book lists them as separate markets at different prices. Always check both when you can.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-alt-ladder.html">
-        <div class="guide-icon">🪜</div>
-        <div class="guide-name">Shopping the Alt Ladder</div>
-        <div class="guide-desc">Books price the Over 1.5 / 2.5 / 3.5 rungs off a model and forget about them. When a rung disagrees with the main line, that's a bet — especially on BetMGM.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-top-down-bottom-up.html">
-        <div class="guide-icon">🧭</div>
-        <div class="guide-name">Top-Down vs. Bottom-Up</div>
-        <div class="guide-desc">There are two completely different routes to +EV — and <strong>most profitable bettors only run one</strong> without realizing the other exists. The market-trust play vs. the model-builder play. Both work, for opposite reasons. The lesson is figuring out which one you're actually doing.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-prob-gap-vs-ev.html">
-        <div class="guide-icon">⚖️</div>
-        <div class="guide-name">Probability Gap vs. EV</div>
-        <div class="guide-desc">A 5% probability gap is not 5% expected value. The same edge on a +400 dog returns 4× the EV of the same edge on a −300 favorite. How the two metrics diverge — and which one to bet on.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-betting-vs-trading.html">
-        <div class="guide-icon">📈</div>
-        <div class="guide-name">EV Betting vs. Stock Trading</div>
-        <div class="guide-desc">Sharp sports betting and quant stock trading run on identical math. <strong>The mechanics aren't the same — and one structural difference (books cap winners; exchanges don't) decides whether your edge can scale.</strong> Where the two disciplines overlap, where they diverge, and what each can teach the other.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-arbitrage.html">
-        <div class="guide-icon">🔀</div>
-        <div class="guide-name">Arbitrage Betting</div>
-        <div class="guide-desc">When two books disagree by enough, you can bet both sides and lock guaranteed profit. <strong>The math is simple. What trips up most would-be arbers is execution</strong> — specifically, what to do when you place one leg and the other vanishes before you can hedge. The full decision tree, plus the play that wins more.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-middles.html">
-        <div class="guide-icon">🎯</div>
-        <div class="guide-name">Middles — The Real Gap and the Trap</div>
-        <div class="guide-desc">Bet both sides at different numbers, hope the result lands in the gap. <strong>A wider gap is NOT always better</strong> — score-distribution clustering makes some middles structurally large but probabilistically tiny. Plus the live-middle technique that builds a free option from in-game flow when both legs end up at plus money.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-      <a class="guide-card" href="learn-futures.html">
-        <div class="guide-icon">📅</div>
-        <div class="guide-name">Futures Betting</div>
-        <div class="guide-desc">A futures ticket isn't a bet you place and forget — it's a position you manage. Why you always split across books, why one must allow cashouts, and the barbell strategy for monetizing mid-season.</div>
-        <div class="guide-cta">Read →</div>
-      </a>
-    </div>
-  </details>
-
-  <!-- FREE THIRD-PARTY TOOLS -->
-  <div class="section" id="free-tools" data-docile-hidden="1" style="display:none">
-    <div class="section-head">
-      <div class="section-eyebrow green">Free Tools</div>
-      <div class="section-title">Other free tools I actually use</div>
-      <div class="section-sub">Third-party tools that are free or have a usable free tier. Not affiliated, not sponsored — just stuff that earns its spot in my workflow.</div>
-    </div>
-
-    <div class="free-grid">
-      <a class="free-card" href="https://picktheodds.app" target="_blank" rel="noopener">
-        <div class="free-name">Pick the Odds ↗</div>
-        <div class="free-tagline">+EV scanner · line shopping · free tier</div>
-        <div class="free-desc">Live odds across most US books in one screen, with a +EV finder, arbitrage scanner, and line-shopping view. The free tier is genuinely usable — I open it daily. Premium unlocks more sports, faster refresh, and additional filters when you're ready for it.</div>
-        <div class="free-cta">Open Pick the Odds →</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- PAID TOOLS -->
-  <div class="section" id="paid" data-docile-hidden="1" style="display:none">
-    <div class="section-head">
-      <div class="section-eyebrow">Paid Tools</div>
-      <div class="section-title">When the free toolbox isn't enough</div>
-      <div class="section-sub">Two paid platforms worth their subscription if you're betting seriously. Plain links. PPS has no affiliate relationship with either.</div>
-    </div>
-
-    <div class="paid-grid">
-      <a class="paid-card" href="https://pikkit.com" target="_blank" rel="noopener" data-docile-hidden="1" style="display:none">
-        <div class="paid-name">Pikkit</div>
-        <div class="paid-tagline">Automated bet tracking</div>
-        <div class="paid-desc">Connects to your sportsbooks and pulls every bet automatically — no more spreadsheets. Tracks CLV, ROI, and edge across every book in one place. If you're betting at more than two books, this saves real time.</div>
-        <div class="paid-cta">Visit Pikkit →</div>
-      </a>
-      <a class="paid-card" href="https://oddsjam.com" target="_blank" rel="noopener" data-docile-hidden="1" style="display:none">
-        <div class="paid-name">OddsJam</div>
-        <div class="paid-tagline">+EV finder · arb finder · line shopping</div>
-        <div class="paid-desc">Scans every market across every book in real time. Finds +EV plays, arbs, and middle opportunities faster than any human. Built for serious bettors hunting edge across many books at once.</div>
-        <div class="paid-cta">Visit OddsJam →</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- COMING SOON -->
-  <div class="section" id="coming">
-    <div class="section-head">
-      <div class="section-eyebrow purple">Coming Soon</div>
-      <div class="section-title">More on the Way</div>
-      <div class="section-sub">Building this out into a full education resource. Here's what's next.</div>
-    </div>
-
-    <div class="coming-grid">
-      <a class="coming-card" href="mailto:dr.rob@profitpathsports.com?subject=Sharp%20Exchange%20Playbook%20request&amp;body=Hey%20%E2%80%94%20I%27d%20like%20the%20Sharp%20Exchange%20Playbook.%20Thanks!" style="text-decoration:none; color:inherit; display:block;">
-        <div class="badge" style="background: rgba(188, 140, 255, 0.18); color: var(--purple); border: 1px solid rgba(188, 140, 255, 0.35);">Email Request</div>
-        <div class="coming-icon">⚡</div>
-        <div class="coming-name">Sharp Exchange Playbook</div>
-        <div class="coming-desc">A five-part deep-dive on the most underexplored edge in modern sports betting — reading exchange order books (ProphetX, Novig, Kalshi) like a trading desk. Translation rule, BEST-vs-PX heuristic, liquidity reads, maker tactics. <strong>Email <span style="color:var(--purple);">dr.rob@profitpathsports.com</span> to request access.</strong></div>
-      </a>
-      <a class="coming-card" href="mailto:dr.rob@profitpathsports.com?subject=DFS%20Edge%20Guide%20request&amp;body=Hey%20%E2%80%94%20I%27d%20like%20the%20DFS%20Edge%20guide.%20Thanks!" style="text-decoration:none; color:inherit; display:block;">
-        <div class="badge" style="background: rgba(77, 255, 120, 0.18); color: var(--green); border: 1px solid rgba(77, 255, 120, 0.35);">Email Request</div>
-        <div class="coming-icon">🃏</div>
-        <div class="coming-name">The DFS Edge</div>
-        <div class="coming-desc">A full guide to beating fixed-payout DFS platforms (Underdog, PrizePicks, DK Pick6) — the data-driven framework, slip-type math, and an interactive hit-rate calculator. <strong>Email <span style="color:var(--green);">dr.rob@profitpathsports.com</span> to request access.</strong></div>
-      </a>
-      <div class="coming-card">
-        <div class="badge">Soon</div>
-        <div class="coming-icon">🎬</div>
-        <div class="coming-name">Video Lessons</div>
-        <div class="coming-desc">Walkthroughs on EV, arbitrage, bankroll management, and bonus bet strategy.</div>
-      </div>
-      <div class="coming-card">
-        <div class="badge">Soon</div>
-        <div class="coming-icon">📚</div>
-        <div class="coming-name">More Strategy Guides</div>
-        <div class="coming-desc">Written deep-dives on the concepts every profitable bettor needs to master.</div>
-      </div>
-      <div class="coming-card">
-        <div class="badge">Soon</div>
-        <div class="coming-icon">📊</div>
-        <div class="coming-name">More Tools</div>
-        <div class="coming-desc">Parlay devigger, multi-book CLV tracker, freeroll/hold calculator — all free, all coming.</div>
-      </div>
-      <div class="coming-card">
-        <div class="badge">Soon</div>
-        <div class="coming-icon">📰</div>
-        <div class="coming-name">Newsletter</div>
-        <div class="coming-desc">Tactical drops with this week's +EV finds, market intel, and the playbook above for new subscribers.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <div class="section" id="about">
-    <div class="section-head">
-      <div class="section-eyebrow">About</div>
-      <div class="section-title">Why This Exists</div>
-    </div>
-    <div class="about-body">
-      <p>Most sports-betting sites sell picks. <strong>Most pick-sellers lose money for their subscribers.</strong> The rest charge for tools that should be free, or gate the good stuff behind a "premium tier." That's the industry. <strong>That's not what this is.</strong></p>
-      <p>Profit Path Sports has one job: give you the math, the tools, and the education that sharp bettors actually use — free, in plain English, no strings attached. Whether you're here to understand how welcome offers work, learn the fundamentals, or go straight to the calculators — <strong>pick a path</strong>. None of them cost a dollar.</p>
-      <p>Tools stay free. Lessons stay current. <strong>Optional premium add-ons may be available in the future, but the education never goes behind a paywall.</strong></p>
-      <div class="about-sig">— Dr. Rob</div>
-    </div>
+  <!-- THREE DOORS: tools, calculators, coming soon. Each has its own page. -->
+  <div class="home-sections">
+    <a class="home-section is-tools" href="/tools.html">
+      <div class="home-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" shape-rendering="crispEdges"><rect x="4" y="18" width="5" height="10" fill="currentColor"/><rect x="13" y="10" width="5" height="18" fill="currentColor"/><rect x="22" y="4" width="5" height="24" fill="currentColor"/></svg></div>
+      <div class="home-section-eyebrow">Tools</div>
+      <div class="home-section-title">Free tools</div>
+      <div class="home-section-value">Everything a capper needs, in one place, free.</div>
+      <div class="home-section-desc">Matchup boards put the line, both teams' numbers and how they stack up on one screen, for every game. Prop Finder and Streak Scanner do the same job for player props. Other sites charge for tools like these.</div>
+      <ul class="home-section-list"><li>Matchup boards: NFL, NBA, college hoops</li><li>Prop Finder and Streak Scanner: NFL, NBA</li><li>MLB joins when its season starts</li></ul>
+      <div class="home-section-cta">See the tools →</div>
+    </a>
+    <a class="home-section is-calcs" href="/calculators.html">
+      <div class="home-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="3" width="22" height="26" fill="none" stroke="currentColor" stroke-width="3"/><rect x="9" y="7" width="14" height="5" fill="currentColor"/><rect x="9" y="16" width="4" height="4" fill="currentColor"/><rect x="14" y="16" width="4" height="4" fill="currentColor"/><rect x="19" y="16" width="4" height="4" fill="currentColor"/><rect x="9" y="22" width="4" height="4" fill="currentColor"/><rect x="14" y="22" width="4" height="4" fill="currentColor"/><rect x="19" y="22" width="4" height="4" fill="currentColor"/></svg></div>
+      <div class="home-section-eyebrow">Calculators</div>
+      <div class="home-section-title">Free calculators</div>
+      <div class="home-section-value">Know what a price is worth before you bet it.</div>
+      <div class="home-section-desc">Convert odds, strip out the vig, measure an edge, size a stake, work out a hedge. Type in the numbers and get the answer in seconds.</div>
+      <ul class="home-section-list"><li>Devig and fair price</li><li>EV and Kelly</li><li>Hedge, arbitrage and middle</li></ul>
+      <div class="home-section-cta">See the calculators →</div>
+    </a>
+    <a class="home-section is-soon" href="/coming-soon.html">
+      <div class="home-section-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="14" y="9" width="3" height="9" fill="currentColor"/><rect x="14" y="15" width="8" height="3" fill="currentColor"/></svg></div>
+      <div class="home-section-eyebrow">Coming soon</div>
+      <div class="home-section-title">What is next</div>
+      <div class="home-section-value">Learn the math, one step at a time.</div>
+      <div class="home-section-desc">The Path lessons teach betting math from the start: reading odds, the vig, expected value, bet sizing and closing line value. Each lesson pairs with a calculator. Also coming: the Exchange Board, the Exchange Guide and Pro. Sign up to hear when each one opens.</div>
+      <ul class="home-section-list"><li>The Path lessons</li><li>Exchange Board and Exchange Guide</li><li>Pro: prices and the EV Board</li></ul>
+      <div class="home-section-cta">See what is coming →</div>
+    </a>
   </div>
 
   <!-- FOOTER -->
@@ -3578,7 +3010,7 @@
     <div class="disclaimer">
       Profit Path Sports is an educational resource. Nothing here is a guarantee, and sports betting carries financial risk. Bet responsibly. If gambling is a problem for you, call <strong>1-800-GAMBLER</strong>. Must be 21+ where legal.
     </div>
-    <div>© 2026 Profit Path Sports &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/affiliate-disclosure.html">Affiliate</a></div>
+    <div>© 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a></div>
   </div>
 
 </div>

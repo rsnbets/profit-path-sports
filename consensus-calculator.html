@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Consensus Devig Calculator | Profit Path Sports</title>
-<meta name="description" content="Type in odds from multiple sportsbooks, devig each, and produce a weighted-average consensus fair price. The benchmark winning bettors use to find +EV.">
+<meta name="description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Consensus Devig Calculator | Profit Path Sports">
-  <meta property="og:description" content="Type in odds from multiple sportsbooks, devig each, and produce a weighted-average consensus fair price. The benchmark winning bettors use to find +EV.">
+  <meta property="og:description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Consensus Devig Calculator | Profit Path Sports">
-  <meta name="twitter:description" content="Type in odds from multiple sportsbooks, devig each, and produce a weighted-average consensus fair price. The benchmark winning bettors use to find +EV.">
+  <meta name="twitter:description" content="Type in odds from multiple sportsbooks, devig each, and get one consensus fair price: power de-vig per book, then the weighted median across books. The benchmark winning bettors use to find +EV.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0f1c'/%3E%3Cpolyline points='5,24 12,16 16,19 22,9 27,5' fill='none' stroke='%234ade80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -512,190 +512,36 @@
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -703,20 +549,35 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -749,7 +610,8 @@
       <div class="toolbar-row">
         <span class="toolbar-label">Devig method</span>
         <div class="pill-group" id="methodGroup">
-          <button class="pill active" data-method="multiplicative">Proportional</button>
+          <button class="pill active" data-method="power">Power</button>
+          <button class="pill" data-method="multiplicative">Proportional</button>
           <button class="pill" data-method="additive">Additive</button>
         </div>
         <div class="market-label" style="flex:1; min-width: 220px;">
@@ -757,7 +619,7 @@
         </div>
       </div>
       <div class="method-help" id="methodHelp">
-        <strong>Proportional</strong> — splits vig by each side's share of total implied probability. The standard sharp method (what Pinnacle uses). Pick this by default.
+        <strong>Power</strong>: solves for an exponent that pulls both sides down until they sum to exactly 100%. The method every PPS tool uses. It handles lopsided markets better than the others. Pick this by default.
       </div>
     </div>
 
@@ -776,6 +638,7 @@
 
     <div class="consensus" id="consensusCard">
       <div class="consensus-label">Consensus fair price</div>
+      <div class="consensus-method" id="consensusMethod" style="font-size:12px;color:rgba(255,255,255,0.55);text-align:center;margin:-4px 0 12px;">Power de-vig per book, then the weighted median across books.</div>
       <div class="consensus-grid">
         <div class="consensus-side">
           <div class="side-name" id="sideAName">Side A</div>
@@ -807,7 +670,7 @@
     <details class="how-to" id="howto">
       <summary>How to use this</summary>
       <div class="how-to-body">
-        <p><strong>What it does.</strong> You type the price for a 2-way market (over/under, side A/side B) at multiple sportsbooks. The calculator strips the vig from each book independently, then takes a weighted average of the fair probabilities to give you a single <em>consensus fair price</em>. That number is the benchmark you compare every other book's price against to find <a href="/learn-ev.html">+EV bets</a>.</p>
+        <p><strong>What it does.</strong> You type the price for a 2-way market (over/under, side A/side B) at multiple sportsbooks. The calculator strips the vig from each book independently, then takes the weighted median of the fair probabilities (the middle book once weights are counted) to give you a single <em>consensus fair price</em>. That number is the benchmark you compare every other book's price against to find <a href="/learn-ev.html">+EV bets</a>.</p>
 
         <p><strong>How to use it.</strong></p>
         <ul>
@@ -828,7 +691,8 @@
 
         <p><strong>Devig method.</strong></p>
         <ul>
-          <li><strong>Proportional</strong> (default) — divides each side's implied probability by the sum of both sides. The standard sharp method, and what Pinnacle's pricing implies. Use this 99% of the time.</li>
+          <li><strong>Power</strong> (default): solves for an exponent that pulls both sides down until they sum to exactly 100%. The method every PPS tool uses.</li>
+          <li><strong>Proportional</strong>: divides each side's implied probability by the sum of both sides. The most common method on other sites.</li>
           <li><strong>Additive</strong> — splits the total vig equally between both sides. A simpler approach, useful for symmetric markets like spreads. Slightly different result on lopsided markets.</li>
         </ul>
 
@@ -847,7 +711,7 @@
 </div>
 
 <div class="footer">
-  © 2026 Profit Path Sports · <a href="/index.html">Home</a> · <a href="/devig_calculator.html">Single-Book Devig</a> · <a href="/ev-calculator.html">EV Calculator</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/affiliate-disclosure.html">Affiliate</a>
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
 </div>
 
 <script>
@@ -856,7 +720,7 @@
   // ────────────────────────────────────────────────────────────
   let nextId = 1;
   let books = [];
-  let method = 'multiplicative';
+  let method = 'power';
 
   const presets = [
     { name: 'Pinnacle',   weight: 5 },
@@ -889,7 +753,18 @@
   }
   function devigPair(pA, pB, m) {
     if (pA === null || pB === null) return [null, null];
-    if (m === 'multiplicative') {
+    if (m === 'power') {
+      // House method: solve k so that pA^k + pB^k = 1.
+      if (pA <= 0 || pB <= 0 || pA >= 1 || pB >= 1) return [null, null];
+      if (pA + pB <= 1) { const t = pA + pB; return [pA / t, pB / t]; }
+      let lo = 1, hi = 100;
+      for (let i = 0; i < 100; i++) {
+        const k = (lo + hi) / 2;
+        if (Math.pow(pA, k) + Math.pow(pB, k) > 1) lo = k; else hi = k;
+      }
+      const k = (lo + hi) / 2;
+      return [Math.pow(pA, k), Math.pow(pB, k)];
+    } else if (m === 'multiplicative') {
       const sum = pA + pB;
       if (sum <= 0) return [null, null];
       return [pA / sum, pB / sum];
@@ -983,7 +858,8 @@
   }
 
   function recompute() {
-    let totalW = 0, weightedA = 0, weightedB = 0, totalVig = 0, vigCount = 0, used = 0;
+    let totalW = 0, totalVig = 0, vigCount = 0, used = 0;
+    const fairs = [];
     books.forEach(b => {
       const pa = parseOddsField(b.oddsA);
       const pb = parseOddsField(b.oddsB);
@@ -1013,8 +889,7 @@
         out.classList.remove('empty');
         out.innerHTML = `<span class="pct">${fmtPct(fA, 1)} / ${fmtPct(fB, 1)}</span><span class="amer">${fmtAmerican(fairAmerA)} / ${fmtAmerican(fairAmerB)}</span>`;
       }
-      weightedA += fA * w;
-      weightedB += fB * w;
+      fairs.push({ fA: fA, w: w });
       totalW += w;
       totalVig += vig;
       vigCount += 1;
@@ -1030,12 +905,16 @@
     const metaVig = document.getElementById('metaVig');
 
     if (totalW > 0 && used > 0) {
-      const cA = weightedA / totalW;
-      const cB = weightedB / totalW;
-      // Renormalize (rounding tolerance)
-      const sum = cA + cB;
-      const ncA = cA / sum;
-      const ncB = cB / sum;
+      // Weighted median of side A's fair probability. Equal weights give the plain median.
+      fairs.sort((x, y) => x.fA - y.fA);
+      const half = totalW / 2;
+      let cum = 0, ncA = fairs[fairs.length - 1].fA;
+      for (let i = 0; i < fairs.length; i++) {
+        cum += fairs[i].w;
+        if (Math.abs(cum - half) < 1e-9 && i + 1 < fairs.length) { ncA = (fairs[i].fA + fairs[i + 1].fA) / 2; break; }
+        if (cum > half) { ncA = fairs[i].fA; break; }
+      }
+      const ncB = 1 - ncA;
       priceA.textContent = fmtAmerican(impliedToAmerican(ncA));
       priceB.textContent = fmtAmerican(impliedToAmerican(ncB));
       pctA.textContent = fmtPct(ncA, 2);
@@ -1079,7 +958,8 @@
   // Method toggle
   // ────────────────────────────────────────────────────────────
   const methodHelpText = {
-    multiplicative: '<strong>Proportional</strong> — splits vig by each side\'s share of total implied probability. The standard sharp method (what Pinnacle uses). Pick this by default.',
+    power: '<strong>Power</strong>: solves for an exponent that pulls both sides down until they sum to exactly 100%. The method every PPS tool uses. It handles lopsided markets better than the others. Pick this by default.',
+    multiplicative: '<strong>Proportional</strong>: splits vig by each side\'s share of total implied probability. The most common method on other sites. Use it to match their number.',
     additive: '<strong>Additive</strong> — splits the total vig evenly between both sides (each side loses half the vig). Best for symmetric markets like spreads. Gives slightly different results on lopsided odds.'
   };
   document.getElementById('methodGroup').addEventListener('click', (e) => {
@@ -1088,6 +968,7 @@
       e.target.classList.add('active');
       method = e.target.dataset.method;
       document.getElementById('methodHelp').innerHTML = methodHelpText[method];
+      document.getElementById('consensusMethod').textContent = e.target.textContent + ' de-vig per book, then the weighted median across books.';
       recompute();
     }
   });

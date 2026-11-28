@@ -142,21 +142,39 @@
   margin: 8px 6px;
 }
 
-/* CTA */
-.tb-cta {
-  margin-left: auto;
-  background: #4DFF78;
-  color: #090909;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 17.5px;
-  font-weight: 800;
-  padding: 15px 28px;
-  border-radius: 12px;
-  text-decoration: none;
+/* Current page, "coming soon" tag, disabled Log in, external-link note */
+.tb-link.active { color: #00D4FF; }
+.tb-menu a.active { color: #00D4FF; background: rgba(0, 212, 255, 0.06); }
+.nav-soon {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 3px 8px;
   white-space: nowrap;
-  transition: filter .15s, transform .15s;
 }
-.tb-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.nav-ext {
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+/* Log in is a dead link until the board gate ships. */
+.tb-link.nav-disabled, .tb-link.nav-disabled:hover {
+  margin-left: auto;
+  color: rgba(240, 238, 232, 0.32);
+  background: none;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  cursor: not-allowed;
+  pointer-events: none;
+  padding-block: 9px;
+}
+.tb-links { flex: 1; }
+.tb-menu { max-height: calc(100vh - 120px); overflow-y: auto; }
 
 /* Burger — mobile only; opens the sidebar drawer */
 .tb-burger {
@@ -181,12 +199,14 @@ body.pps-sidebar-open .pps-sidebar-toggle { display: none !important; }
   body.pps-sidebar-open .pps-sidebar { transform: translateX(-100%) !important; }
 }
 
-/* Mid-size laptops: keep everything on one row without clipping the CTA */
+/* Mid-size laptops: keep everything on one row without clipping the last item */
 @media (min-width: 901px) and (max-width: 1360px) {
+  /* Three tagged items: the tag shortens to "soon" so the row still fits. */
+  .pps-topbar .nav-soon .ns-long { display: none; }
+  .pps-topbar .nav-soon { padding: 2px 6px; }
   .pps-topbar-inner { gap: 14px; height: 80px; }
   .tb-brand img { height: 44px; }
   .tb-link, .tb-item > button { font-size: 16px; padding: 10px 11px; }
-  .tb-cta { font-size: 15px; padding: 12px 18px; }
 }
 
 @media (max-width: 900px) {
@@ -194,9 +214,37 @@ body.pps-sidebar-open .pps-sidebar-toggle { display: none !important; }
   .tb-brand img { height: 40px; }
   .tb-burger { display: inline-flex; }
   .pps-topbar[data-below-hero] .tb-brand { opacity: 1; transform: none; pointer-events: auto; }
-  .tb-cta { font-size: 14.5px; padding: 11px 18px; }
 }
 
-/* ── Docile mode: hides anything marked data-docile-hidden, outranking
-   the sidebar's !important display guards. Remove with the markers. ── */
-[data-docile-hidden][data-docile-hidden][data-docile-hidden] { display: none !important; }
+
+/* Tools not finished yet: listed, no link. */
+.tb-menu .nav-off {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16.5px;
+  color: rgba(240, 238, 232, 0.32);
+  padding: 9px 12px;
+  cursor: default;
+  break-inside: avoid;
+}
+
+/* Narrowest desktop band: tighten so Log in stays on the row. */
+@media (min-width: 901px) and (max-width: 1010px) {
+  .pps-topbar-inner { gap: 8px; padding: 0 16px; }
+  .tb-brand img { height: 36px; }
+  .tb-link, .tb-item > button { font-size: 14.5px; padding: 9px 7px; }
+}
+
+/* Shared footer line for pages that had none (boards). */
+.pps-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding: 28px 20px;
+  color: rgba(255, 255, 255, 0.38);
+  font: 400 11px/1.7 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: .04em;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pps-footer a { color: rgba(255, 255, 255, 0.62); text-decoration: none; }
+.pps-footer a:hover { color: #00D4FF; }
+.pps-footer-note { margin-top: 6px; }

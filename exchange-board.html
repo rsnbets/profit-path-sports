@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exchange Board | PROFITPATH Sports</title>
+<meta name="description" content="A new tool for bettors who use exchanges. Sign up to hear when it opens.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exchange Board | PROFITPATH Sports">
+<meta property="og:description" content="A new tool for bettors who use exchanges. Sign up to hear when it opens.">
+<meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://profitpathsports.com/exchange-board.html">
+<meta property="og:site_name" content="PROFITPATH Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exchange Board">
+<meta name="twitter:description" content="A new tool for bettors who use exchanges. Sign up to hear when it opens.">
+<meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
+<meta name="theme-color" content="#090909">
+
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* PROFITPATH Sports brand: dark-only, green/cyan accents, Jakarta display + Space Grotesk data.
+   Tokens match cosmic-chrome-price-board.html so the boards read as one set. */
+:root{
+  --bg:#090909; --surface:#0D0D0D; --surface-2:#141414; --surface-3:#1C1C1C;
+  --text:#F0EEE8; --muted:rgba(255,255,255,0.62); --dim:rgba(255,255,255,0.30);
+  --border:rgba(255,255,255,0.05); --border-2:rgba(255,255,255,0.08);
+  --green:#4DFF78; --green-dim:rgba(77,255,120,0.15); --green-faint:rgba(77,255,120,0.06); --green-border:rgba(77,255,120,0.22);
+  --cyan:#00D4FF; --cyan-dim:rgba(0,212,255,0.12); --cyan-border:rgba(0,212,255,0.22);
+  --orange:#FF8C00; --orange-dim:rgba(255,140,0,0.14); --orange-border:rgba(255,140,0,0.3);
+  --red:#FF3D3D; --red-dim:rgba(255,61,61,0.12); --red-border:rgba(255,61,61,0.28);
+  --display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --data:'Space Grotesk',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--display);margin:0;padding-block:0 0;padding-inline:16px}
+.wrap{max-width:1060px;margin:0 auto;padding-block:28px 56px;display:grid;gap:18px}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.back-link{font:500 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .15s}
+.back-link:hover{color:var(--cyan)}
+.header-eyebrow{font:600 10px var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.035em;margin:0;text-wrap:balance;line-height:1.1;text-align:center}
+h1 span{color:var(--green)}
+.tagline{color:var(--muted);font-size:14.5px;margin:8px auto 0;max-width:68ch;line-height:1.5;font-family:var(--data);text-align:center}
+
+/* ── Release grid ── */
+.grid-label{font:600 10.5px var(--data);text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:6px 0 -6px;text-align:center}
+.boards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center}
+.bcard{background:var(--surface);border:1px solid var(--border-2);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text);transition:all .22s cubic-bezier(.16,1,.3,1)}
+a.bcard:hover{background:var(--surface-2);border-color:var(--cyan-border);transform:translateY(-2px)}
+.bcard.soon{opacity:.72}
+.bc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sport{font:600 10.5px var(--data);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.pill{display:inline-block;font:600 10px var(--data);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid;margin-left:auto;white-space:nowrap}
+.pill.live{background:var(--green-dim);color:var(--green);border-color:var(--green-border)}
+.pill.building{background:var(--orange-dim);color:var(--orange);border-color:var(--orange-border)}
+.pill.planned{background:transparent;color:var(--muted);border-color:var(--border-2)}
+.bc-body{display:flex;gap:14px;align-items:flex-start;flex:1}
+.bc-art{width:100px;flex:none;height:auto;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6));transition:transform .22s cubic-bezier(.16,1,.3,1)}
+a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
+.bc-copy{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.bc-body .bc-desc{margin-top:1px}
+.bc-name{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.bc-desc{font-size:13px;line-height:1.55;color:var(--muted);flex:1;font-family:var(--data)}
+.bc-foot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:11px;margin-top:2px}
+.rel{font:500 11.5px var(--data);color:var(--dim);letter-spacing:.02em}
+.cta{font:600 11.5px var(--data);letter-spacing:.04em;margin-left:auto;color:var(--cyan)}
+.cta.off{color:var(--dim)}
+
+/* ── Explainer notes ── */
+.notes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:6px}
+.note{background:var(--surface);border:1px solid var(--border-2);border-radius:12px;padding:16px 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.note h3{margin:0 0 8px;font-family:var(--data);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);font-weight:600}
+.note p{margin:0}
+.foot{color:var(--dim);font-size:12.5px;line-height:1.55;max-width:72ch;margin-inline:auto;font-family:var(--data);text-align:center}
+.foot a{color:var(--cyan);text-decoration:none}
+.footer{text-align:center;margin-top:12px;padding:28px 20px;color:var(--dim);font-size:11px;letter-spacing:.04em;line-height:1.7;border-top:1px solid var(--border)}
+.footer a{color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--cyan)}
+@media (max-width:560px){.pill{margin-left:0}.cta{margin-left:0}
+.boards{grid-template-columns:1fr}}
+
+/* ── Coming-soon page pieces ── */
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cards .bcard{min-height:0}
+.lead{font-size:16px;line-height:1.6;color:var(--text);max-width:62ch;margin:0 auto;text-align:center}
+.bc-list{margin:0;padding-left:18px;font:400 13px/1.6 var(--data);color:var(--muted)}
+/* Signup slot. Empty on purpose: the signup session drops the form in here. */
+.signup-placeholder{border:1px dashed var(--cyan-border);border-radius:12px;padding:22px 18px;text-align:center;background:var(--surface);max-width:520px;width:100%;margin:0 auto}
+.signup-placeholder .sp-title{font:700 16px var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.signup-placeholder .sp-note{font:400 13px/1.5 var(--data);color:var(--muted);margin:0}
+</style>
+<link rel="stylesheet" href="/styles/sidebar.css">
+<link rel="stylesheet" href="/styles/topbar.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR NAVIGATION ═══ -->
+<button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<aside class="pps-sidebar" id="ppsSidebar">
+  <div class="pps-sidebar-inner">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
+      <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
+    </a>
+    <nav class="pps-sidebar-nav">
+      <a class="pps-nav-link" href="/index.html">Home</a>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </nav>
+  </div>
+</aside>
+<!-- ═══ END SIDEBAR ═══ -->
+<!-- ═══ TOPBAR NAVIGATION ═══ -->
+<nav class="pps-topbar" id="ppsTopbar">
+  <div class="pps-topbar-inner">
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
+    <div class="tb-links">
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
+    </div>
+  </div>
+</nav>
+<script>
+(function () {
+  var bar = document.getElementById('ppsTopbar');
+  if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
+  document.querySelectorAll('.tb-item > button').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  if (bar.hasAttribute('data-below-hero')) {
+    var logo = null;
+    var onScroll = function () {
+      if (!logo) logo = document.querySelector('.hero-logo');
+      var past = logo ? logo.getBoundingClientRect().bottom <= bar.offsetHeight
+                      : bar.getBoundingClientRect().top <= 0;
+      if (past) bar.classList.add('stuck');
+      else bar.classList.remove('stuck');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onScroll);
+    else onScroll();
+  }
+})();
+</script>
+<!-- ═══ END TOPBAR ═══ -->
+
+<div class="wrap">
+  <div class="header-meta">
+    <a href="/index.html" class="back-link">← Home</a>
+    <span class="header-eyebrow">Exchange Board · Coming soon</span>
+  </div>
+
+  <div>
+    <h1>Exchange <span>Board</span></h1>
+    <p class="tagline">A new tool for bettors who use exchanges. Details when it opens.</p>
+  </div>
+
+  <!-- SIGNUP (exchange-board). GoHighLevel form "PPS signup - Exchange Board", embedded as GHL's own inline form.
+       Tags are added in GHL by the workflow of the same name, not by this page. -->
+  <div class="signup-placeholder" id="signup-exchange-board" data-signup-slot="exchange-board">
+    <p class="sp-title">The board is not open yet.</p>
+    <p class="sp-note">Leave an email and hear when it opens.</p>
+    <iframe src="https://api.leadconnectorhq.com/widget/form/OT1IB0mO11JP4cAeBN7N" style="width:100%;height:230px;border:none;border-radius:8px;margin-top:14px" id="inline-OT1IB0mO11JP4cAeBN7N" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="PPS signup - Exchange Board" data-height="230" data-layout-iframe-id="inline-OT1IB0mO11JP4cAeBN7N" data-form-id="OT1IB0mO11JP4cAeBN7N" title="PPS signup - Exchange Board"></iframe>
+  </div>
+  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+  <p class="foot">Math, not picks. PPS takes no bets and holds no funds.</p>
+</div>
+
+<div class="footer">
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+</div>
+
+<script>
+  /* Sidebar behavior */
+  (function() {
+    var body = document.body;
+    var toggle = document.getElementById('ppsSidebarToggle');
+    var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+    var isHome = (path === '/index.html' || path === '' || path === '/');
+
+    document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href === path || (isHome && href === '/index.html')) {
+        link.classList.add('active');
+        var parent = link.closest('details');
+        if (parent) parent.open = true;
+      }
+    });
+
+    toggle.addEventListener('click', function() {
+      body.classList.toggle('pps-sidebar-open');
+    });
+
+    var isDesktop = window.matchMedia('(min-width: 901px)').matches;
+    if (isDesktop && !isHome) {
+      body.classList.add('pps-sidebar-open');
+    }
+
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth >= 901) return;
+      if (!body.classList.contains('pps-sidebar-open')) return;
+      var sidebar = document.getElementById('ppsSidebar');
+      if (sidebar && !sidebar.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+        body.classList.remove('pps-sidebar-open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
