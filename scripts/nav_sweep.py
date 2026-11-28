@@ -13,6 +13,7 @@ CALCS / SOON / BOARDS below are kept as the record of what is listed there.
 import glob, re, sys
 
 CALCS = [
+    ("/bet-x-ray.html", "Bet X-Ray"),
     ("/odds_calculator.html", "Odds Converter"),
     ("/devig_calculator.html", "Devig"),
     ("/ev-calculator.html", "EV Calculator"),
@@ -32,7 +33,6 @@ SOON = [
     ("/consensus-calculator.html", "Consensus Devig"),
     ("/middle-calculator.html", "Middle"),
     ("/long-run-simulator.html", "Long Run Simulator"),
-    ("/bet-x-ray.html", "Bet X-Ray"),
 ]
 # In-season boards only. MLB boards come back in March.
 BOARDS = [

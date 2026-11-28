@@ -96,6 +96,21 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 .signup-placeholder{border:1px dashed var(--cyan-border);border-radius:12px;padding:22px 18px;text-align:center;background:var(--surface);max-width:520px;width:100%;margin:0 auto}
 .signup-placeholder .sp-title{font:700 16px var(--display);letter-spacing:-.01em;margin:0 0 6px}
 .signup-placeholder .sp-note{font:400 13px/1.5 var(--data);color:var(--muted);margin:0}
+
+/* Bet X-Ray feature card: the one calculator only this site has. */
+.xray-feature{display:block;position:relative;overflow:hidden;text-decoration:none;color:#F0EEE8;border-radius:16px;padding:26px 26px 22px;margin:0 auto;max-width:980px;width:100%;box-sizing:border-box;
+  background:linear-gradient(#0D0D0D,#0D0D0D) padding-box,linear-gradient(95deg,#4DFF78,#00D4FF) border-box;border:1.5px solid transparent;transition:transform .2s ease,box-shadow .2s ease;text-align:left}
+.xray-feature::after{content:'';position:absolute;right:-120px;top:-120px;width:360px;height:360px;pointer-events:none;background:radial-gradient(circle,rgba(77,255,120,.16) 0%,rgba(0,212,255,.08) 40%,rgba(0,0,0,0) 70%)}
+.xray-feature:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(0,212,255,.14);color:#F0EEE8}
+.xf-tag{display:inline-block;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#090909;background:linear-gradient(95deg,#4DFF78,#00D4FF);padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.xf-name{font:700 clamp(30px,4.4vw,44px)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 6px;background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;width:fit-content}
+.xf-line{font:600 clamp(15px,1.8vw,18px)/1.35 'Plus Jakarta Sans',sans-serif;color:#F0EEE8;margin:0 0 8px}
+.xf-desc{font:400 14px/1.6 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,.66);margin:0 0 16px;max-width:62ch}
+.xf-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;position:relative;z-index:1}
+.xf-steps li{font:600 11.5px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#00D4FF;border:1px solid rgba(0,212,255,.26);background:rgba(0,212,255,.05);border-radius:8px;padding:7px 11px}
+.xf-steps li b{color:rgba(255,255,255,.4);font-weight:600;margin-right:6px}
+.xf-cta{display:inline-block;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#090909;background:#4DFF78;border-radius:10px;padding:11px 18px;position:relative;z-index:1}
+@media (max-width:520px){.xray-feature{padding:22px 18px 18px}.xf-cta{display:block;text-align:center}}
 </style>
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
@@ -174,7 +189,7 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -206,10 +221,20 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 
   <div>
     <h1><span>Calculators</span></h1>
-    <p class="tagline">Free calculators. Each one answers a single question about a price or a stake.</p>
+    <p class="tagline">Free calculators. Bet X-Ray runs a whole bet in one pass. The rest each answer a single question about a price or a stake.</p>
   </div>
 
-  <div class="grid-label">Calculators</div>
+  <div class="grid-label">Our exclusive</div>
+  <a class="xray-feature" href="/bet-x-ray.html">
+    <span class="xf-tag">Only at Profit Path</span>
+    <div class="xf-name">Bet X-Ray</div>
+    <p class="xf-line">One bet, start to finish, on one screen.</p>
+    <p class="xf-desc">Enter the market and the price you can get. Bet X-Ray takes out the vig, measures your edge, sizes the stake and gives you a plain reading of the numbers. Four calculators' work in one pass.</p>
+    <ul class="xf-steps"><li><b>1</b>Fair price</li><li><b>2</b>Edge</li><li><b>3</b>Stake</li><li><b>4</b>Verdict</li></ul>
+    <span class="xf-cta">Open Bet X-Ray →</span>
+  </a>
+
+  <div class="grid-label">The basics</div>
   <div class="cards">
     <a class="bcard" href="/odds_calculator.html">
       <div class="bc-name">Odds Converter</div>

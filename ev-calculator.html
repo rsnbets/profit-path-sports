@@ -695,7 +695,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -881,7 +881,7 @@
           <li><em>Kelly Sizing</em>: how much to bet given your bankroll. Quarter-Kelly is the default. Most pros bet quarter or half, never full.</li>
         </ul>
 
-        <p><strong>Garbage in, garbage out.</strong> EV math is only as good as the fair odds you feed it. A fair price devigged off a soft book (BetMGM, Bet365) isn't sharp. Devig the sharpest market available (Pinnacle, Circa, or a sharp consensus).</p>
+        <p><strong>Garbage in, garbage out.</strong> EV math is only as good as the fair odds you feed it. A fair price devigged off a soft book (BetMGM, Bet365) isn't sharp. Devig the sharpest market available (Pinnacle, Circa, or a sharp consensus). Want devig, EV and Kelly in one pass? Use <a href="/bet-x-ray.html">Bet X-Ray</a>.</p>
       </div>
     </details>
 
