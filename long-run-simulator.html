@@ -416,6 +416,7 @@
       <button class="btn-add" id="btn-run" onclick="runSimulation()">⚡ Run Simulation</button>
       <button class="btn-clear" onclick="resetForm()">Reset</button>
     </div>
+    <p id="run-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;border:1px solid rgba(245,181,69,0.35);border-radius:8px;background:rgba(245,181,69,0.07);color:#F5B545;font:500 13.5px 'Plus Jakarta Sans',sans-serif;line-height:1.5;text-align:center"></p>
   </div>
 
   <div class="chart-panel">
@@ -440,7 +441,7 @@
     <ol class="how-to-steps">
       <li>Enter your <strong>edge per bet</strong>, e.g. 2% if you think your average bet is +2% EV. (If you don't know your real edge, use 1-3% as a realistic starting range.)</li>
       <li>Enter your <strong>stake size</strong> and the <strong>total number of bets</strong> you want to simulate.</li>
-      <li>Pick a Kelly fraction (or set a flat-stake mode) to match how you actually bet.</li>
+      <li>Pick a Kelly fraction to match how you actually bet.</li>
       <li>Read the <strong>best / median / worst</strong> bankroll outcomes from the Monte Carlo runs and the equity curve below.</li>
     </ol>
     <div class="how-to-note">
@@ -513,7 +514,14 @@
       document.getElementById('chart-legend').style.display='none';
     }
 
+    // Bad input: say why on the page and clear the old results, so stale numbers never sit under new inputs.
+    function runFail(msg){
+      const m=document.getElementById('run-msg'); m.textContent=msg; m.style.display='block';
+      ['s-median','s-best','s-worst','s-roi','s-pprofit','s-pruin'].forEach(function(id){const e=document.getElementById(id); if(e) e.textContent='\u2014';});
+      if(chart){chart.destroy();chart=null;}
+    }
     function runSimulation(){
+      document.getElementById('run-msg').style.display='none';
       const bankroll0=Number(document.getElementById('f-bankroll').value);
       const edgePct=Number(document.getElementById('f-edge').value);
       const americanOdds=document.getElementById('f-odds').value;
@@ -523,16 +531,16 @@
       document.getElementById('f-paths').value=nPaths;
 
       const dec=americanToDecimal(americanOdds);
-      if(!bankroll0||bankroll0<=0){alert('Starting bankroll must be greater than 0.');return;}
-      if(!dec){alert('Enter valid American odds (e.g. -110 or +120).');return;}
+      if(!bankroll0||bankroll0<=0){runFail('Starting bankroll must be greater than 0.');return;}
+      if(!dec){runFail('Enter valid American odds, like -110 or +120.');return;}
       const b=dec-1; // net decimal payoff per $1 risked
       const edge=edgePct/100;
       const pTrue=(1+edge)/dec;
-      if(pTrue<=0||pTrue>=1){alert('That edge/odds combination produces an impossible win probability. Try a smaller edge or different odds.');return;}
+      if(pTrue<=0||pTrue>=1){runFail('That edge and those odds give an impossible win probability. Try a smaller edge or different odds.');return;}
 
       const ruinThreshold=bankroll0*0.10;
       const stakeFracPerBet=kellyFrac*edge/b; // fraction of current bankroll per bet
-      if(stakeFracPerBet<=0){alert('Stake fraction is zero or negative. Check your edge and Kelly fraction.');return;}
+      if(stakeFracPerBet<=0){runFail('Kelly sizes each bet from your edge. With an edge of zero or less the stake is zero, so there is nothing to simulate. Enter a positive edge.');return;}
 
       // labels: day 0 .. day N
       const labels=[];for(let d=0;d<=days;d++)labels.push(d);
