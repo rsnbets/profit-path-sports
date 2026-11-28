@@ -333,6 +333,7 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -438,7 +439,7 @@
         <div class="p-meta">Every prop on every game: <strong>how often he's cleared his number</strong> over L5 / L10 / L20 / season, his last game, the matchup by position, and the injury designation.</div>
       </div>
     </div>
-    <div class="hdr-search hero-center">
+    <div data-gated class="hdr-search hero-center">
       <div class="search-wrap" id="searchWrap">
         <input type="text" id="searchIn" class="search-in" placeholder="Jump to any player, try &ldquo;Jokic&rdquo;…" autocomplete="off" spellcheck="false">
         <div class="search-drop" id="searchDrop"></div>
@@ -446,15 +447,16 @@
       <span class="hdr-hint">or browse the whole board below</span>
     </div>
   </div>
-  <div class="status-bar" id="statusBar">Loading…</div>
-  <div id="slateView">
-  <div class="section gsel-section">
+  <div data-pps-gate data-tags="tool-user" data-source="nba-slate"></div>
+  <div data-gated class="status-bar" id="statusBar">Loading…</div>
+  <div data-gated id="slateView">
+  <div data-gated class="section gsel-section">
     <div class="gsel-row">
       <span class="gsel-lbl">Showing</span>
       <div class="gsel-wrap"><select id="gameSel" class="gsel" title="Show one game, or every game on a date"></select></div>
     </div>
   </div>
-  <div class="section">
+  <div data-gated class="section">
     <div class="lines-head">
       <div class="section-label" id="mktLabel">Market</div>
       <div class="lines-head-right">
@@ -470,12 +472,12 @@
     </div>
     <div class="chip-row" id="mktChips"></div>
   </div>
-  <div class="section">
+  <div data-gated class="section">
     <div class="tbl-wrap"><table class="mini slate" id="slateTbl"></table></div>
     <div class="det-note" id="slateNote"></div>
   </div>
   </div><!-- /slateView -->
-  <div class="section" id="gradedSec" style="display:none">
+  <div data-gated class="section" id="gradedSec" style="display:none">
     <div class="g-head">
       <div>
         <div class="section-label" style="margin:0">Graded: every tracked prop against its closing line</div>
@@ -487,7 +489,7 @@
     <div class="tbl-wrap"><div id="gradedTbl"></div></div>
     <div class="det-note" id="gradedNote"></div>
   </div>
-  <div class="section" style="text-align:center;">
+  <div data-gated class="section" style="text-align:center;">
     <div class="det-note">🔥 <a href="/nba-hot-streaks.html">Streak Scanner</a> · ⚾🏈 <a href="/prop-shop.html">The Prop Shop</a> · sides &amp; totals → <a href="https://pps-hoops-board.vercel.app" target="_blank" rel="noopener">Hoops Board ↗</a> · math → <a href="/devig_calculator.html">devig</a> · <a href="/kelly-calculator.html">Kelly</a></div>
   </div>
 </div>

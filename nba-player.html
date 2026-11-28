@@ -373,6 +373,7 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -469,13 +470,13 @@
     <div class="title">🏀 NBA Prop&nbsp;Finder&nbsp;🏀</div>
     <p class="title-sub">Type any NBA player. Get <strong>every prop that matters on him</strong>: how often he clears any line over the <strong>season, last 20/10/5</strong> and <strong>against tonight's opponent</strong>, his game-by-game chart, home/away splits, what the opponent allows to his position, and the injury designation. Playoff games can be switched in or out. The posted line sits right next to the history.</p>
   </div>
-  <div class="section">
+  <div data-gated class="section">
     <div class="search-wrap big">
       <input type="text" id="searchIn" class="search-in" placeholder="Search any player, try “Jokic”…" autocomplete="off" spellcheck="false">
       <div class="search-drop" id="searchDrop"></div>
     </div>
   </div>
-  <div class="section landing-boards">
+  <div data-gated class="section landing-boards">
     <div class="section-label">Or start from a board</div>
     <div class="chip-row">
       <a class="chip" href="/nba-slate.html">🏀 NBA Prop Slate: every prop, by game 🏀</a>
@@ -488,7 +489,8 @@
 </div>
 
 <!-- ═══ PLAYER VIEW ═══ -->
-<div class="card" id="playerCard" style="display:none;">
+<div data-pps-gate data-tags="tool-user" data-source="nba-player"></div>
+<div data-gated class="card" id="playerCard" style="display:none;">
   <div class="p-header">
     <div class="p-topline">
       <a class="back-btn" href="/nba-slate.html" id="backBtn">← NBA Prop Slate</a>

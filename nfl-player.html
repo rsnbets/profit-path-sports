@@ -369,6 +369,7 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -465,13 +466,13 @@
     <div class="title">🏈 NFL Prop&nbsp;Finder&nbsp;🏈</div>
     <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong> — how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
   </div>
-  <div class="section">
+  <div data-gated class="section">
     <div class="search-wrap big">
       <input type="text" id="searchIn" class="search-in" placeholder="Search any player — try “Barkley”…" autocomplete="off" spellcheck="false">
       <div class="search-drop" id="searchDrop"></div>
     </div>
   </div>
-  <div class="section landing-boards">
+  <div data-gated class="section landing-boards">
     <div class="section-label">Or start from a board</div>
     <div class="chip-row">
       <a class="chip" href="/nfl-slate.html">🏈 NFL Prop Slate — every prop, by game 🏈</a>
@@ -482,7 +483,8 @@
 </div>
 
 <!-- ═══ PLAYER VIEW ═══ -->
-<div class="card" id="playerCard" style="display:none;">
+<div data-pps-gate data-tags="tool-user" data-source="nfl-player"></div>
+<div data-gated class="card" id="playerCard" style="display:none;">
   <div class="p-header">
     <div class="p-topline">
       <a class="back-btn" href="/nfl-slate.html" id="backBtn">← NFL Prop Slate</a>

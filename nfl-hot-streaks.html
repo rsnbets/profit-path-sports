@@ -188,6 +188,7 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -281,12 +282,13 @@
   <div class="header">
     <div class="hero-eyebrow">NFL · Active Streaks · Stats First</div>
     <div class="title">🏈 NFL Streak&nbsp;Scanner&nbsp;🏈</div>
-    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> — anytime TDs, rushing and receiving yardage, receptions, passing numbers — with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them. Live lines &amp; fair prices join once our NFL odds feed goes live.</p>
+    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> — anytime TDs, rushing and receiving yardage, receptions, passing numbers — with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
-  <div class="status-bar" id="statusBar">Loading streak data…</div>
+  <div data-pps-gate data-tags="tool-user" data-source="nfl-hot-streaks"></div>
+  <div data-gated class="status-bar" id="statusBar">Loading streak data…</div>
 
-  <div class="section">
+  <div data-gated class="section">
     <div class="section-label">Choose your prop</div>
     <div class="chip-row" id="chipsTd"><span class="chip-group-lbl">Touchdowns</span></div>
     <div class="chip-row" id="chipsRush"><span class="chip-group-lbl">Rushing</span></div>
@@ -304,7 +306,7 @@
     </div>
   </div>
 
-  <div class="section" style="padding:0;">
+  <div data-gated class="section" style="padding:0;">
     <div class="tbl-wrap">
       <table>
         <thead><tr>

@@ -188,6 +188,7 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -284,9 +285,10 @@
     <p class="title-sub">Pick a prop. See the <strong>longest active streaks in the league</strong>: points, rebounds, assists, threes, combos and defensive stats, with the run's length, the rate behind it, and <strong>who he plays next</strong>. Streaks carry across the season boundary, playoffs included, the way the broadcast counts them. Only games with minutes count. Live lines and fair prices join once the NBA odds feed is live.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
-  <div class="status-bar" id="statusBar">Loading streak data…</div>
+  <div data-pps-gate data-tags="tool-user" data-source="nba-hot-streaks"></div>
+  <div data-gated class="status-bar" id="statusBar">Loading streak data…</div>
 
-  <div class="section">
+  <div data-gated class="section">
     <div class="section-label">Choose your prop</div>
     <div class="chip-row" id="chipsScoring"><span class="chip-group-lbl">Scoring</span></div>
     <div class="chip-row" id="chipsBoards"><span class="chip-group-lbl">Rebounds &amp; assists</span></div>
@@ -305,7 +307,7 @@
     </div>
   </div>
 
-  <div class="section" style="padding:0;">
+  <div data-gated class="section" style="padding:0;">
     <div class="tbl-wrap">
       <table>
         <thead><tr>

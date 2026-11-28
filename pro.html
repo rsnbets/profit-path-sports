@@ -100,6 +100,7 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -200,14 +201,11 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
     <p class="tagline">All of our tools with live odds fed in, so you can find the best price. The tools are free now. Pro opens with baseball.</p>
   </div>
 
-  <!-- SIGNUP (pro-founding). GoHighLevel form "PPS signup - Pro founding", embedded as GHL's own inline form.
-       Tags are added in GHL by the workflow of the same name, not by this page. -->
-  <div class="signup-placeholder" id="signup-pro-founding" data-signup-slot="pro-founding">
+  <!-- SIGNUP. js/pps-gate.js renders the form here and posts to /api/signup with these tags and source. -->
+  <div class="signup-placeholder" id="signup-pro-founding" data-pps-form data-tags="lane-march" data-source="pro">
     <p class="sp-title">Founding list</p>
     <p class="sp-note">Email only.</p>
-    <iframe src="https://api.leadconnectorhq.com/widget/form/FJBRyqVOxAhTam9Qsczx" style="width:100%;height:230px;border:none;border-radius:8px;margin-top:14px" id="inline-FJBRyqVOxAhTam9Qsczx" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="PPS signup - Pro founding" data-height="230" data-layout-iframe-id="inline-FJBRyqVOxAhTam9Qsczx" data-form-id="FJBRyqVOxAhTam9Qsczx" title="PPS signup - Pro founding"></iframe>
   </div>
-  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </div>
 
 <div class="footer">

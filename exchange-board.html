@@ -100,6 +100,7 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -200,14 +201,11 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
     <p class="tagline">A new tool for bettors who use exchanges. Details when it opens.</p>
   </div>
 
-  <!-- SIGNUP (exchange-board). GoHighLevel form "PPS signup - Exchange Board", embedded as GHL's own inline form.
-       Tags are added in GHL by the workflow of the same name, not by this page. -->
-  <div class="signup-placeholder" id="signup-exchange-board" data-signup-slot="exchange-board">
+  <!-- SIGNUP. js/pps-gate.js renders the form here and posts to /api/signup with these tags and source. -->
+  <div class="signup-placeholder" id="signup-exchange-board" data-pps-form data-tags="lane-exchange" data-source="exchange-board">
     <p class="sp-title">The board is not open yet.</p>
     <p class="sp-note">Leave an email and hear when it opens.</p>
-    <iframe src="https://api.leadconnectorhq.com/widget/form/OT1IB0mO11JP4cAeBN7N" style="width:100%;height:230px;border:none;border-radius:8px;margin-top:14px" id="inline-OT1IB0mO11JP4cAeBN7N" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="PPS signup - Exchange Board" data-height="230" data-layout-iframe-id="inline-OT1IB0mO11JP4cAeBN7N" data-form-id="OT1IB0mO11JP4cAeBN7N" title="PPS signup - Exchange Board"></iframe>
   </div>
-  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 
   <p class="foot">Math, not picks. PPS takes no bets and holds no funds.</p>
 </div>

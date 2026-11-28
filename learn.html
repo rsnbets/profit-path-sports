@@ -100,6 +100,7 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
@@ -236,14 +237,11 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
     </div>
   </div>
 
-  <!-- SIGNUP (learn). GoHighLevel form "PPS signup - Learn", embedded as GHL's own inline form.
-       Tags are added in GHL by the workflow of the same name, not by this page. -->
-  <div class="signup-placeholder" id="signup-learn" data-signup-slot="learn">
+  <!-- SIGNUP. js/pps-gate.js renders the form here and posts to /api/signup with these tags and source. -->
+  <div class="signup-placeholder" id="signup-learn" data-pps-form data-tags="lane-exchange" data-source="learn">
     <p class="sp-title">Hear when the lessons open.</p>
     <p class="sp-note">One email list for the guide and the lessons.</p>
-    <iframe src="https://api.leadconnectorhq.com/widget/form/WxZndlFE1UuUolz7AsEC" style="width:100%;height:230px;border:none;border-radius:8px;margin-top:14px" id="inline-WxZndlFE1UuUolz7AsEC" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="PPS signup - Learn" data-height="230" data-layout-iframe-id="inline-WxZndlFE1UuUolz7AsEC" data-form-id="WxZndlFE1UuUolz7AsEC" title="PPS signup - Learn"></iframe>
   </div>
-  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 
   <p class="foot">While you wait, every calculator under <a href="/index.html#tools">Free Tools</a> works today.</p>
 </div>
