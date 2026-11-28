@@ -261,6 +261,15 @@
     var group = link.closest('details.pps-nav-group');
     if (group) group.setAttribute('open', '');
   });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
+  });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
     var onScroll = function () {
@@ -282,7 +291,7 @@
   <div class="header">
     <div class="hero-eyebrow">NBA · Active Streaks · Stats First</div>
     <div class="title">🏀 NBA Streak&nbsp;Scanner&nbsp;🏀</div>
-    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in the league</strong>: points, rebounds, assists, threes, combos and defensive stats, with the run's length, the rate behind it, and <strong>who he plays next</strong>. Streaks carry across the season boundary, playoffs included, the way the broadcast counts them. Only games with minutes count. Live lines and fair prices join once the NBA odds feed is live.</p>
+    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in the league</strong>: points, rebounds, assists, threes, combos and defensive stats, with the run's length, the rate behind it, and <strong>who he plays next</strong>. Streaks carry across the season boundary, playoffs included, the way the broadcast counts them. Only games with minutes count.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
   <div data-pps-gate data-tags="tool-user" data-source="nba-hot-streaks"></div>
@@ -333,11 +342,11 @@
     <li><strong>Tap a player</strong> to open his full prop page: clear rates at any line, game chart, home/away splits, matchup, playoff toggle.</li>
   </ol>
   <div class="how-to-note">
-    <em>Straight talk:</em> an 82-game sport produces long streaks by chance alone, rotations change nightly, and the market knows the same run you do. Use the streak to find the player. The price (coming when the feed is live) makes the bet.
+    <em>Straight talk:</em> an 82-game sport produces long streaks by chance alone, rotations change nightly, and the market knows the same run you do. Use the streak to find the player. The price decides whether it is worth a bet, and prices are part of Pro.
   </div>
   <div class="lock-in">
-    <span class="lock-lbl">🔒 Lock this in</span>
-    Until this season's games pile up, these runs come from <strong>last season, playoffs included</strong>, clearly tagged. The board flips to live form automatically as games land.
+    <span class="lock-lbl">★ Key point</span>
+    A streak tells you who to look at, not what to bet. Runs carry across the season boundary, <strong>playoffs included</strong>, and each one is tagged with the season it comes from.
   </div>
 </div>
 
@@ -426,7 +435,7 @@ async function boot(){
   status.textContent='Streaks through '+d
     +(DATA.gameDays? ' · '+DATA.seasonLabel+', '+DATA.gameDays+' game day'+(DATA.gameDays===1?'':'s')+' in'
                    : ' · carried from '+DATA.prevSeasonLabel+' incl. playoffs')
-    +' · every stat free · lines coming when the NBA feed is live';
+    +' · every stat free';
   status.className='status-bar ok';
 }
 

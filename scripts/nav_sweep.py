@@ -41,6 +41,9 @@ BOARDS = [
     ("https://nfl-ev-sigma.vercel.app/all.html", "All Sports EV Board", True),
 ]
 
+# Pages that belong to the Tools hub (the nav lights up Tools on them).
+TOOL_PAGES = ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+
 # Pages that carry no shared nav on purpose (dev pages, the account page, pick'em's own header).
 SKIP = {"brand-kit.html", "brand-brief-v2.html", "logo-test.html", "account.html"}
 
@@ -79,6 +82,9 @@ def sidebar():
 
 def topbar(below_hero):
     attr = " data-below-hero" if below_hero else ""
+    import json
+    calc_paths = json.dumps([h for h, _ in CALCS])
+    tool_paths = json.dumps(TOOL_PAGES)
     return f"""{TB_START}
 <nav class="pps-topbar" id="ppsTopbar"{attr}>
   <div class="pps-topbar-inner">
@@ -128,6 +134,15 @@ def topbar(below_hero):
     link.classList.add('active');
     var group = link.closest('details.pps-nav-group');
     if (group) group.setAttribute('open', '');
+  }});
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {{
+    '/calculators.html': {calc_paths},
+    '/tools.html': {tool_paths}
+  }};
+  Object.keys(HUBS).forEach(function (hub) {{
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) {{ l.classList.add('active'); }});
   }});
   if (bar.hasAttribute('data-below-hero')) {{
     var logo = null;

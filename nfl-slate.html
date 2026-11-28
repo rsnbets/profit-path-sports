@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏈 NFL Prop Slate</title>
   <meta name="description" content="Every prop on every game this week — hit rates over L5/L10/season against the live line, matchup rank and the injury report, by market.">
@@ -404,6 +403,15 @@
     var group = link.closest('details.pps-nav-group');
     if (group) group.setAttribute('open', '');
   });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
+  });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
     var onScroll = function () {
@@ -498,7 +506,7 @@
     <li><strong>Matchup</strong> is what this week's opponent has allowed per game to his position, ranked 1–32 (1 = stingiest; green = soft). <strong>Report</strong> is the official injury designation — the questionable ones are the ones to skip.</li>
   </ol>
   <div class="lock-in">
-    <span class="lock-lbl">🔒 Lock this in</span>
+    <span class="lock-lbl">★ Key point</span>
     A hit rate is a description, not a prediction. The price is what you pay for it — <strong>a 9/10 at −160 and a 6/10 at +120 can be the same bet.</strong>
   </div>
 </div>

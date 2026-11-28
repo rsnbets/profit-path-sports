@@ -261,6 +261,15 @@
     var group = link.closest('details.pps-nav-group');
     if (group) group.setAttribute('open', '');
   });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html", "/edge-finder.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
+  });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
     var onScroll = function () {
@@ -332,11 +341,11 @@
     <li><strong>Tap a player</strong> to open his full prop page — clear rates at any line, game chart, home/away splits.</li>
   </ol>
   <div class="how-to-note">
-    <em>Straight talk:</em> football is a 17-game sample sport. Every streak here is short by baseball standards, defenses change weekly, and the market knows the same run you do. Use the streak to find the player — the price (coming soon) makes the bet.
+    <em>Straight talk:</em> football is a 17-game sample sport. Every streak here is short by baseball standards, defenses change weekly, and the market knows the same run you do. Use the streak to find the player. The price decides whether it is worth a bet, and prices are part of Pro.
   </div>
   <div class="lock-in">
-    <span class="lock-lbl">🔒 Lock this in</span>
-    Until Week 1 is in the books, these runs come from <strong>2025 (playoffs included)</strong> — clearly tagged. The board flips to live 2026 form automatically as weeks land.
+    <span class="lock-lbl">★ Key point</span>
+    A streak tells you who to look at, not what to bet. Runs carry across the season boundary, <strong>playoffs included</strong>, and each one is tagged with the season it comes from.
   </div>
 </div>
 
@@ -426,7 +435,7 @@ async function boot(){
   status.textContent='Streaks through '+d
     +(DATA.weeksPlayed? ' · '+DATA.season+' week '+DATA.weeksPlayed
                       : ' · carried from '+DATA.prevSeason+' incl. playoffs')
-    +' · every stat free · lines coming soon';
+    +' · every stat free';
   status.className='status-bar ok';
 }
 
