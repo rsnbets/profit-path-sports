@@ -16,7 +16,7 @@
    Tags call, which leaves the tags it already has in place. */
 
 const GHL = 'https://services.leadconnectorhq.com';
-const ALLOWED_TAGS = new Set(['tool-user', 'lane-exchange', 'lane-march']);
+const ALLOWED_TAGS = new Set(['tool-user', 'calc-user', 'lane-exchange', 'lane-march']);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SOURCE_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
