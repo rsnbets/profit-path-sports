@@ -5,7 +5,7 @@ and topbar blocks on every page from the one template below. Idempotent.
     python3 scripts/nav_sweep.py
 
 Home, Tools, Calculators, Coming Soon, Log in (Rob, 2026-11-28).
-Exchange Board, Learn and Pro are reached from coming-soon.html.
+Learn and Pro are reached from coming-soon.html.
 Tools and Calculators are plain links to the two hub pages (Rob, 2026-11-28);
 the lists of individual tools live on tools.html and calculators.html.
 CALCS / SOON / BOARDS below are kept as the record of what is listed there.
