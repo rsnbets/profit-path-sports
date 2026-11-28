@@ -15,23 +15,24 @@ import glob, re, sys
 CALCS = [
     ("/odds_calculator.html", "Odds Converter"),
     ("/devig_calculator.html", "Devig"),
-    ("/consensus-calculator.html", "Consensus Devig"),
     ("/ev-calculator.html", "EV Calculator"),
     ("/kelly-calculator.html", "Kelly"),
     ("/hedge-calculator.html", "Hedge"),
     ("/arb-calculator.html", "Arbitrage"),
-    ("/middle-calculator.html", "Middle"),
     ("/parlay-calculator.html", "Parlay"),
+    ("/round-robin-calculator.html", "Round Robin"),
     ("/bonus-converter.html", "Bonus Bet Converter"),
     ("/percent-odds-calculator.html", "Percent Odds"),
-    ("/long-run-simulator.html", "Long Run Simulator"),
-    ("/bet-x-ray.html", "Bet X-Ray"),
 ]
 # Not finished. Shown in the menu as plain text with no link (Rob, 2026-11-28).
 # The pages stay reachable by URL. To relaunch one, move its line back into CALCS.
 SOON = [
     ("/bet-tracker.html", "Bet Tracker"),
     ("/dfs-slip-checker.html", "DFS Slip Checker"),
+    ("/consensus-calculator.html", "Consensus Devig"),
+    ("/middle-calculator.html", "Middle"),
+    ("/long-run-simulator.html", "Long Run Simulator"),
+    ("/bet-x-ray.html", "Bet X-Ray"),
 ]
 # In-season boards only. MLB boards come back in March.
 BOARDS = [

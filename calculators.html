@@ -174,7 +174,7 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/consensus-calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/middle-calculator.html", "/parlay-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html", "/long-run-simulator.html", "/bet-x-ray.html"],
+    '/calculators.html': ["/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -217,13 +217,8 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
       <div class="bc-foot"><span class="cta">Open →</span></div>
     </a>
     <a class="bcard" href="/devig_calculator.html">
-      <div class="bc-name">Devig</div>
-      <div class="bc-desc">Take the vig out of a two-sided market to see the fair price. Power method by default.</div>
-      <div class="bc-foot"><span class="cta">Open →</span></div>
-    </a>
-    <a class="bcard" href="/consensus-calculator.html">
-      <div class="bc-name">Consensus Devig</div>
-      <div class="bc-desc">Devig several books at once and get one fair price: the weighted median across them.</div>
+      <div class="bc-name">Devig and Hold</div>
+      <div class="bc-desc">Take the vig out of a two-sided market to see the fair price, and see the hold the book is charging.</div>
       <div class="bc-foot"><span class="cta">Open →</span></div>
     </a>
     <a class="bcard" href="/ev-calculator.html">
@@ -236,6 +231,16 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
       <div class="bc-desc">Turn an edge and a bankroll into a stake. Full, half and quarter Kelly.</div>
       <div class="bc-foot"><span class="cta">Open →</span></div>
     </a>
+    <a class="bcard" href="/parlay-calculator.html">
+      <div class="bc-name">Parlay</div>
+      <div class="bc-desc">Combined odds, implied probability and payout for any number of legs.</div>
+      <div class="bc-foot"><span class="cta">Open →</span></div>
+    </a>
+    <a class="bcard" href="/round-robin-calculator.html">
+      <div class="bc-name">Round Robin</div>
+      <div class="bc-desc">Every smaller parlay your picks can make. Shows the number of bets, the total risk and what you net if some legs lose.</div>
+      <div class="bc-foot"><span class="cta">Open →</span></div>
+    </a>
     <a class="bcard" href="/hedge-calculator.html">
       <div class="bc-name">Hedge</div>
       <div class="bc-desc">Size the other side of a bet you already hold. Shows what you net each way.</div>
@@ -246,16 +251,6 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
       <div class="bc-desc">Two prices at two books. Shows whether they make an arb and the stake for each side.</div>
       <div class="bc-foot"><span class="cta">Open →</span></div>
     </a>
-    <a class="bcard" href="/middle-calculator.html">
-      <div class="bc-name">Middle</div>
-      <div class="bc-desc">Both sides at different numbers. Shows the worst case, the middle payout and the break-even hit rate.</div>
-      <div class="bc-foot"><span class="cta">Open →</span></div>
-    </a>
-    <a class="bcard" href="/parlay-calculator.html">
-      <div class="bc-name">Parlay</div>
-      <div class="bc-desc">Combined odds, implied probability and payout for any number of legs.</div>
-      <div class="bc-foot"><span class="cta">Open →</span></div>
-    </a>
     <a class="bcard" href="/bonus-converter.html">
       <div class="bc-name">Bonus Bet Converter</div>
       <div class="bc-desc">The hedge stake that turns a bonus bet into the same cash either way, and the conversion rate.</div>
@@ -264,16 +259,6 @@ a.bcard:hover .bc-art{transform:translateY(-2px) scale(1.03)}
     <a class="bcard" href="/percent-odds-calculator.html">
       <div class="bc-name">Percent Odds</div>
       <div class="bc-desc">Prediction market percentages as American odds, with each exchange's fee applied.</div>
-      <div class="bc-foot"><span class="cta">Open →</span></div>
-    </a>
-    <a class="bcard" href="/long-run-simulator.html">
-      <div class="bc-name">Long Run Simulator</div>
-      <div class="bc-desc">Simulates many bankroll paths for an edge and a Kelly fraction. Shows the median, the good runs and the bad ones.</div>
-      <div class="bc-foot"><span class="cta">Open →</span></div>
-    </a>
-    <a class="bcard" href="/bet-x-ray.html">
-      <div class="bc-name">Bet X-Ray</div>
-      <div class="bc-desc">One bet, start to finish: fair price, edge, Kelly stake and a plain reading of the numbers.</div>
       <div class="bc-foot"><span class="cta">Open →</span></div>
     </a>
   </div>
