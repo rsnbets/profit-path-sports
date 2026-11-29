@@ -351,7 +351,7 @@
   <div class="header">
     <div class="hero-eyebrow">MLB · Every Player · Every Prop</div>
     <div class="title">Player Prop&nbsp;Finder</div>
-    <p class="title-sub">Type any MLB player. Get <strong>every prop that matters on him</strong> — tonight's lines with the fair price, how often he's actually cleared each number over the <strong>season, last 15/10/5</strong> and <strong>against tonight's opponent</strong>, his game-by-game chart, splits, and the head-to-head history.</p>
+    <p class="title-sub">Type any MLB player. Get <strong>every prop that matters on them</strong> — tonight's lines with the fair price, how often they've actually cleared each number over the <strong>season, last 15/10/5</strong> and <strong>against tonight's opponent</strong>, their game-by-game chart, splits, and the head-to-head history.</p>
   </div>
   <div class="section">
     <div class="search-wrap big">
@@ -403,7 +403,7 @@
         <button type="button" data-side="0" class="active">Over</button>
         <button type="button" data-side="1">Under</button>
       </div>
-      <div class="stepper" title="Explore any threshold — his history recomputes instantly">
+      <div class="stepper" title="Explore any threshold — their history recomputes instantly">
         <button type="button" id="stepDn">−</button>
         <span class="stepper-val" id="stepVal">O0.5</span>
         <button type="button" id="stepUp">+</button>
@@ -415,7 +415,7 @@
   </div>
 
   <div class="section">
-    <div class="section-label" id="clearLabel">How often he clears it</div>
+    <div class="section-label" id="clearLabel">How often they clear it</div>
     <div class="win-grid" id="winGrid"></div>
   </div>
 
@@ -454,11 +454,11 @@
     <li><strong>Search a player, pick a prop.</strong> The line chips are tonight's actual posted lines — best Over and Under price across every book we track, with the vig-free fair price beside each.</li>
     <li><strong>Read the clear rates.</strong> Season is the anchor; L15/L10/L5 show form; vs Opp shows the head-to-head — with the sample size printed right on it, because three games is a coin flip, not a pattern.</li>
     <li><strong>Use the − / + stepper</strong> to test any threshold. His whole history recomputes instantly — useful for alt lines the books haven't posted yet.</li>
-    <li><strong>Check the chart.</strong> Bars are his actual game-by-game numbers; the dotted line is the threshold. Green cleared it, red didn't.</li>
+    <li><strong>Check the chart.</strong> Bars are their actual game-by-game numbers; the dotted line is the threshold. Green cleared it, red didn't.</li>
     <li><strong>Splits and head-to-head are context, not verdicts.</strong> A 6-for-30 vs lefties or a 2-for-9 against tonight's starter is trivia until the sample gets real.</li>
   </ol>
   <div class="how-to-note">
-    <em>The order matters:</em> the market's <strong>fair price</strong> is the market's answer; his history is your evidence for disagreeing with it. If they agree, there's no bet — no matter how pretty the clear rate looks.
+    <em>The order matters:</em> the market's <strong>fair price</strong> is the market's answer; their history is your evidence for disagreeing with it. If they agree, there's no bet — no matter how pretty the clear rate looks.
   </div>
   <div class="lock-in">
     <span class="lock-lbl">★ Key point</span>
@@ -765,7 +765,7 @@ function renderLadder(){
   if(!LINES.length){
     wrap.innerHTML='';
     note.style.display='block';
-    note.textContent=ODDS_OK?'No '+PROP.label.toLowerCase()+' line posted on him tonight — the stepper still works on his history.'
+    note.textContent=ODDS_OK?'No '+PROP.label.toLowerCase()+' line posted on them tonight — the stepper still works on their history.'
       :'Odds still loading…';
     return;
   }
@@ -811,8 +811,8 @@ function renderClearRates(){
   for(const[k,lbl,rows]of windows) WINDOWS_MAP[k]={label:lbl,rows};
   if(!WINDOWS_MAP[WINSEL]) WINSEL='l20';   // vs-opp can vanish on an off day
   document.getElementById('clearLabel').innerHTML=(SIDE
-    ?'How often he stays UNDER '+LINE+' '+esc(PROP.label.toLowerCase())
-    :'How often he clears O'+LINE+' '+esc(PROP.label.toLowerCase()))
+    ?'How often they stay UNDER '+LINE+' '+esc(PROP.label.toLowerCase())
+    :'How often they clear O'+LINE+' '+esc(PROP.label.toLowerCase()))
     +' <span class="win-hint">· tap a window to chart it'+(kind==='pit'?' · starts only — relief cameos excluded':'')+'</span>';
   document.getElementById('winGrid').innerHTML=windows.map(([key,lbl,rows])=>{
     const cr=clearRate(rows,kind);
@@ -902,7 +902,7 @@ function renderSplits(){
           +'<td class="r">'+(pa?Math.round(100*v[idx('baseOnBalls')]/pa)+'%':'—')+'</td>'
           +'<td class="r">'+(pa?Math.round(100*v[idx('strikeOuts')]/pa)+'%':'—')+'</td></tr>';
       }).join('')+'</tbody>';
-    note.textContent='vs-hand = how he hits lefty/righty pitching this season.';
+    note.textContent='vs-hand = how they hit lefty/righty pitching this season.';
   }else{
     tbl.innerHTML='<thead><tr><th></th><th class="r">BF</th><th class="r">K%</th><th class="r">BB%</th><th class="r">H</th><th class="r">HR</th><th class="r">ER</th></tr></thead><tbody>'
       +rows.map(([c,lbl])=>{
@@ -922,7 +922,7 @@ async function renderBvP(g){
   const label=document.getElementById('bvpLabel'),body=document.getElementById('bvpBody');
   if(GROUP==='pit'){
     label.textContent='Head-to-head';
-    body.innerHTML='For a pitcher, the head-to-head IS the vs-opponent column above — his starts against '+(g?esc(g.opp):'tonight\'s opponent')+' are already in the clear rates.';
+    body.innerHTML='For a pitcher, the head-to-head IS the vs-opponent column above — their starts against '+(g?esc(g.opp):'tonight\'s opponent')+' are already in the clear rates.';
     return;
   }
   if(!g||!g.oppProbable){
@@ -938,7 +938,7 @@ async function renderBvP(g){
     const data=await r.json();
     let tot=null;
     for(const b of data.stats||[]) if(b.type&&b.type.displayName==='vsPlayerTotal') tot=(b.splits||[])[0];
-    if(!tot){ body.innerHTML='Never faced him.'; return; }
+    if(!tot){ body.innerHTML='Never faced them.'; return; }
     const st=tot.stat,pa=st.plateAppearances||0;
     body.innerHTML='<div class="bvp-line"><span class="mono">'+(st.hits||0)+'/'+(st.atBats||0)+'</span> ('
       +(st.avg||'—')+') · '+(st.homeRuns||0)+' HR · '+(st.baseOnBalls||0)+' BB · '+(st.strikeOuts||0)+' K · '+pa+' PA</div>'

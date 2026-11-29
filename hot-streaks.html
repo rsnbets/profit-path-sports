@@ -335,10 +335,10 @@
   <ol class="how-to-steps">
     <li><strong>Pick the prop</strong> you're interested in — Over 0.5 hits, Over 1.5 total bases, pitcher Ks, whatever you'd actually bet.</li>
     <li><strong>Read the streak</strong> — that's how many straight games (or starts) the player has cashed that exact bet. The dots show the last 15: green cashed, red missed.</li>
-    <li><strong>Switch the ranking</strong> if you want recency over perfection — <strong>Last 5 / 10 / 15</strong> ranks by most cashes in that window, which catches the guy who's 9-of-10 but missed once and lost his "streak."</li>
+    <li><strong>Switch the ranking</strong> if you want recency over perfection — <strong>Last 5 / 10 / 15</strong> ranks by most cashes in that window, which catches the guy who's 9-of-10 but missed once and lost their "streak."</li>
     <li><strong>Check the season rate</strong> next to it. A 9-game run from a guy who clears the bar 70% of the season is a very different animal than a 9-game run from a 45% guy.</li>
     <li><strong>Look at the price.</strong> Best Over is the top live price across every book we track. Fair Odds is the vig-free market consensus — what the bet is "really worth" tonight.</li>
-    <li><strong>Tap a row</strong> to see every line the books have posted for him tonight — tap any of them to compare the Over price across all books and shop the number before you bet.</li>
+    <li><strong>Tap a row</strong> to see every line the books have posted for them tonight — tap any of them to compare the Over price across all books and shop the number before you bet.</li>
     <li><strong>"No O0.5 line" means exactly that.</strong> Some players only get an alt line hung (a 2+ hits price with no 1+ price). This board won't quote you that number next to a 1+ streak, because it's a different bet — open the row and the alt lines are there, clearly labelled.</li>
   </ol>
   <div class="how-to-note">
@@ -560,7 +560,7 @@ function toggleDetail(tr,m,lines,exact){
       return '<div class="bk'+(isBest?' best':'')+'"><span class="bk-name">'+bookName(b)+'</span>'
         +'<span class="bk-odds">'+(arr[0]??'—')+'</span></div>';
     }).join('');
-    const warn=exact?'':'<div class="det-warn">No O'+m.line+' line is posted for him tonight, so this board can\'t price the '
+    const warn=exact?'':'<div class="det-warn">No O'+m.line+' line is posted for them tonight, so this board can\'t price the '
       +m.label.toLowerCase()+' streak itself. The lines below are different bets — read them as such.</div>';
     td.innerHTML=warn
       +'<div class="det-title">Lines posted tonight — tap to compare books</div>'
