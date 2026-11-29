@@ -2875,9 +2875,41 @@
 .xf-steps li{font:600 11.5px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#00D4FF;border:1px solid rgba(0,212,255,.26);background:rgba(0,212,255,.05);border-radius:8px;padding:7px 11px}
 .xf-steps li b{color:rgba(255,255,255,.4);font-weight:600;margin-right:6px}
 .xf-cta{display:inline-block;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#090909;background:#4DFF78;border-radius:10px;padding:11px 18px;position:relative;z-index:1}
+/* Bet X-Ray feature: copy on the left, a worked example on the right. */
+.xray-feature{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+@media (min-width:820px){.xray-feature{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px}}
+.xf-copy{position:relative;z-index:1;min-width:0}
+.xf-demo{position:relative;z-index:1;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#090909;padding:16px 16px 14px;font-family:'Plus Jakarta Sans',sans-serif}
+.xf-demo-tag{font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F5B545;margin-bottom:10px}
+.xf-demo-in{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.6)}
+.xf-demo-in b{font:600 15px 'Space Grotesk',system-ui,sans-serif;color:#F0EEE8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xf-demo-out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.xf-demo-out div{background:#141414;border-radius:8px;padding:9px 8px;text-align:center}
+.xf-demo-out i{display:block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:3px}
+.xf-demo-out b{font:700 17px 'Space Grotesk',system-ui,sans-serif;color:#F0EEE8;font-variant-numeric:tabular-nums}
+.xf-demo-verdict{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:3px solid #4DFF78;background:rgba(77,255,120,.07);border-radius:6px;padding:9px 12px}
+.xf-demo-verdict b{font:700 17px 'Space Grotesk',system-ui,sans-serif;color:#4DFF78}
+.xf-demo-verdict span{font-size:11px;color:rgba(255,255,255,.5);text-align:right}
 @media (max-width:520px){.xray-feature{padding:22px 18px 18px}.xf-cta{display:block;text-align:center}}
 .home-xray{max-width:1160px;margin:0 auto 26px;padding:0 20px;box-sizing:border-box}
 .home-xray .xray-feature{max-width:none}
+</style>
+<style id="home-hero">
+/* Home hero. Brand type, one headline, two buttons. */
+.hm-hero{max-width:900px;margin:0 auto;padding:64px 20px 44px;text-align:center;position:relative}
+.hm-hero::before{content:'';position:absolute;left:50%;top:40px;width:min(720px,100%);height:260px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at center,rgba(77,255,120,.13) 0%,rgba(0,212,255,.07) 40%,rgba(0,0,0,0) 70%);filter:blur(30px)}
+.hm-hero > *{position:relative}
+.hm-eyebrow{font:600 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#4DFF78;margin:0 0 18px}
+.hm-h1{font:700 clamp(38px,6.4vw,72px)/1.04 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em;color:#F0EEE8;margin:0 0 18px}
+.hm-h1 span{background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hm-pitch{font:400 clamp(16px,2vw,19.5px)/1.5 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,.72);max-width:34em;margin:0 auto 26px}
+.hm-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+.hm-btn{display:inline-block;font:700 15px 'Plus Jakarta Sans',sans-serif;padding:14px 22px;border-radius:10px;text-decoration:none;color:#F0EEE8;border:1px solid rgba(255,255,255,.18);background:transparent;transition:all .15s}
+.hm-btn:hover{border-color:#00D4FF;color:#00D4FF}
+.hm-btn.primary{background:#4DFF78;border-color:#4DFF78;color:#090909}
+.hm-btn.primary:hover{background:#7CFF9C;border-color:#7CFF9C;color:#090909}
+.hm-trust{font:500 13px 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,.5);margin:0}
+@media (max-width:520px){.hm-hero{padding:44px 18px 30px}.hm-btn{flex:1 1 100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -2982,34 +3014,36 @@
 <!-- ═══ END TOPBAR ═══ -->
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-inner" style="padding-bottom: 20px;">
-
-      <div class="hero-eyebrow">Tools · Calculators · Math</div>
-      <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="hero-logo" style="margin-bottom: 0;">
+  <section class="hm-hero">
+    <div class="hm-eyebrow">Free tools · Free calculators · No picks</div>
+    <h1 class="hm-h1">Honest math <span>for sports bettors.</span></h1>
+    <p class="hm-pitch">Free calculators and tools that show what a bet is worth before you place it.</p>
+    <div class="hm-cta">
+      <a class="hm-btn primary" href="/bet-x-ray.html">Try Bet X-Ray →</a>
+      <a class="hm-btn" href="/tools.html">See the free tools</a>
     </div>
-  </div>
-
-  
-
-  <div class="hero">
-    <div class="hero-inner" style="padding-top: 34px;">
-
-      <h1 class="hero-headline">Honest math <span class="accent">for sports bettors.</span></h1>
-      <p class="hero-pitch">Profit Path Sports makes free calculators and tools that show what a bet is worth before you place it. <strong>No picks. We earn nothing from how much you bet.</strong></p>
-
-    </div>
-  </div>
+    <p class="hm-trust">No picks. No affiliate links. We earn nothing from how much you bet.</p>
+  </section>
 
   <!-- FEATURE: Bet X-Ray, the calculator only this site has. -->
   <div class="home-xray">
   <a class="xray-feature" href="/bet-x-ray.html">
+    <div class="xf-copy">
     <span class="xf-tag">Only at Profit Path</span>
     <div class="xf-name">Bet X-Ray</div>
     <p class="xf-line">One bet, start to finish, on one screen.</p>
     <p class="xf-desc">Enter the market and the price you can get. Bet X-Ray takes out the vig, measures your edge, sizes the stake and gives you a plain reading of the numbers. Four calculators' work in one pass.</p>
     <ul class="xf-steps"><li><b>1</b>Fair price</li><li><b>2</b>Edge</li><li><b>3</b>Stake</li><li><b>4</b>Verdict</li></ul>
     <span class="xf-cta">Open Bet X-Ray →</span>
+  
+    </div>
+    <div class="xf-demo" aria-label="A worked example">
+      <div class="xf-demo-tag">Example</div>
+      <div class="xf-demo-in"><span>Sharp book</span><b>+105 / −125</b></div>
+      <div class="xf-demo-in"><span>Your book</span><b>+122</b></div>
+      <div class="xf-demo-out"><div><i>Fair price</i><b>+115</b></div><div><i>Your edge</i><b>+3.32%</b></div><div><i>Stake</i><b>$13.61</b></div></div>
+      <div class="xf-demo-verdict"><b>Solid +EV</b><span>Half Kelly on $1,000</span></div>
+    </div>
   </a>
   </div>
 
