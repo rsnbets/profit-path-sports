@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hedge Calculator — Lock In Your Result | PROFITPATH Sports</title>
-<meta name="description" content="Hedge calculator — bet the other side of a live ticket to lock in profit, win back your stake, or take a custom split. Exact hedge stake, both outcomes side by side. Free.">
+<title>Hedge Calculator: Size the Other Side | PROFITPATH Sports</title>
+<meta name="description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Hedge Calculator — Lock In Your Result | PROFITPATH Sports">
-<meta property="og:description" content="Bet the other side of a live ticket to lock in a result. Equal profit, stake-back, or custom. Free, no signup.">
+<meta property="og:title" content="Hedge Calculator: Size the Other Side | PROFITPATH Sports">
+<meta property="og:description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://profitpathsports.com/hedge-calculator.html">
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hedge Calculator — Lock In Your Result">
-<meta name="twitter:description" content="Bet the other side of a live ticket to lock in a result. Equal profit, stake-back, or custom.">
+<meta name="twitter:title" content="Hedge Calculator: Size the Other Side">
+<meta name="twitter:description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -123,7 +123,7 @@
     content: '';
     position: absolute;
     left: 50%; top: 50%;
-    width: 620px; height: 220px;
+    width: min(620px, 100%); height: 220px;
     transform: translate(-50%, -50%);
     background: radial-gradient(ellipse at center,
                   rgba(77,255,120,0.18) 0%,
@@ -135,7 +135,7 @@
   }
   .title-row > * { position: relative; z-index: 1; }
   .header h1 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis: none;
     font-size: clamp(40px, 6vw, 66px);
     line-height: 1.1;
@@ -495,6 +495,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -815,196 +817,43 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -1012,20 +861,44 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -1048,18 +921,18 @@
 
   <div class="header">
     <div class="header-meta">
-      <a href="/index.html" class="back-link">← Back</a>
-      <span class="header-eyebrow">★ Free · No Signup ★</span>
+      <a href="/calculators.html" class="back-link">← Calculators</a>
+      <span class="header-eyebrow">Free Tool · Hedge</span>
     </div>
     <div class="title-row">
       <h1>Hedge Calculator</h1>
     </div>
     <p class="tagline">
-      <span>Your bet's close to cashing — see exactly what to put on the other side to lock it in.</span>
+      <span>Your bet's close to cashing. See exactly what to put on the other side to lock it in.</span>
     </p>
   </div>
 
-  <p class="tool-redirect">Here to cash out a <strong>bonus bet</strong>? A bonus bet isn't a hedge — it's a separate play with its own tool. Head to the <a href="/bonus-converter.html">Bonus Converter</a> instead.</p>
+  <p class="tool-redirect">Here to cash out a <strong>bonus bet</strong>? A bonus bet isn't a hedge. It's a separate play with its own tool. Head to the <a href="/bonus-converter.html">Bonus Converter</a> instead.</p>
 
   <div class="body">
 
@@ -1073,7 +946,7 @@
         </div>
       </div>
       <div class="mode-note" id="modeNote">
-        <strong>Equal Profit</strong> — the same locked-in result no matter which side wins. The most predictable hedge — the exact same payout every time.
+        <strong>Equal Profit</strong>: the same locked-in result no matter which side wins. The most predictable hedge, with the exact same payout every time.
       </div>
 
       <div class="inputs-grid">
@@ -1097,7 +970,7 @@
         </div>
       </div>
       <div class="input-hint">
-        American (+250) or decimal (3.50) — auto-detected. The hedge odds are the price on the <b>opposite outcome</b> at any book.
+        American (+250) or decimal (3.50), auto-detected. The hedge odds are the price on the <b>opposite outcome</b> at any book.
       </div>
 
       <div class="output-section">
@@ -1158,48 +1031,49 @@
       <details class="edu-pill">
         <summary>What is a hedge, in plain English?</summary>
         <div class="edu-body">
-          <p>You've already placed a bet that could win big — a <a href="/learn-futures.html">futures ticket</a> one game from cashing, a live bet that swung your way, or a DFS slip down to its last leg. A hedge is a second bet on the <strong>other side</strong>, sized so you walk away with money <em>no matter who wins</em>.</p>
-          <p>The trade: <strong>no hedge</strong> means the full payout or nothing. <strong>Hedge</strong> means you give up part of the max win in exchange for a guaranteed result — never the biggest win, never the empty-handed loss. This calculator sizes that second bet to the cent.</p>
+          <p>You've already placed a bet that could win big: a futures ticket one game from cashing, a live bet that swung your way, or a DFS slip down to its last leg. A hedge is a second bet on the <strong>other side</strong>, sized so you walk away with money <em>no matter who wins</em>.</p>
+          <p>The trade: <strong>no hedge</strong> means the full payout or nothing. <strong>Hedge</strong> means you give up part of the max win in exchange for a guaranteed result. Never the biggest win, never the empty-handed loss. This calculator sizes that second bet to the cent.</p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>Should you hedge — or let it ride?</summary>
+        <summary>Should you hedge or let it ride?</summary>
         <div class="edu-body">
-          <p>A hedge always costs a little — that's the price of certainty. So only pay it when it's worth it:</p>
+          <p>A hedge always costs a little. That's the price of certainty. So only pay it when it's worth it:</p>
           <ul>
             <li><strong>Hedge</strong> when the ticket has grown into more money than you can afford to lose. Lock in a guaranteed result and stop sweating it.</li>
             <li><strong>Let it ride</strong> when you're just nervous but the position is still good. Hedging there only hands back money you'd probably have kept.</li>
           </ul>
-          <p>Simple rule: hedge to protect money you can't afford to lose — not to calm your nerves. <a href="/learn-betting-vs-trading.html">More on thinking in positions →</a></p>
+          <p>Simple rule: hedge to protect money you can't afford to lose, not to calm your nerves.</p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>The three strategies — which one do I pick?</summary>
+        <summary>The three strategies: which one do I pick?</summary>
         <div class="edu-body">
           <ul>
-            <li><strong>Equal Profit</strong> — the same net result whichever side wins. The most predictable lock; start here.</li>
-            <li><strong>Win Back Stake</strong> — the hedge recovers your original stake. Original wins: you keep a free-roll profit. Original loses: you break even.</li>
-            <li><strong>Custom Amount</strong> — you set the hedge size. For partial hedges, live spots, or keeping some skin in the game.</li>
+            <li><strong>Equal Profit</strong>: the same net result whichever side wins. The most predictable lock; start here.</li>
+            <li><strong>Win Back Stake</strong>: the hedge recovers your original stake. Original wins: you keep a free-roll profit. Original loses: you break even.</li>
+            <li><strong>Custom Amount</strong>: you set the hedge size. For partial hedges, live spots, or keeping some skin in the game.</li>
           </ul>
         </div>
       </details>
     </div>
 
     <!-- Next steps -->
+    <div data-pps-ask data-tags="calc-user" data-source="hedge"></div>
     <div class="next-steps">
       <div class="next-steps-label">Next Steps</div>
       <div class="next-steps-grid">
-        <a class="next-step" href="/middle-calculator.html">
-          <div class="ns-title">Win BOTH sides instead? →</div>
-          <div class="ns-tool">Middle Calculator</div>
+        <a class="next-step" href="/bonus-converter.html">
+          <div class="ns-title">Hedging a bonus bet? →</div>
+          <div class="ns-tool">Bonus Bet Converter</div>
         </a>
         <a class="next-step" href="/arb-calculator.html">
           <div class="ns-title">Lock profit from mispriced lines →</div>
           <div class="ns-tool">Arbitrage Calculator</div>
         </a>
-        <a class="next-step lesson" href="/learn-betting-vs-trading.html">
-          <div class="ns-title">▸ Think in positions, not picks</div>
-          <div class="ns-tool">Betting vs Trading — 5 min</div>
+        <a class="next-step lesson" href="/coming-soon.html">
+          <div class="ns-title">▸ Want the full lesson?</div>
+          <div class="ns-tool">The Profit Path lessons · coming soon</div>
         </a>
       </div>
     </div>
@@ -1208,7 +1082,7 @@
 </div>
 
 <div class="footer">
-  © 2026 PROFITPATH Sports · <a href="/index.html">Home</a> · <a href="/sharp-snapshot.html">Sharp Snapshot</a> · <a href="/bet-x-ray.html">Bet X-Ray</a> · <a href="/hedge-calculator.html">Hedge</a> · <a href="/arb-calculator.html">Arbitrage</a> · <a href="/middle-calculator.html">Middle</a> · <a href="/devig_calculator.html">Devig</a> · <a href="/odds_calculator.html">Odds Converter</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/affiliate-disclosure.html">Affiliate</a>
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
 </div>
 
 <script>
@@ -1236,9 +1110,9 @@
   let mode = 'equal';
 
   const MODE_NOTE = {
-    equal: '<strong>Equal Profit</strong> — the same locked-in result no matter which side wins. The most predictable hedge — the exact same payout every time.',
-    stake: '<strong>Win Back Stake</strong> — the hedge recovers your original stake. Free-roll: keep the upside if your original still hits, break even if it doesn\'t.',
-    custom: '<strong>Custom Amount</strong> — set your own hedge size. For partial hedges, live betting, or keeping some skin in the game.'
+    equal: '<strong>Equal Profit</strong>: the same locked-in result no matter which side wins. The most predictable hedge, with the exact same payout every time.',
+    stake: '<strong>Win Back Stake</strong>: the hedge recovers your original stake. Free-roll: keep the upside if your original still hits, break even if it doesn\'t.',
+    custom: '<strong>Custom Amount</strong>: set your own hedge size. For partial hedges, live betting, or keeping some skin in the game.'
   };
   const HEDGE_LABEL = { equal: 'Optimal Hedge', stake: 'Stake-Back Hedge', custom: 'Your Hedge' };
 
@@ -1334,19 +1208,19 @@
       setOut(lockedProfitEl, fmtSigned(out1), out1 >= 0 ? 'profit' : 'neg');
       const roiPct = (out1 / total) * 100;
       setOut(roiEl, (roiPct >= 0 ? '+' : '') + roiPct.toFixed(2) + '%', roiPct >= 0 ? 'pos' : 'neg');
-      if (out1 > 0.005) setStatus('Locked in ' + fmtSigned(out1) + ' profit — the same result either way.', 'positive');
-      else if (out1 >= -0.005) setStatus('Break-even hedge — no profit, no loss whichever side wins.', 'neutral');
-      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(out1)) + ' — the hedge odds are too short to lock a profit.', 'negative');
+      if (out1 > 0.005) setStatus('Locked in ' + fmtSigned(out1) + ' profit. Same result either way.', 'positive');
+      else if (out1 >= -0.005) setStatus('Break-even hedge. No profit, no loss whichever side wins.', 'neutral');
+      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(out1)) + '. The hedge odds are too short to lock a profit.', 'negative');
     } else {
       profitLabelEl.textContent = 'Worst-Case Profit';
-      profitSubEl.textContent = 'your floor — best case is ' + fmtSigned(ceil);
+      profitSubEl.textContent = 'your floor, best case is ' + fmtSigned(ceil);
       setOut(lockedProfitEl, fmtSigned(floor), floor >= 0 ? 'profit' : 'neg');
       const roiPct = (floor / total) * 100;
       setOut(roiEl, (roiPct >= 0 ? '+' : '') + roiPct.toFixed(2) + '%', roiPct >= 0 ? 'pos' : 'neg');
-      if (floor > 0.005) setStatus('Guaranteed profit — at least ' + fmtSigned(floor) + ', up to ' + fmtSigned(ceil) + '.', 'positive');
-      else if (Math.abs(floor) <= 0.005) setStatus('Break-even floor — you risk nothing, with upside of ' + fmtSigned(ceil) + '.', 'neutral');
-      else if (ceil > 0) setStatus('Mixed outcome — could win ' + fmtSigned(ceil) + ' or lose ' + fmtDollar(Math.abs(floor)) + '.', 'neutral');
-      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(floor)) + ' — this hedge locks in a loss.', 'negative');
+      if (floor > 0.005) setStatus('Guaranteed profit: at least ' + fmtSigned(floor) + ', up to ' + fmtSigned(ceil) + '.', 'positive');
+      else if (Math.abs(floor) <= 0.005) setStatus('Break-even floor. You risk nothing, with upside of ' + fmtSigned(ceil) + '.', 'neutral');
+      else if (ceil > 0) setStatus('Mixed outcome: could win ' + fmtSigned(ceil) + ' or lose ' + fmtDollar(Math.abs(floor)) + '.', 'neutral');
+      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(floor)) + '. This hedge locks in a loss.', 'negative');
     }
 
     // ─── outcome breakdown ───

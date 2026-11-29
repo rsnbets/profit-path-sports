@@ -2,25 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex" data-docile-noindex="1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏈 NFL Streak Scanner 🏈</title>
-  <meta name="description" content="NFL streak scanner — anytime TDs, rushing and receiving yardage, receptions, passing props: the longest active streaks in football with this week's matchup beside every name. Free, no signup.">
+<title>NFL Streak Scanner | PROFITPATH Sports</title>
+  <meta name="description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🏈 NFL Streak Scanner 🏈">
-  <meta property="og:description" content="The longest active NFL prop streaks — TDs, rushing, receiving, passing — with this week's matchup beside every name.">
+  <meta property="og:title" content="NFL Streak Scanner | PROFITPATH Sports">
+  <meta property="og:description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/nfl-hot-streaks.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🏈 NFL Streak Scanner 🏈">
-  <meta name="twitter:description" content="The longest active MLB prop streaks — with live odds and the fair price beside every name.">
+  <meta name="twitter:title" content="NFL Streak Scanner">
+  <meta name="twitter:description" content="The longest active streaks in football: touchdowns, yardage, receptions and passing, with this week's matchup beside every name. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -58,7 +57,7 @@
   .hero-eyebrow { font-size:11px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--green);margin-bottom:18px; }
   @media (max-width:640px){ .hero-eyebrow { font-size:10px;letter-spacing:.28em;margin-bottom:14px; } }
   .title {
-    font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;
+    font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:700;
     font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.01em;
     color:var(--text);text-transform:none;
   }
@@ -89,7 +88,7 @@
   .seg button:last-child { border-right:none; }
   .seg button:hover { color:var(--text);background:var(--raised); }
   .seg button.active { background:var(--green-faint);color:var(--green);box-shadow:inset 0 -2px 0 var(--green); }
-  .win-rec { font-family:'DM Mono',monospace;font-weight:500; }
+  .win-rec { font-family:'Space Grotesk',sans-serif;font-weight:500; }
   .win-rec.ranked { color:var(--cyan); }
   .dot.out { opacity:0.22; }
   .chk { display:flex;align-items:center;gap:0.5rem;font-size:10.5px;color:var(--muted);cursor:pointer;letter-spacing:0.12em;text-transform:uppercase;font-weight:600; }
@@ -105,19 +104,19 @@
   tr.row:hover { background:var(--inset); }
   tr.row.dim td { opacity:0.4; }
   /* DM Mono is reserved for computed outputs — every number below is one */
-  .mono { font-family:'DM Mono',monospace;font-weight:500; }
+  .mono { font-family:'Space Grotesk',sans-serif;font-weight:500; }
   .p-name { font-weight:600;font-size:14.5px;color:var(--text);letter-spacing:-0.005em; }
   .p-link { color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,0.25); }
   .p-link:hover { color:var(--green);border-bottom-color:var(--green); }
-  .p-team { font-size:10.5px;color:var(--dim);font-family:'DM Mono',monospace;letter-spacing:0.04em; }
-  .streak-num { font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--green); }
-  .streak-since { font-size:10px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .p-team { font-size:10.5px;color:var(--dim);font-family:'Space Grotesk',sans-serif;letter-spacing:0.04em; }
+  .streak-num { font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:500;color:var(--green); }
+  .streak-since { font-size:10px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .dots { display:inline-flex;gap:3px;align-items:center; }
   .dot { width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.08); }
   .dot.hit { background:var(--green); }
   .dot.miss { background:rgba(255,61,61,.5); }
-  .odds-best { font-family:'DM Mono',monospace;font-weight:500;color:var(--text); }
-  .odds-book { font-size:10px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .odds-best { font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--text); }
+  .odds-book { font-size:10px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .odds-line-note { color:var(--cyan); }
   .alt-hint { color:var(--cyan); }
   /* Pro odds lock */
@@ -141,16 +140,16 @@
     min-width:118px;transition:all .18s var(--ease);font-family:'Plus Jakarta Sans',sans-serif;text-align:left; }
   .ln:hover { border-color:var(--border-2);background:var(--raised); }
   .ln.sel { border-color:var(--green-border);background:var(--green-faint); }
-  .ln-line { font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text); }
+  .ln-line { font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:var(--text); }
   .ln.sel .ln-line { color:var(--green); }
   .ln-tag { font-size:8.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);
     background:var(--green-faint);border:1px solid var(--green-border);border-radius:3px;padding:0.05rem 0.3rem; }
-  .ln-odds { font-family:'DM Mono',monospace;font-size:12.5px;font-weight:500;color:var(--text);margin-top:2px; }
-  .ln-fair { font-family:'DM Mono',monospace;font-size:10px;color:var(--dim); }
-  .fair { font-family:'DM Mono',monospace;font-weight:500;color:var(--cyan); }
+  .ln-odds { font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:500;color:var(--text);margin-top:2px; }
+  .ln-fair { font-family:'Space Grotesk',sans-serif;font-size:10px;color:var(--dim); }
+  .fair { font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--cyan); }
   .no-odds { color:var(--dim);font-size:12px;font-weight:400; }
   .game-cell { font-size:12.5px;font-weight:400;color:var(--text); }
-  .game-time { font-size:10.5px;color:var(--dim);font-family:'DM Mono',monospace; }
+  .game-time { font-size:10.5px;color:var(--dim);font-family:'Space Grotesk',sans-serif; }
   .empty-note { padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:14px;font-weight:300;line-height:1.7; }
   /* expanded detail */
   tr.detail td { background:var(--bg);padding:1rem;white-space:normal; }
@@ -158,7 +157,7 @@
   .bk { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.75rem;display:flex;justify-content:space-between;align-items:center; }
   .bk.best { border-color:var(--green-border);background:var(--green-faint); }
   .bk-name { font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.12em;font-weight:600; }
-  .bk-odds { font-family:'DM Mono',monospace;font-weight:500;font-size:13px; }
+  .bk-odds { font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:13px; }
   .bk.best .bk-odds { color:var(--green); }
   .detail-links { margin-top:0.85rem;font-size:12.5px;color:var(--muted);font-weight:300; }
   .detail-links a { color:var(--cyan);text-decoration:none; }
@@ -168,7 +167,7 @@
   .how-to-jump:hover { color:var(--green);border-color:var(--green-border);transform:translateY(-1px); }
   .how-to-use { max-width:720px;margin:28px auto 60px;padding:32px 34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;scroll-margin-top:20px; }
   .how-to-eyebrow { font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px; }
-  .how-to-use h3 { font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
+  .how-to-use h3 { font-family:'Space Grotesk',sans-serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
   .how-to-steps { margin:0 0 20px;padding-left:20px;font-size:14.5px;font-weight:300;line-height:1.7;color:var(--muted); }
   .how-to-steps li { margin-bottom:9px;padding-left:4px; }
   .how-to-steps li::marker { color:var(--cyan); }
@@ -189,202 +188,48 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
+<style id="pps-tool-brand">
+  /* Brand type on the tool pages: Space Grotesk for titles and numbers, same gradient title as the calculators. */
+  h1.title, h1.p-title { font-family:'Space Grotesk',system-ui,sans-serif; font-style:normal; font-weight:700; letter-spacing:-.025em; line-height:1.1; padding-bottom:.08em;
+    background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  body { font-variant-numeric: tabular-nums; }
+</style>
 </head>
 <body>
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bonus-finder.html">Bonus Finder</a>
-        <a class="pps-nav-link" href="/hot-streaks.html">Hot Streaks</a>
-        <a class="pps-nav-link" href="/starting-pitchers.html">Starting Pitchers</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-          <a href="/starting-pitchers.html">Starting Pitcher Board</a>
-          <a href="/player.html">Player Prop Finder</a>
-          <a href="/nfl-hot-streaks.html">NFL Streak Scanner</a>
-          <a href="/nfl-player.html">NFL Prop Finder</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -392,20 +237,44 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -427,13 +296,14 @@
 <div class="card">
   <div class="header">
     <div class="hero-eyebrow">NFL · Active Streaks · Stats First</div>
-    <div class="title">🏈 NFL Streak&nbsp;Scanner&nbsp;🏈</div>
-    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> — anytime TDs, rushing and receiving yardage, receptions, passing numbers — with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them. Live lines &amp; fair prices join once our NFL odds feed goes live.</p>
+    <h1 class="title" style="margin:0">NFL Streak Scanner</h1>
+    <p class="title-sub">Pick a prop. See the <strong>longest active streaks in football</strong> (anytime TDs, rushing and receiving yardage, receptions, passing numbers) with the run's length, the rate behind it, and <strong>who he faces this week</strong>. Streaks carry across the season boundary, playoffs included, exactly the way the broadcast counts them.</p>
     <a href="#how-to-use" class="how-to-jump">How to use this ↓</a>
   </div>
-  <div class="status-bar" id="statusBar">Loading streak data…</div>
+  <div data-pps-gate data-tags="tool-user" data-source="nfl-hot-streaks"></div>
+  <div data-gated class="status-bar" id="statusBar">Loading streak data…</div>
 
-  <div class="section">
+  <div data-gated class="section">
     <div class="section-label">Choose your prop</div>
     <div class="chip-row" id="chipsTd"><span class="chip-group-lbl">Touchdowns</span></div>
     <div class="chip-row" id="chipsRush"><span class="chip-group-lbl">Rushing</span></div>
@@ -451,7 +321,7 @@
     </div>
   </div>
 
-  <div class="section" style="padding:0;">
+  <div data-gated class="section" style="padding:0;">
     <div class="tbl-wrap">
       <table>
         <thead><tr>
@@ -470,18 +340,18 @@
   <div class="how-to-eyebrow">Profit Path Sports</div>
   <h3>How to use the NFL streak scanner</h3>
   <ol class="how-to-steps">
-    <li><strong>Pick the prop</strong> — anytime TD, 50+ rushing, 4+ receptions, whatever you'd actually bet.</li>
-    <li><strong>Read the streak.</strong> Dots are his last 10 games: green cashed, red missed. A <em>carried</em> tag means part of the run dates to last season — real, but a different team context now.</li>
-    <li><strong>Yardage streaks only count usage games.</strong> A receiver's zero-carry week doesn't break (or pad) a rushing streak — games without that kind of usage are excluded on purpose.</li>
+    <li><strong>Pick the prop.</strong> Anytime TD, 50+ rushing, 4+ receptions, whatever you'd actually bet.</li>
+    <li><strong>Read the streak.</strong> Dots are his last 10 games: green cashed, red missed. A <em>carried</em> tag means part of the run dates to last season: real, but a different team context now.</li>
+    <li><strong>Yardage streaks only count usage games.</strong> A receiver's zero-carry week doesn't break (or pad) a rushing streak. Games without that kind of usage are excluded on purpose.</li>
     <li><strong>Rank by Last 3 / 5 / 10</strong> to catch the guy who's 4-of-5 but missed once and lost his "streak."</li>
-    <li><strong>Tap a player</strong> to open his full prop page — clear rates at any line, game chart, home/away splits.</li>
+    <li><strong>Tap a player</strong> to open his full prop page: clear rates at any line, game chart, home/away splits.</li>
   </ol>
   <div class="how-to-note">
-    <em>Straight talk:</em> football is a 17-game sample sport. Every streak here is short by baseball standards, defenses change weekly, and the market knows the same run you do. Use the streak to find the player — the price (coming soon) makes the bet.
+    <em>Straight talk:</em> football is a 17-game sample sport. Every streak here is short by baseball standards, defenses change weekly, and the market knows the same run you do. Use the streak to find the player. The price decides whether it is worth a bet, and prices are part of Pro.
   </div>
   <div class="lock-in">
-    <span class="lock-lbl">🔒 Lock this in</span>
-    Until Week 1 is in the books, these runs come from <strong>2025 (playoffs included)</strong> — clearly tagged. The board flips to live 2026 form automatically as weeks land.
+    <span class="lock-lbl">★ Key point</span>
+    A streak tells you who to look at, not what to bet. Runs carry across the season boundary, <strong>playoffs included</strong>, and each one is tagged with the season it comes from.
   </div>
 </div>
 
@@ -561,7 +431,7 @@ async function boot(){
     if(!r.ok) throw new Error('streaks '+r.status);
     DATA=await r.json();
   }catch(e){
-    status.textContent='Could not load streak data ('+e.message+') — try a refresh';
+    status.textContent='Could not load streak data ('+e.message+'). Try a refresh';
     status.className='status-bar err';
     return;
   }
@@ -571,7 +441,7 @@ async function boot(){
   status.textContent='Streaks through '+d
     +(DATA.weeksPlayed? ' · '+DATA.season+' week '+DATA.weeksPlayed
                       : ' · carried from '+DATA.prevSeason+' incl. playoffs')
-    +' · every stat free · lines coming soon';
+    +' · every stat free';
   status.className='status-bar ok';
 }
 
@@ -591,5 +461,9 @@ document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('clic
 boot();
 </script>
 
+<div class="pps-footer">
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+  <div class="pps-footer-note">Stats from nflverse. Lines from the PPS NFL odds feed.</div>
+</div>
 </body>
 </html>

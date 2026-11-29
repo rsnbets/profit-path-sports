@@ -2,25 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex" data-docile-noindex="1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏈 NFL Prop Finder</title>
-  <meta name="description" content="Search any NFL skill player and get every prop that matters — clear rates at any line over season/L10/L5/L3 and vs this week's opponent, game-by-game charts, and home/away splits. Free, no signup.">
+<title>NFL Prop Finder | PROFITPATH Sports</title>
+  <meta name="description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🏈 NFL Prop Finder">
-  <meta property="og:description" content="Any NFL skill player, every prop — clear rates, charts, splits, this week's matchup.">
+  <meta property="og:title" content="NFL Prop Finder | PROFITPATH Sports">
+  <meta property="og:description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://profitpathsports.com/nfl-player.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🏈 NFL Prop Finder">
-  <meta name="twitter:description" content="Any NFL skill player, every prop — clear rates, charts, splits, this week's matchup.">
+  <meta name="twitter:title" content="NFL Prop Finder">
+  <meta name="twitter:description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -55,7 +54,7 @@
   .hero-eyebrow { font-size:11px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--green);margin-bottom:18px; }
   @media (max-width:640px){ .hero-eyebrow { font-size:10px;letter-spacing:.28em;margin-bottom:14px; } }
   .title {
-    font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;
+    font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:700;
     font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.01em;
     color:var(--text);text-transform:none;
   }
@@ -72,7 +71,7 @@
   .search-wrap { position:relative; }
   .search-wrap.big { max-width:560px;margin:0 auto; }
   .search-wrap.slim { max-width:340px;margin-left:auto;flex:1; }
-  .p-topline { display:flex;align-items:center;gap:1rem; }
+  .p-topline { display:flex;align-items:center;gap:1rem;flex-wrap:wrap; }
   .back-btn { display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;
     font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
     color:var(--muted);text-decoration:none;background:var(--inset);border:1px solid var(--border);
@@ -95,7 +94,7 @@
   .s-item:hover,.s-item.hover { background:var(--inset); }
   .s-item img { width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--inset); }
   .s-name { font-weight:600;font-size:14px;color:var(--text); }
-  .s-meta { margin-left:auto;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--dim); }
+  .s-meta { margin-left:auto;font-family:'Space Grotesk',sans-serif;font-size:10.5px;color:var(--dim); }
   .s-empty { padding:0.8rem 1rem;font-size:13px;color:var(--muted); }
 
   /* ── player header ── */
@@ -104,8 +103,8 @@
     background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.6; }
   .p-hero { display:flex;align-items:center;gap:1.2rem;margin-top:0.9rem; }
   .headshot { width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--inset);border:1px solid var(--border-2); }
-  .p-title { font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.05;color:var(--text); }
-  .p-meta { font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:0.04em; }
+  .p-title { font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.05;color:var(--text); }
+  .p-meta { font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:0.04em; }
   .p-tonight { font-size:13.5px;font-weight:300;color:var(--muted);margin-top:8px; }
   .p-tonight strong { color:var(--text);font-weight:600; }
   .badge-inactive { font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);background:rgba(255,61,61,.1);border:1px solid rgba(255,61,61,.3);border-radius:3px;padding:0.1rem 0.35rem; }
@@ -123,7 +122,7 @@
     letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all .18s var(--ease);text-decoration:none; }
   .chip:hover { border-color:var(--border-2);background:var(--raised);color:var(--text); }
   .chip.active { background:var(--green-faint);border-color:var(--green-border);color:var(--green); }
-  .chip-sub { font-family:'DM Mono',monospace;font-size:9.5px;color:var(--dim);text-transform:none; }
+  .chip-sub { font-family:'Space Grotesk',sans-serif;font-size:9.5px;color:var(--dim);text-transform:none; }
   .landing-boards .section-label { text-align:center; }
   .landing-boards .chip-row { justify-content:center; }
   /* landing chips are primary navigation, not filters — read brighter */
@@ -144,17 +143,18 @@
   .stepper { display:inline-flex;align-items:center;gap:0.15rem;border:1px solid var(--border);border-radius:8px;background:var(--inset); }
   .stepper button { background:transparent;border:none;color:var(--muted);font-size:16px;font-weight:600;width:34px;height:32px;cursor:pointer;transition:color .12s; }
   .stepper button:hover { color:var(--green); }
-  .stepper-val { font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--green);min-width:52px;text-align:center; }
+  .stepper-val { font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;color:var(--green);min-width:52px;text-align:center; }
   .ln-wrap { display:flex;flex-wrap:wrap;gap:0.5rem; }
   .ln { display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;
     background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.85rem;
     min-width:132px;transition:all .18s var(--ease);font-family:'Plus Jakarta Sans',sans-serif;text-align:left; }
   .ln:hover { border-color:var(--border-2);background:var(--raised); }
   .ln.sel { border-color:var(--green-border);background:var(--green-faint); }
-  .ln-line { font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text); }
+  .ln-line { font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;color:var(--text); }
   .ln.sel .ln-line { color:var(--green); }
-  .ln-odds { font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--text);margin-top:2px; }
-  .ln-fair { font-family:'DM Mono',monospace;font-size:10px;color:var(--cyan); }
+  .ln-odds { font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;color:var(--text);margin-top:2px; }
+  .ln-fair { font-family:'Space Grotesk',sans-serif;font-size:10px;color:var(--cyan); }
+  .mb-wrap { display:none !important; }   /* free site: no prices, so no book picker */
   /* Pro odds lock */
   .odds-lock { display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;background:var(--inset);
     border:1px solid var(--green-border);border-radius:10px;padding:0.85rem 1.1rem;margin:0.4rem 0; }
@@ -177,19 +177,19 @@
   .win-hint { color:var(--dim);letter-spacing:0.08em;font-size:9px; }
   .win-cell.tiny { opacity:0.75; }
   .win-lbl { font-size:9.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px;white-space:nowrap; }
-  .win-val { font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--text); }
+  .win-val { font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;color:var(--text); }
   .win-val.good { color:var(--green); }
   .win-val.bad { color:var(--red); }
-  .win-sub { font-family:'DM Mono',monospace;font-size:9.5px;color:var(--dim);margin-top:2px;white-space:nowrap; }
+  .win-sub { font-family:'Space Grotesk',sans-serif;font-size:9.5px;color:var(--dim);margin-top:2px;white-space:nowrap; }
 
   /* ── chart ── */
   .chart-wrap { background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.6rem 0.3rem; }
   #chart { width:100%;height:190px;display:block; }
   .bar.ok { fill:var(--green);opacity:0.85; }
   .bar.no { fill:rgba(255,61,61,0.5); }
-  .bar-v { fill:rgba(255,255,255,0.55);font-family:'DM Mono',monospace;font-size:11px;text-anchor:middle; }
+  .bar-v { fill:rgba(255,255,255,0.55);font-family:'Space Grotesk',sans-serif;font-size:11px;text-anchor:middle; }
   .thresh { stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:5 4;opacity:0.8; }
-  .chart-legend { display:flex;gap:1.2rem;align-items:center;margin-top:0.5rem;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--dim);flex-wrap:wrap; }
+  .chart-legend { display:flex;gap:1.2rem;align-items:center;margin-top:0.5rem;font-family:'Space Grotesk',sans-serif;font-size:10.5px;color:var(--dim);flex-wrap:wrap; }
   .thresh-lbl { color:var(--cyan); }
   .chart-legend .sw { display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px; }
   .chart-legend .sw.ok { background:var(--green); }
@@ -200,7 +200,7 @@
   .bk { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem; }
   .bk.best { border-color:var(--green-border);background:var(--green-faint); }
   .bk-name { font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.1em;font-weight:600; }
-  .bk-odds { font-family:'DM Mono',monospace;font-weight:500;font-size:12px;white-space:nowrap; }
+  .bk-odds { font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:12px;white-space:nowrap; }
   .bk.best .bk-odds { color:var(--green); }
 
   /* ── two-col + splits + bvp ── */
@@ -212,9 +212,9 @@
   table.mini { width:100%;border-collapse:collapse;font-size:12px; }
   table.mini th { font-size:9.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0.3rem 0.4rem;border-bottom:1px solid var(--border);white-space:nowrap; }
   table.mini th.r,table.mini td.r { text-align:right; }
-  table.mini td { padding:0.34rem 0.4rem;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-weight:400;white-space:nowrap; }
+  table.mini td { padding:0.34rem 0.4rem;border-bottom:1px solid var(--border);font-family:'Space Grotesk',sans-serif;font-weight:400;white-space:nowrap; }
   table.mini tr:last-child td { border-bottom:none; }
-  .mono { font-family:'DM Mono',monospace;font-weight:500; }
+  .mono { font-family:'Space Grotesk',sans-serif;font-weight:500; }
   .thin { color:var(--dim);font-size:12px;font-weight:400; }
   .det-note { font-size:12.5px;color:var(--muted);margin-top:0.7rem;line-height:1.6;font-weight:300; }
   .det-note a { color:var(--cyan);text-decoration:none; }
@@ -225,7 +225,7 @@
   /* ── how-to ── */
   .how-to-use { max-width:720px;margin:28px auto 60px;padding:32px 34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;scroll-margin-top:20px;width:100%; }
   .how-to-eyebrow { font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px; }
-  .how-to-use h3 { font-family:'DM Serif Display',serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
+  .how-to-use h3 { font-family:'Space Grotesk',sans-serif;font-style:italic;font-size:26px;font-weight:400;letter-spacing:-.01em;color:var(--text);margin:0 0 18px;text-transform:none;line-height:1.15; }
   .how-to-steps { margin:0 0 20px;padding-left:20px;font-size:14.5px;font-weight:300;line-height:1.7;color:var(--muted); }
   .how-to-steps li { margin-bottom:9px;padding-left:4px; }
   .how-to-steps li::marker { color:var(--cyan); }
@@ -254,7 +254,7 @@
   .price-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px; }
   .pg { background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:8px 10px; }
   .pg-k { font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); }
-  .pg-v { font-family:'DM Mono',monospace;font-size:15px;font-weight:600;margin-top:2px; }
+  .pg-v { font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-top:2px; }
   .pg-v.good { color:var(--green); } .pg-v.bad { color:#e06c6c; }
   .pg-b { font-size:11px;font-weight:400;color:var(--muted);font-family:inherit; }
 
@@ -264,13 +264,13 @@
   .mu-k { font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
   .mu-tag { font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:999px;border:1px solid currentColor;text-transform:uppercase; }
   .mu-card.soft .mu-tag { color:var(--green); } .mu-card.tough .mu-tag { color:#e06c6c; } .mu-card.mid .mu-tag { color:#e6c35a; }
-  .mu-big { font-family:'DM Mono',monospace;font-size:30px;font-weight:700;line-height:1.1;margin:4px 0 2px;color:var(--text); }
+  .mu-big { font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1.1;margin:4px 0 2px;color:var(--text); }
   .mu-card.soft .mu-big { color:var(--green); } .mu-card.tough .mu-big { color:#e06c6c; } .mu-card.mid .mu-big { color:#e6c35a; }
   .mu-of { font-size:14px;font-weight:500;color:var(--muted); }
   .mu-odds { font-size:18px;font-weight:700;color:var(--text);margin-left:6px; }
   .mu-card.off { border-left-color:var(--border); } .mu-card.off .mu-big { color:var(--muted); }
   .ev-pos { color:var(--green) !important; } .ev-neg { color:#e06c6c !important; }
-  .mu-sub { font-size:12.5px;color:var(--muted); } .mu-sub strong { color:var(--text);font-family:'DM Mono',monospace; }
+  .mu-sub { font-size:12.5px;color:var(--muted); } .mu-sub strong { color:var(--text);font-family:'Space Grotesk',sans-serif; }
   .mu-lg { font-size:11px; }
   .mu-foot { grid-column:1 / -1;font-size:10.5px;color:var(--muted);opacity:.8; }
   .inj-badge { font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px solid currentColor; }
@@ -287,17 +287,17 @@
 
   .bar-v.in { fill:#0b0d10;font-weight:800;font-size:16px;letter-spacing:-.01em; }
   .bar-v.zero { fill:var(--muted);font-weight:700;font-size:14px; }
-  .bar-opp { font-size:11px;font-weight:600;fill:var(--text);text-anchor:middle;font-family:'DM Mono',monospace; }
-  .bar-wk { font-size:10px;fill:var(--muted);text-anchor:middle;font-family:'DM Mono',monospace; }
+  .bar-opp { font-size:11px;font-weight:600;fill:var(--text);text-anchor:middle;font-family:'Space Grotesk',sans-serif; }
+  .bar-wk { font-size:10px;fill:var(--muted);text-anchor:middle;font-family:'Space Grotesk',sans-serif; }
   .bar-hit { fill:transparent;cursor:pointer; } .bar-hit:hover + .bar, .bar.sel { stroke:var(--text);stroke-width:2; }
   .bar.sel { filter:brightness(1.25); }
   .gd { margin-top:10px;background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:10px 12px; }
   .gd-head { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px; }
-  .gd-title { font-weight:700;font-size:13px; } .gd-res { font-family:'DM Mono',monospace;font-size:12px; } .gd-res.ok { color:var(--green); } .gd-res.no { color:#e06c6c; }
+  .gd-title { font-weight:700;font-size:13px; } .gd-res { font-family:'Space Grotesk',sans-serif;font-size:12px; } .gd-res.ok { color:var(--green); } .gd-res.no { color:#e06c6c; }
   .gd-close { margin-left:auto;color:var(--muted);text-decoration:none;font-size:16px;line-height:1; }
   .gd-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px; }
   .gd-cell { background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 8px; } .gd-cell.hi { border-color:var(--green-border); }
-  .gd-k { font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); } .gd-v { font-family:'DM Mono',monospace;font-size:15px;font-weight:600; }
+  .gd-k { font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); } .gd-v { font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600; }
 
   .pg-cmp { text-align:left;font:inherit;cursor:pointer;width:100%; } .pg-cmp:hover { border-color:var(--green-border); }
   .pg-more { float:right;font-size:9.5px;letter-spacing:.06em;color:var(--green);text-transform:none; }
@@ -310,9 +310,9 @@
   .cmp-star.yours { color:var(--green);font-size:10px; } .cmp-off.yours { color:var(--green);opacity:.9; }
   .cmp-b { white-space:nowrap; } .cmp-star { color:var(--green); }
   .cmp-off { font-size:10px;color:var(--muted); }
-  .cmp-o { font-family:'DM Mono',monospace;font-weight:600; } .cmp-o.good { color:var(--green); }
-  .cmp-g { font-family:'DM Mono',monospace;font-size:11.5px;color:var(--muted);white-space:nowrap; }
-  .cmp-pay { font-family:'DM Mono',monospace;font-size:12.5px;color:var(--text); } .cmp-pay.good { color:var(--green);font-weight:600; }
+  .cmp-o { font-family:'Space Grotesk',sans-serif;font-weight:600; } .cmp-o.good { color:var(--green); }
+  .cmp-g { font-family:'Space Grotesk',sans-serif;font-size:11.5px;color:var(--muted);white-space:nowrap; }
+  .cmp-pay { font-family:'Space Grotesk',sans-serif;font-size:12.5px;color:var(--text); } .cmp-pay.good { color:var(--green);font-weight:600; }
   .cmp-bar { width:30%;padding-left:10px !important; } .cmp-bar i { display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(224,108,108,.45),#e06c6c); }
   .cmp-t tr.dimrow .cmp-bar i { background:var(--border); }
   .cmp-foot { font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5; }
@@ -337,14 +337,14 @@
   .cb-card { background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:9px 12px; }
   .cb-card.hit { border-color:var(--green-border); }
   .cb-k { font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted); }
-  .cb-v { font-family:'DM Mono',monospace;font-size:21px;font-weight:700;margin:3px 0 2px; } .cb-v.good { color:var(--green); } .cb-v.bad { color:#e06c6c; }
+  .cb-v { font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin:3px 0 2px; } .cb-v.good { color:var(--green); } .cb-v.bad { color:#e06c6c; }
   .cb-of { font-size:13px;font-weight:500;color:var(--muted); }
   .cb-s { font-size:11px;color:var(--muted);line-height:1.45; } .cb-warn { color:#e6c35a; }
   .cb-sgp { display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:8px; }
   .cb-sgp label { font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px; }
-  .cb-sgp input { font-family:'DM Mono',monospace;font-size:14px;padding:5px 9px;border:1px solid var(--border-2);border-radius:8px;background:var(--panel);color:var(--text);outline:none; }
+  .cb-sgp input { font-family:'Space Grotesk',sans-serif;font-size:14px;padding:5px 9px;border:1px solid var(--border-2);border-radius:8px;background:var(--panel);color:var(--text);outline:none; }
   .cb-sgp input:focus { border-color:var(--green-border); }
-  .cb-sgpout { font-size:12.5px;color:var(--muted); } .cb-sgpout strong { color:var(--text);font-family:'DM Mono',monospace; }
+  .cb-sgpout { font-size:12.5px;color:var(--muted); } .cb-sgpout strong { color:var(--text);font-family:'Space Grotesk',sans-serif; }
   .cb-foot { font-size:11px;color:var(--muted);line-height:1.5; }
 
   .cb-section { position:relative;overflow:hidden;
@@ -357,7 +357,7 @@
   .cb-badge { display:inline-block;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
     color:#0b0d10;background:var(--green);border-radius:999px;padding:4px 14px;margin-bottom:.7rem;
     box-shadow:0 0 22px rgba(74,222,128,.45); }
-  .cb-title { font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;
+  .cb-title { font-family:'Space Grotesk',sans-serif;font-style:normal;font-weight:700;letter-spacing:-.015em;
     font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 .5rem;text-transform:none;
     background:linear-gradient(180deg,var(--text) 35%,rgba(74,222,128,.85));-webkit-background-clip:text;
     background-clip:text;color:transparent; }
@@ -380,202 +380,48 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
+<style id="pps-tool-brand">
+  /* Brand type on the tool pages: Space Grotesk for titles and numbers, same gradient title as the calculators. */
+  h1.title, h1.p-title { font-family:'Space Grotesk',system-ui,sans-serif; font-style:normal; font-weight:700; letter-spacing:-.025em; line-height:1.1; padding-bottom:.08em;
+    background:linear-gradient(95deg,#4DFF78 0%,#00D4FF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+  body { font-variant-numeric: tabular-nums; }
+</style>
 </head>
 <body>
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bonus-finder.html">Bonus Finder</a>
-        <a class="pps-nav-link" href="/hot-streaks.html">Hot Streaks</a>
-        <a class="pps-nav-link" href="/starting-pitchers.html">Starting Pitchers</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-          <a href="/starting-pitchers.html">Starting Pitcher Board</a>
-          <a href="/player.html">Player Prop Finder</a>
-          <a href="/nfl-hot-streaks.html">NFL Streak Scanner</a>
-          <a href="/nfl-player.html">NFL Prop Finder</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -583,20 +429,44 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -619,27 +489,27 @@
 <div class="card" id="landingCard" style="display:none;">
   <div class="header">
     <div class="hero-eyebrow">NFL · Every Skill Player · Every Prop</div>
-    <div class="title">🏈 NFL Prop&nbsp;Finder&nbsp;🏈</div>
-    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong> — how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. Live lines, alt ladders and vig-free fair prices from every book sit right next to the history.</p>
+    <h1 class="title" style="margin:0">NFL Prop Finder</h1>
+    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong>: how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
   </div>
-  <div class="section">
+  <div data-gated class="section">
     <div class="search-wrap big">
-      <input type="text" id="searchIn" class="search-in" placeholder="Search any player — try “Barkley”…" autocomplete="off" spellcheck="false">
+      <input type="text" id="searchIn" class="search-in" placeholder="Search any player. Try “Barkley”…" autocomplete="off" spellcheck="false">
       <div class="search-drop" id="searchDrop"></div>
     </div>
   </div>
-  <div class="section landing-boards">
+  <div data-gated class="section landing-boards">
     <div class="section-label">Or start from a board</div>
     <div class="chip-row">
-      <a class="chip" href="/nfl-slate.html">🏈 NFL Prop Slate — every prop, by game 🏈</a>
-      <a class="chip" href="/nfl-hot-streaks.html">🏈 NFL Streak Scanner 🏈</a>
-      <a class="chip" href="/player.html">⚾ MLB Prop Finder ⚾</a>
+      <a class="chip" href="/nfl-slate.html">NFL Prop Slate: every prop, by game</a>
+      <a class="chip" href="/nfl-hot-streaks.html">NFL Streak Scanner</a>
     </div>
   </div>
 </div>
 
 <!-- ═══ PLAYER VIEW ═══ -->
-<div class="card" id="playerCard" style="display:none;">
+<div data-pps-gate data-tags="tool-user" data-source="nfl-player"></div>
+<div data-gated class="card" id="playerCard" style="display:none;">
   <div class="p-header">
     <div class="p-topline">
       <a class="back-btn" href="/nfl-slate.html" id="backBtn">← NFL Prop Slate</a>
@@ -673,7 +543,7 @@
         <button type="button" data-side="0" class="active">Over</button>
         <button type="button" data-side="1">Under</button>
       </div>
-      <div class="stepper" title="Test any threshold — his history recomputes instantly">
+      <div class="stepper" title="Test any threshold. His history recomputes instantly">
         <button type="button" id="stepDn">−</button>
         <span class="stepper-val" id="stepVal">O49.5</span>
         <button type="button" id="stepUp">+</button>
@@ -683,7 +553,7 @@
     <div class="mu-line" id="matchupLine" style="display:none"></div>
     <div id="linesBox"></div>
     <div class="ln-note" id="lnNote">Live lines load with the player.</div>
-    <div class="det-note">Lines from NFL_EV (every US book + Novig/ProphetX, live quotes only). The highlighted line is the market's main number; tap any alt line to price it. Fair = power de-vig per two-sided book, median across books.</div>
+    <div class="det-note">The highlighted line is the market's main number. Tap any other posted line to see how often he clears it. Prices are part of Pro.</div>
   </div>
 
   <div class="section">
@@ -708,7 +578,7 @@
   <div class="section">
     <div class="section-label" id="splitLabel">Home / Away at this line</div>
     <div class="tbl-wrap"><table class="mini" id="splitTbl"></table></div>
-    <div class="det-note">Computed over the same span as the chart source — 2025 (playoffs included) plus every 2026 week as it lands.</div>
+    <div class="det-note">Computed over the same span as the chart source: 2025 (playoffs included) plus every 2026 week as it lands.</div>
   </div>
 
   <div class="section cb-section">
@@ -716,12 +586,12 @@
       <div class="cb-badge">SGP X-Ray</div>
       <h3 class="cb-title">Same-Game Combo</h3>
       <div class="cb-rule"></div>
-      <p class="cb-lede">Two props on one player are <strong>not</strong> independent — 100 yards and 8 catches happen in the same kind of game. Pick his legs below and we count the games where <strong>all of them actually landed</strong>, then show what your book's parlay price is really charging for that correlation.</p>
+      <p class="cb-lede">Two props on one player are <strong>not</strong> independent: 100 yards and 8 catches happen in the same kind of game. Pick his legs below and we count the games where <strong>all of them actually landed</strong>.</p>
     </div>
     <div id="comboBox"></div>
   </div>
   <div class="section" style="text-align:center;">
-    <div class="det-note">← <a href="/nfl-slate.html">NFL Prop Slate</a> · 🔥 <a href="/nfl-hot-streaks.html">Streak Scanner</a> · ⚾ <a href="/player.html">MLB Prop Finder</a> · math tools → <a href="/devig_calculator.html">devig</a> · <a href="/kelly-calculator.html">Kelly</a></div>
+    <div class="det-note">← <a href="/nfl-slate.html">NFL Prop Slate</a> · <a href="/nfl-hot-streaks.html">Streak Scanner</a> · math tools → <a href="/devig_calculator.html">devig</a> · <a href="/kelly-calculator.html">Kelly</a></div>
   </div>
 </div>
 
@@ -731,14 +601,14 @@
   <ol class="how-to-steps">
     <li><strong>Search a player, pick a prop.</strong> The line snaps to the market's main number when one is posted; tap any alt line on the strip, or step to any threshold.</li>
     <li><strong>Read the matchup and the report.</strong> The matchup line is what this week&rsquo;s opponent has allowed per game to his position, ranked against all 32 (green = soft). The badge on his name is the official injury report; questionable players are the ones JD skips.</li>
-    <li><strong>Read the clear rates.</strong> L10/L5/L3 show form; "vs" his upcoming opponent shows the head-to-head — with the sample printed on it, because two meetings is trivia, not a trend.</li>
-    <li><strong>Flip Over/Under</strong> — every panel follows the side you're actually betting.</li>
-    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of his props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than multiplying the prices — paste your book's parlay price to see how much of that correlation it's keeping.</li>
-    <li><strong>Mind the season boundary.</strong> Until 2026 weeks pile up, most of what you're reading is 2025 — same player, new defensive coordinators everywhere.</li>
+    <li><strong>Read the clear rates.</strong> L10/L5/L3 show form; "vs" his upcoming opponent shows the head-to-head, with the sample printed on it, because two meetings is trivia, not a trend.</li>
+    <li><strong>Flip Over/Under.</strong> Every panel follows the side you're actually betting.</li>
+    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of his props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than treating them as separate bets.</li>
+    <li><strong>Mind the season boundary.</strong> Until 2026 weeks pile up, most of what you're reading is 2025: same player, new defensive coordinators everywhere.</li>
   </ol>
   <div class="lock-in">
-    <span class="lock-lbl">🔒 Lock this in</span>
-    Stats are snapshotted daily from official league data; lines refresh four times a day on game days. <strong>History finds the spot, the price makes the bet</strong> — and the fair price tells you whether the book is charging for it.
+    <span class="lock-lbl">★ Key point</span>
+    Stats are snapshotted daily from official league data; lines refresh four times a day on game days. <strong>History finds the spot.</strong> The price decides whether it is worth a bet, and prices are part of Pro.
   </div>
 </div>
 
@@ -765,6 +635,7 @@ async function loadSide(){
   if(MU===null){ try{ const r=await fetch('/data/nfl/matchups.json?_='+Math.floor(Date.now()/3600000),{cache:'no-store'}); MU=r.ok?await r.json():false; }catch(e){ MU=false; } }
   if(INJ===null){ try{ const r=await fetch('/data/nfl/injuries.json?_='+Math.floor(Date.now()/3600000),{cache:'no-store'}); INJ=r.ok?await r.json():false; }catch(e){ INJ=false; } }
 }
+const FREE_NO_ODDS=true;   // free site shows the line, never a price (Rob, 2026-11-28). Pro sets this false.
 const ODDS_URL='https://nfl-ev-sigma.vercel.app/props.json';
 let ODDS=null,ODDS_IDX=null,LAD=null;   // feed, name index, current player's ladders
 let MYBOOKS=new Set(); try{ MYBOOKS=new Set(JSON.parse(localStorage.getItem('ppz_mybooks')||'[]')); }catch(e){}
@@ -908,7 +779,7 @@ function wireSearch(inputId,dropId){
     drop.innerHTML=items.map((p,i)=>'<div class="s-item" data-i="'+i+'">'
       +'<span class="s-name">'+esc(p[1])+'</span>'
       +'<span class="s-meta">'+esc(p[2])+' · '+esc(p[3])+(p[4]?'':' · not active')+'</span></div>').join('')
-      ||'<div class="s-empty">No match — we cover QBs, RBs, WRs, TEs, kickers and defenders with a game logged.</div>';
+      ||'<div class="s-empty">No match. We cover QBs, RBs, WRs, TEs, kickers and defenders with a game logged.</div>';
     drop.style.display='block';
     drop.querySelectorAll('.s-item').forEach(el=>el.addEventListener('mousedown',e=>{
       e.preventDefault(); go(items[+el.dataset.i][0]);
@@ -941,7 +812,7 @@ async function loadPlayer(id){
     status.textContent='No data for that player id ('+e.message+')';
     return;
   }
-  document.title='🏈 '+SHARD.name+' — NFL Prop Finder';
+  document.title=SHARD.name+': NFL Prop Finder | PROFITPATH Sports';
   COMBO=[]; SGPIN='';
   const hs=document.getElementById('headshot');
   hs.style.visibility='visible'; hs.src=SHARD.headshot||'';
@@ -1008,6 +879,7 @@ function lineCard(){
   const mine=p?(SIDE?p.bestUnder:p.bestOver):null; const fair=p&&p.fairOver!=null?(SIDE?1-p.fairOver:p.fairOver):null;
   const ev=(fair!=null&&mine)?fair*toDec(mine[1])-1:null; const ml=mainLine(lad,MKT[PROP.key]);
   const cls=ev==null?'off':ev>0?'soft':ev<-0.04?'tough':'mid';
+  if(FREE_NO_ODDS) return '<div class="mu-card off"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div><div class="mu-big">'+sideTxt+'</div><div class="mu-sub">'+(p?'posted at '+p.n+' book'+(p.n===1?'':'s'):'no book posts this number')+'</div></div>';
   return '<div class="mu-card '+cls+'"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div>'
     +'<div class="mu-big">'+sideTxt+(mine?' <span class="mu-odds">'+fmtOdds(mine[1])+'</span>':'')+'</div>'
     +'<div class="mu-sub">'+(mine?'best at <strong>'+esc(bookName(mine[0]))+'</strong>':'no book quotes this side')+(fair!=null?' · fair <strong>'+fromProb(fair)+'</strong>':'')+(ev!=null?' · EV <strong class="'+(ev>0?'ev-pos':'ev-neg')+'">'+(ev>0?'+':'')+(100*ev).toFixed(1)+'%</strong>':'')+'</div></div>';
@@ -1032,7 +904,7 @@ function renderMatchup(){
       cards+='<div class="mu-card '+hc+'"><div class="mu-k">vs defenses like '+esc(g.opp)+' <span class="mu-tag">'+esc(tw.tier)+'</span></div>'
         +'<div class="mu-big">'+(cr?cr.hits+'<span class="mu-of">/'+cr.n+'</span>':'—')+'</div>'
         +'<div class="mu-sub">'+(cr?(SIDE?'stayed under ':'cleared ')+(SIDE?'U':'O')+LINE+(avg!=null?' · avg <strong>'+avg.toFixed(1)+'</strong>':'')+(cr.n<3?' · tiny sample':''):'no games vs this tier')+'</div></div>'; }
-    foot='<div class="mu-foot">Rank 1 = allows the least this season. "Like '+esc(g.opp)+'" = defenses in the same tier (top-8 / mid / bottom-8); 2025 games use last season\'s final ranks. Fair = vig-free price from the two-sided books.</div>';
+    foot='<div class="mu-foot">Rank 1 = allows the least this season. "Like '+esc(g.opp)+'" = defenses in the same tier (top-8 / mid / bottom-8); 2025 games use last season\'s final ranks.</div>';
   }
   el.style.display='grid'; el.innerHTML=cards+foot;
 }
@@ -1084,7 +956,7 @@ function renderCombo(){
   const picker=defs.map(d=>{ const lad=ladderFor(d[0]); return '<button type="button" class="cb-pick'+(comboHas(d[0])?' on':'')+(lad?'':' noline')+'" data-k="'+d[0]+'" data-l="'+esc(d[1])+'">'+esc(d[1])+(lad?'':' <span class="cb-nl">no line</span>')+'</button>'; }).join('');
   let body='';
   if(COMBO.length<2){
-    body='<div class="cb-empty">Pick <strong>two or more</strong> of his props above. We\'ll count the games where <em>all</em> of them landed — the number a same-game parlay is really worth.</div>';
+    body='<div class="cb-empty">Pick <strong>two or more</strong> of his props above. We\'ll count the games where <em>all</em> of them landed: the number a same-game parlay is really worth.</div>';
   } else {
     const all=combined(), l10=all.slice(-10), cur=SHARD.g;
     const legRows=COMBO.map(l=>{
@@ -1095,8 +967,8 @@ function renderCombo(){
         +'<td><strong>'+esc(l.label)+'</strong>'+(off?' <span class="cb-offtag">no book posts this number</span>':'')+'</td>'
         +'<td class="r"><button type="button" class="cb-side" data-k="'+l.key+'">'+(l.side?'Under':'Over')+'</button></td>'
         +'<td class="r cb-step"><button type="button" class="cb-m" data-k="'+l.key+'"'+(atLo?' disabled':'')+'>\u2212</button><span class="mono">'+l.line+'</span><button type="button" class="cb-p" data-k="'+l.key+'"'+(atHi?' disabled':'')+'>+</button></td>'
-        +'<td class="r mono">'+(b?fmtOdds(b[1]):'\u2014')+'</td>'
-        +'<td class="r mono thin">'+(f!=null?fromProb(f)+' <span class="cb-pc">'+Math.round(100*f)+'%</span>':'\u2014')+'</td>'
+        +(FREE_NO_ODDS?'':'<td class="r mono">'+(b?fmtOdds(b[1]):'\u2014')+'</td>')
+        +(FREE_NO_ODDS?'':'<td class="r mono thin">'+(f!=null?fromProb(f)+' <span class="cb-pc">'+Math.round(100*f)+'%</span>':'\u2014')+'</td>')
         +'<td class="r mono">'+(one?one.hits+'/'+one.n:'\u2014')+'</td></tr>';
     }).join('');
     const fairs=COMBO.map(legFair), haveAll=fairs.every(f=>f!=null);
@@ -1107,21 +979,21 @@ function renderCombo(){
     const evEmp=(sgpP!=null&&jAll&&jAll.p!=null)?(jAll.p*toDec(SGPIN)-1):null;
     const evInd=(sgpP!=null&&indep!=null)?(indep*toDec(SGPIN)-1):null;
     const n=jAll?jAll.n:0, small=n<12;
-    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th><th class="r">Best</th><th class="r">Fair</th><th class="r" title="his games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
+    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th>'+(FREE_NO_ODDS?'':'<th class="r">Best</th><th class="r">Fair</th>')+'<th class="r" title="his games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
       +'<div class="cb-grid">'
-      +'<div class="cb-card"><div class="cb-k">If the legs were independent</div><div class="cb-v">'+(indep!=null?fromProb(indep)+' <span class="cb-pc">'+(100*indep).toFixed(1)+'%</span>':'\u2014')+'</div><div class="cb-s">'+(indep!=null?'multiply the fair prices — what a parlay of different games would pay':'one leg has no two-sided price at its line — the games count below still works')+'</div></div>'
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">If the legs were independent</div><div class="cb-v">'+(indep!=null?fromProb(indep)+' <span class="cb-pc">'+(100*indep).toFixed(1)+'%</span>':'\u2014')+'</div><div class="cb-s">'+(indep!=null?'multiply the fair prices: what a parlay of different games would pay':'one leg has no two-sided price at its line; the games count below still works')+'</div></div>')
       +'<div class="cb-card hit"><div class="cb-k">His games where all '+COMBO.length+' landed</div><div class="cb-v">'+(jAll&&jAll.p!=null?jAll.hits+'<span class="cb-of">/'+jAll.n+'</span> <span class="cb-pc">'+(100*jAll.p).toFixed(0)+'%</span>':'\u2014')+'</div><div class="cb-s">L10 '+(j10?j10.hits+'/'+j10.n:'\u2014')+' \u00b7 '+IDX.season+' '+(jCur?jCur.hits+'/'+jCur.n:'\u2014')+(small?' \u00b7 <span class="cb-warn">small sample</span>':'')+'</div></div>'
-      +'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together — the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other — worth LESS than the multiplication':'roughly independent in his games')+'</div></div>'
-      +'<div class="cb-card"><div class="cb-k">Fair price from his games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if his rate is the truth</div></div>'
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together: the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other: worth LESS than the multiplication':'roughly independent in his games')+'</div></div>')
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Fair price from his games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if his rate is the truth</div></div>')
       +'</div>'
-      +'<div class="cb-sgp"><label>Book\'s SGP price <input type="text" id="sgpIn" value="'+esc(SGPIN)+'" placeholder="+450" inputmode="text" size="7"></label>'
+      +(FREE_NO_ODDS?'':'<div class="cb-sgp"><label>Book\'s SGP price <input type="text" id="sgpIn" value="'+esc(SGPIN)+'" placeholder="+450" inputmode="text" size="7"></label>'
       +(sgpP!=null?'<span class="cb-sgpout">pays '+fmtOdds(SGPIN)+' \u00b7 implies <strong>'+(100*sgpP).toFixed(1)+'%</strong>'
         +(jAll&&jAll.p!=null?' \u00b7 vs his <strong>'+(100*jAll.p).toFixed(0)+'%</strong> \u2192 EV <strong class="'+(evEmp>0?'ev-pos':'ev-neg')+'">'+(evEmp>0?'+':'')+(100*evEmp).toFixed(1)+'%</strong>':'')
         +(evInd!=null?' <span class="thin">(against the independent price: '+(evInd>0?'+':'')+(100*evInd).toFixed(1)+'%)</span>':'')+'</span>'
-        :'<span class="cb-sgpout thin">paste the parlay price your book shows to see what it is really charging</span>')+'</div>'
+        :'<span class="cb-sgpout thin">paste the parlay price your book shows to see what it is really charging</span>')+'</div>')
       +'<div class="cb-foot">Counted over '+n+' of his games ('+IDX.prevSeason+' plus '+IDX.season+'), graded at the lines above. '
-      +'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>his games</em> and what the book implies is that cut. '
-      +(small?'With '+n+' games this is a hint, not a hit rate — two or three games either way swings it double digits.':'')+'</div>';
+      +(FREE_NO_ODDS?'':'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>his games</em> and what the book implies is that cut. ')
+      +(small?'With '+n+' games this is a hint, not a hit rate. Two or three games either way swings it double digits.':'')+'</div>';
   }
   box.innerHTML='<div class="cb-picker">'+picker+'</div>'+body;
   box.querySelectorAll('.cb-pick').forEach(b=>b.addEventListener('click',()=>comboToggle(b.dataset.k,b.dataset.l)));
@@ -1153,25 +1025,26 @@ function cmpTable(lad,line,fairMine){
   }).join('');
   return '<div class="cmp"><table class="cmp-t"><thead><tr><th>Book</th><th class="r">'+(SIDE?'Under ':'Over ')+line+'</th><th class="r" title="profit if a $100 bet wins">$100 wins</th><th class="r" colspan="2">behind the best</th></tr></thead><tbody>'+body+'</tbody></table>'
     +'<div class="cmp-foot"><strong>$100 wins</strong> = your profit on a winning $100 bet at that price ('+fmtOdds(top.o)+' pays $'+bestPay.toFixed(2)+', '+fmtOdds(rows[rows.length-1].o)+' pays $'+worstPay.toFixed(2)+'). <strong>Behind the best</strong> and the bar are the difference, so the longest bar is the worst price on the board.'
-    +(fairMine!=null?' Fair is '+fromProb(fairMine)+' — '+(top.p<fairMine?'even the best price keeps '+(100*(fairMine-top.p)).toFixed(1)+' pts of vig.':'the best price beats fair by '+(100*(top.p-fairMine)).toFixed(1)+' pts.'):'')
+    +(fairMine!=null?' Fair is '+fromProb(fairMine)+'. '+(top.p<fairMine?'Even the best price keeps '+(100*(fairMine-top.p)).toFixed(1)+' pts of vig.':'The best price beats fair by '+(100*(top.p-fairMine)).toFixed(1)+' pts.'):'')
     +'</div></div>';
 }
 function renderLines(){
   const box=document.getElementById('linesBox'),note=document.getElementById('lnNote');
   const lad=ladderFor(PROP.key);
   if(!lad){ box.innerHTML=''; note.style.display='block';
-    note.textContent=ODDS===false?'Lines feed unavailable right now — the stepper still works on his full history.':
-      (LAD?'No '+PROP.label.toLowerCase()+' line posted on him yet — the stepper works on his full history.':'No lines posted on him this week — the stepper works on his full history.');
+    note.textContent=ODDS===false?'Lines feed unavailable right now. The stepper still works on his full history.':
+      (LAD?'No '+PROP.label.toLowerCase()+' line posted on him yet. The stepper works on his full history.':'No lines posted on him this week. The stepper works on his full history.');
     return; }
   note.style.display='none';
   const keys=Object.keys(lad).map(parseFloat).sort((a,b)=>a-b);
   const ml=mainLine(lad,MKT[PROP.key]);
   const strip=keys.map(k=>{ const p=priceAt(lad,k); const b=SIDE?p.bestUnder:p.bestOver; if(!b) return '';
     return '<button type="button" class="ln'+(k===LINE?' sel':'')+(k===ml?' main':'')+'" data-l="'+k+'" title="'+esc(bookName(b[0]))+' · '+p.n+' book'+(p.n===1?'':'s')+'">'
-      +'<div class="ln-l">'+(SIDE?'U':'O')+k+'</div><div class="ln-odds">'+fmtOdds(b[1])+'</div></button>'; }).join('');
+      +'<div class="ln-l">'+(SIDE?'U':'O')+k+'</div>'+(FREE_NO_ODDS?'':'<div class="ln-odds">'+fmtOdds(b[1])+'</div>')+'</button>'; }).join('');
   const p=priceAt(lad,LINE);
   let price='';
-  if(p){
+  if(FREE_NO_ODDS){ price=''; }
+  else if(p){
     const mine=SIDE?p.bestUnder:p.bestOver, other=SIDE?p.bestOver:p.bestUnder;
     const fair=p.fairOver!=null?(SIDE?1-p.fairOver:p.fairOver):null;
     const ev=(fair!=null&&mine)?fair*toDec(mine[1])-1:null;
@@ -1182,7 +1055,7 @@ function renderLines(){
       +'<div class="pg"><div class="pg-k">Other side</div><div class="pg-v">'+(other?fmtOdds(other[1])+' <span class="pg-b">'+esc(bookName(other[0]))+'</span>':'—')+'</div></div>'
       +'</div>';
     if(CMPOPEN) price+=cmpTable(lad,LINE,fair);
-  } else price='<div class="det-note">No book quotes '+(SIDE?'U':'O')+LINE+' — tap a posted line above, or keep stepping to test his history.</div>';
+  } else price='<div class="det-note">No book quotes '+(SIDE?'U':'O')+LINE+'. Tap a posted line above, or keep stepping to test his history.</div>';
   const prevStrip=box.querySelector('.ln-strip'), keepScroll=prevStrip&&prevStrip.dataset.m===MKT[PROP.key]?prevStrip.scrollLeft:null;
   box.innerHTML='<div class="ln-strip" data-m="'+MKT[PROP.key]+'">'+strip+'</div>'+price;
   const ns=box.querySelector('.ln-strip');
@@ -1235,7 +1108,7 @@ function renderChart(){
   const svg=document.getElementById('chart');
   const legend=document.getElementById('chartLegend');
   document.getElementById('chartLabel').textContent=
-    PROP.label+' — '+win.label+' ('+rows.length+' games)';
+    PROP.label+': '+win.label+' ('+rows.length+' games)';
   if(!rows.length){ svg.innerHTML=''; legend.textContent='No games in this window.'; return; }
   const vals=rows.map(r=>valOf(r,PROP.key));
   const maxV=Math.max(...vals,LINE+STEP,1);
@@ -1252,7 +1125,7 @@ function renderChart(){
     out+='<text x="'+cx+'" y="12" class="bar-opp">'+(r[F.home]?'vs ':'@ ')+esc(r[F.opp])+'</text>'
       +'<text x="'+cx+'" y="26" class="bar-wk">wk '+r[F.week]+(mixed&&season!==IDX.season?' \u00b7 '+String(season).slice(2):'')+'</text>'
       +'<rect x="'+x.toFixed(1)+'" y="'+(v>0?top:H-10).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(v>0?h:2).toFixed(1)
-      +'" rx="2" class="bar '+(ok?'ok':'no')+(GAMESEL===gi?' sel':'')+'" data-gi="'+gi+'"><title>wk'+r[F.week]+' '+(r[F.home]?'vs ':'@ ')+r[F.opp]+' \u2014 '+v+' \u00b7 tap for the full line</title></rect>'
+      +'" rx="2" class="bar '+(ok?'ok':'no')+(GAMESEL===gi?' sel':'')+'" data-gi="'+gi+'"><title>wk'+r[F.week]+' '+(r[F.home]?'vs ':'@ ')+r[F.opp]+': '+v+' \u00b7 tap for the full line</title></rect>'
       +(rows.length<=24?(v>0?'<text x="'+cx+'" y="'+Math.min(top+20,H-12).toFixed(1)+'" class="bar-v in">'+v+'</text>':'<text x="'+cx+'" y="'+(H-16)+'" class="bar-v zero">0</text>'):'')
       +'<rect x="'+x.toFixed(1)+'" y="'+TOP+'" width="'+w.toFixed(1)+'" height="'+(H-TOP)+'" class="bar-hit" data-gi="'+gi+'"/>';
   });
@@ -1267,7 +1140,7 @@ function renderChart(){
 
 function renderSplits(){
   const all=combined();
-  document.getElementById('splitLabel').textContent='Home / Away — '
+  document.getElementById('splitLabel').textContent='Home / Away: '
     +(SIDE?'under ':'over ')+LINE+' '+PROP.label.toLowerCase();
   const rows=[[1,'Home'],[0,'Away']].map(([h,lbl])=>{
     const g=all.filter(r=>r[F.home]===h);
@@ -1308,7 +1181,7 @@ async function boot(){
     IDX=await r.json();
     IDX.fields.forEach((f,i)=>F[f]=i);
   }catch(e){
-    document.body.insertAdjacentHTML('afterbegin','<div class="status-bar err" style="margin:1rem">Player index unavailable — refresh to retry.</div>');
+    document.body.insertAdjacentHTML('afterbegin','<div class="status-bar err" style="margin:1rem">Player index unavailable. Refresh to retry.</div>');
     return;
   }
   wireSearch('searchIn2','searchDrop2');
@@ -1383,5 +1256,9 @@ document.querySelectorAll('#chartSeg button').forEach(b=>b.addEventListener('cli
 boot();
 </script>
 
+<div class="pps-footer">
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+  <div class="pps-footer-note">Stats from nflverse. Lines from the PPS NFL odds feed.</div>
+</div>
 </body>
 </html>

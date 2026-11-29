@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arbitrage Calculator — Lock Guaranteed Profit | PROFITPATH Sports</title>
-<meta name="description" content="Arbitrage calculator — find guaranteed-profit pairs between two books with opposite sides. Enter both odds, get the exact stake split and locked-in return. Free, no signup.">
+<title>Arbitrage Calculator: Stakes for Both Sides | PROFITPATH Sports</title>
+<meta name="description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Arbitrage Calculator — Lock Guaranteed Profit | PROFITPATH Sports">
-<meta property="og:description" content="Find guaranteed-profit pairs between books — instant stake sizing and locked-in return. Free, no signup.">
+<meta property="og:title" content="Arbitrage Calculator: Stakes for Both Sides | PROFITPATH Sports">
+<meta property="og:description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://profitpathsports.com/arb-calculator.html">
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arbitrage Calculator — Lock Guaranteed Profit">
-<meta name="twitter:description" content="Find guaranteed-profit pairs between books — instant stake sizing and locked-in return.">
+<meta name="twitter:title" content="Arbitrage Calculator: Stakes for Both Sides">
+<meta name="twitter:description" content="Enter the odds on both sides at two books. Get the exact stake split and the return you are guaranteed if both bets are placed. Free, no signup.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -123,7 +123,7 @@
     content: '';
     position: absolute;
     left: 50%; top: 50%;
-    width: 620px; height: 220px;
+    width: min(620px, 100%); height: 220px;
     transform: translate(-50%, -50%);
     background: radial-gradient(ellipse at center,
                   rgba(77,255,120,0.18) 0%,
@@ -135,7 +135,7 @@
   }
   .title-row > * { position: relative; z-index: 1; }
   .header h1 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-synthesis: none;
     font-size: clamp(40px, 6vw, 66px);
     line-height: 1.1;
@@ -410,6 +410,8 @@
   }
   .gloss:focus { outline: none; }
   .gloss:hover { color: var(--cyan); }
+  /* A hidden pop-up near the right edge must not widen the page on a phone. */
+  html, body { overflow-x: clip; }
   .gloss-pop {
     position: absolute;
     bottom: calc(100% + 9px);
@@ -715,196 +717,43 @@
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/pps-gate.js"></script>
 </head>
 <body>
 
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
 </button>
 <aside class="pps-sidebar" id="ppsSidebar">
   <div class="pps-sidebar-inner">
-    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports — Home">
+    <a class="pps-sidebar-brand" href="/index.html" aria-label="PROFITPATH Sports, home">
       <img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports" class="pps-sidebar-logo">
     </a>
     <nav class="pps-sidebar-nav">
       <a class="pps-nav-link" href="/index.html">Home</a>
-      <a class="pps-nav-link" href="/glossary.html">Glossary</a>
-
-      <div class="pps-nav-group-label">Calculators</div>
-      <details class="pps-nav-group" id="ppsGroupCalcs">
-        <summary>Core tools</summary>
-        <a class="pps-nav-link" href="/bet-x-ray.html">Bet X-Ray</a>
-        <a class="pps-nav-link" href="/sharp-snapshot.html">Sharp Snapshot</a>
-        <a class="pps-nav-link" href="/prop-shop.html">The Prop Shop</a>
-        <a class="pps-nav-link" href="/hedge-calculator.html">Hedge</a>
-        <a class="pps-nav-link" href="/arb-calculator.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/middle-calculator.html">Middle</a>
-        <a class="pps-nav-link" href="/devig_calculator.html">Devig</a>
-        <a class="pps-nav-link" href="/odds_calculator.html">Odds Converter</a>
-      </details>
-      <details class="pps-nav-group">
-        <summary>More tools</summary>
-        <a class="pps-nav-link" href="/ev-calculator.html">EV Calculator</a>
-        <a class="pps-nav-link" href="/kelly-calculator.html">Kelly Sizer</a>
-        <a class="pps-nav-link" href="/consensus-calculator.html">Consensus Devig</a>
-        <a class="pps-nav-link" href="/edge-finder.html">Edge Finder</a>
-        <a class="pps-nav-link" href="/parlay-calculator.html">Parlay</a>
-        <a class="pps-nav-link" href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        <a class="pps-nav-link" href="/bonus-converter.html">Bonus Converter</a>
-        <a class="pps-nav-link" href="/bet-tracker.html">Bet Tracker</a>
-        <a class="pps-nav-link" href="/long-run-simulator.html">Long-Run Sim</a>
-        <a class="pps-nav-link" data-docile-hidden="1" style="display:none" href="/roulette.html">Virtual Roulette</a>
-      </details>
-
-      <div class="pps-nav-group-label">Paths</div>
-      <details class="pps-nav-group path-01">
-        <summary><span class="pps-nav-num">01</span> Begin</summary>
-        <a class="pps-nav-link" href="/lane-new.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-odds.html">Odds Formats</a>
-        <a class="pps-nav-link" href="/learn-implied.html">Implied Probability</a>
-        <a class="pps-nav-link" href="/learn-vig.html">The Vig</a>
-        <a class="pps-nav-link" href="/learn-ev.html">+EV</a>
-        <a class="pps-nav-link" href="/learn-clv.html">CLV</a>
-        <a class="pps-nav-link" href="/learn-kelly.html">Kelly Criterion</a>
-        <a class="pps-nav-link" href="/learn-parlays.html">Parlays</a>
-        <a class="pps-nav-link" href="/learn-props.html">Prop Bets</a>
-      </details>
-      <details class="pps-nav-group path-02">
-        <summary><span class="pps-nav-num">02</span> Convert</summary>
-        <a class="pps-nav-link" href="/lane-bonus.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-bonus.html">Bonus Conversion</a>
-        <a class="pps-nav-link" href="/learn-bonus-types.html">Bonus Types</a>
-        <a class="pps-nav-link" href="/learn-bonus-traps.html">Bonus Traps</a>
-        <a class="pps-nav-link" href="/learn-bonus-walkthrough.html">Walkthrough</a>
-        <a class="pps-nav-link" href="/learn-finding-bonus-bets.html">Finding Bonus Bets</a>
-        <a class="pps-nav-link" href="/learn-bonus-step-by-step.html">Step-by-Step</a>
-        <a class="pps-nav-link" href="/learn-prop-void-rules.html">Prop Void Rules</a>
-        <a class="pps-nav-link" href="/learn-finding-bets.html">Finding +EV Bets</a>
-      </details>
-      <details class="pps-nav-group path-03">
-        <summary><span class="pps-nav-num">03</span> Maintain</summary>
-        <a class="pps-nav-link" href="/lane-maintain.html">Path Overview</a>
-        <a class="pps-nav-link" href="/learn-prob-gap-vs-ev.html">Prob Gap vs EV</a>
-        <a class="pps-nav-link" href="/learn-arbitrage.html">Arbitrage</a>
-        <a class="pps-nav-link" href="/learn-middles.html">Middles</a>
-        <a class="pps-nav-link" href="/learn-betting-vs-trading.html">Betting vs Trading</a>
-        <a class="pps-nav-link" href="/learn-alt-ladder.html">Alt Ladder</a>
-        <a class="pps-nav-link" href="/learn-alt-lines.html">Alt Lines</a>
-        <a class="pps-nav-link" href="/learn-cross-market-ev.html">Cross-Market EV</a>
-        <a class="pps-nav-link" href="/learn-exchange-liquidity.html">Exchange Liquidity</a>
-        <a class="pps-nav-link" href="/learn-futures.html">Futures</a>
-        <a class="pps-nav-link" href="/learn-manual-scan.html">Manual Scan</a>
-        <a class="pps-nav-link" href="/learn-top-down-bottom-up.html">Top-Down / Bottom-Up</a>
-        <a class="pps-nav-link" href="/learn-wide-markets.html">Wide Markets</a>
-      </details>
-
-      <div class="pps-nav-group-label">More</div>
-      <details class="pps-nav-group" data-docile-hidden="1">
-        <summary>Sportsbooks</summary>
-        <a class="pps-nav-link" href="/book-draftkings.html">DraftKings</a>
-        <a class="pps-nav-link" href="/book-fanduel.html">FanDuel</a>
-        <a class="pps-nav-link" href="/book-hardrock.html">Hard Rock</a>
-        <a class="pps-nav-link" href="/book-betmgm.html">BetMGM</a>
-        <a class="pps-nav-link" href="/book-prophetx.html">ProphetX</a>
-      </details>
+      <a class="pps-nav-link" href="/tools.html">Tools</a>
+      <a class="pps-nav-link" href="/calculators.html">Calculators</a>
+      <a class="pps-nav-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="pps-nav-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </nav>
   </div>
 </aside>
-<script>
-(function() {
-  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
-  var isHome = (path === '/index.html' || path === '' || path === '/');
-  document.querySelectorAll('.pps-sidebar .pps-nav-link').forEach(function(link) {
-    var href = link.getAttribute('href');
-    if (href === path || (isHome && href === '/index.html')) {
-      link.classList.add('active');
-      var group = link.closest('details.pps-nav-group');
-      if (group) group.setAttribute('open', '');
-    }
-  });
-  var calcs = document.getElementById('ppsGroupCalcs');
-  if (calcs && !document.querySelector('.pps-sidebar details[open]')) calcs.setAttribute('open', '');
-})();
-</script>
 <!-- ═══ END SIDEBAR ═══ -->
 <!-- ═══ TOPBAR NAVIGATION ═══ -->
 <nav class="pps-topbar" id="ppsTopbar">
   <div class="pps-topbar-inner">
-    <button class="tb-burger" aria-label="Open menu" onclick="document.body.classList.toggle('pps-sidebar-open')">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <button class="tb-burger" aria-label="Open menu" onclick="event.stopPropagation();document.body.classList.toggle('pps-sidebar-open')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
     <a class="tb-brand" href="/index.html"><img src="/images/profitpath-wordmark.svg" alt="PROFITPATH Sports"></a>
     <div class="tb-links">
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">The Path <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/index.html#paths">Follow The Path — overview</a>
-          <hr>
-          <a href="/lane-new.html"><span class="num">01</span>Begin — the basics</a>
-          <a href="/lane-bonus.html"><span class="num">02</span>Convert — welcome offers</a>
-          <a href="/lane-maintain.html"><span class="num">03</span>Maintain — the long game</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Exclusives <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Built in-house — nowhere else</div>
-          <a href="/bet-x-ray.html">Bet X-Ray</a>
-          <a href="/sharp-snapshot.html">Sharp Snapshot</a>
-          <a href="/prop-shop.html">The Prop Shop</a>
-          <a href="/dfs-slip-checker.html">DFS Slip Checker</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Calculators <span class="car">▼</span></button>
-        <div class="tb-menu cols2">
-          <div class="tb-menu-label">Everyday tools</div>
-          <a href="/hedge-calculator.html">Hedge</a>
-          <a href="/arb-calculator.html">Arbitrage</a>
-          <a href="/middle-calculator.html">Middle</a>
-          <a href="/devig_calculator.html">Devig</a>
-          <a href="/odds_calculator.html">Odds Converter</a>
-          <div class="tb-menu-label">More tools</div>
-          <a href="/ev-calculator.html">EV Calculator</a>
-          <a href="/kelly-calculator.html">Kelly Sizer</a>
-          <a href="/consensus-calculator.html">Consensus Devig</a>
-          <a href="/edge-finder.html">Edge Finder</a>
-          <a href="/parlay-calculator.html">Parlay</a>
-          <a href="/bonus-converter.html">Bonus Converter</a>
-          <a href="/bet-tracker.html">Bet Tracker</a>
-          <a href="/long-run-simulator.html">Long-Run Sim</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Sportsbooks <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <a href="/book-draftkings.html">DraftKings</a>
-          <a href="/book-fanduel.html">FanDuel</a>
-          <a href="/book-hardrock.html">Hard Rock</a>
-          <a href="/book-betmgm.html">BetMGM</a>
-          <a href="/book-prophetx.html">ProphetX</a>
-        </div>
-      </div>
-      <div class="tb-item" data-docile-hidden="1" style="display:none">
-        <button type="button" aria-haspopup="true">Tools <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Live scanners</div>
-          <a href="/bonus-finder.html" data-docile-hidden="1">Bonus Bet Finder</a>
-          <a href="/hot-streaks.html" data-docile-hidden="1">Hot Streak Scanner</a>
-        </div>
-      </div>
-      <div class="tb-item">
-        <button type="button" aria-haspopup="true">Resources <span class="car">▼</span></button>
-        <div class="tb-menu">
-          <div class="tb-menu-label">Third-party — we use these</div>
-          <a href="https://picktheodds.app" target="_blank" rel="noopener">Pick the Odds ↗</a>
-          <a href="https://oddsjam.com" target="_blank" rel="noopener">OddsJam ↗</a>
-        </div>
-      </div>
+      <a class="tb-link" href="/index.html">Home</a>
+      <a class="tb-link" href="/tools.html">Tools</a>
+      <a class="tb-link" href="/calculators.html">Calculators</a>
+      <a class="tb-link" href="/coming-soon.html">Coming Soon</a>
+      <a class="tb-link nav-disabled" aria-disabled="true" title="Not open yet">Log in</a>
     </div>
   </div>
 </nav>
@@ -912,20 +761,44 @@
 (function () {
   var bar = document.getElementById('ppsTopbar');
   if (!bar) return;
+  var closeMenus = function () {
+    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  };
   document.querySelectorAll('.tb-item > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var item = btn.parentElement;
       var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+      closeMenus();
       if (!wasOpen) item.classList.add('open');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+  document.addEventListener('click', function (e) {
+    closeMenus();
+    /* Phone drawer: a tap outside it closes it. */
+    var sb = document.getElementById('ppsSidebar');
+    if (window.innerWidth <= 900 && sb && !sb.contains(e.target)) document.body.classList.remove('pps-sidebar-open');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.tb-item.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key === 'Escape') { closeMenus(); document.body.classList.remove('pps-sidebar-open'); }
+  });
+  /* Mark the current page in the bar and the drawer; open its drawer group. */
+  var path = window.location.pathname.replace(/\/$/, '') || '/index.html';
+  if (path.indexOf('.') === -1) path += '.html';
+  document.querySelectorAll('.pps-sidebar a.pps-nav-link[href], .pps-topbar .tb-links a[href]').forEach(function (link) {
+    if (link.getAttribute('href') !== path) return;
+    link.classList.add('active');
+    var group = link.closest('details.pps-nav-group');
+    if (group) group.setAttribute('open', '');
+  });
+  /* A calculator or a tool page lights up its hub in the nav. */
+  var HUBS = {
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
+  };
+  Object.keys(HUBS).forEach(function (hub) {
+    if (HUBS[hub].indexOf(path) === -1) return;
+    document.querySelectorAll('.pps-sidebar a.pps-nav-link[href="' + hub + '"], .pps-topbar .tb-links a[href="' + hub + '"]').forEach(function (l) { l.classList.add('active'); });
   });
   if (bar.hasAttribute('data-below-hero')) {
     var logo = null;
@@ -948,14 +821,14 @@
 
   <div class="header">
     <div class="header-meta">
-      <a href="/index.html" class="back-link">← Back</a>
-      <span class="header-eyebrow">★ Free · No Signup ★</span>
+      <a href="/calculators.html" class="back-link">← Calculators</a>
+      <span class="header-eyebrow">Free Tool · Arbitrage</span>
     </div>
     <div class="title-row">
       <h1>Arbitrage Calculator</h1>
     </div>
     <p class="tagline">
-      <span>Two books disagree hard enough — bet both sides and profit no matter who wins.</span>
+      <span>When two books disagree hard enough, bet both sides and profit no matter who wins.</span>
     </p>
   </div>
 
@@ -980,7 +853,7 @@
         </div>
       </div>
       <div class="input-hint">
-        American (−650) or decimal (1.15) — auto-detected. An arb exists when the two implied percentages add up to <b>under 100%</b>.
+        American (−650) or decimal (1.15), auto-detected. An arb exists when the two implied percentages add up to <b>under 100%</b>.
       </div>
 
       <div class="status-banner neutral" id="statusBanner">Enter odds for both sides to check for an arb.</div>
@@ -988,7 +861,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Optimal Split</span>
-          <span class="output-section-sub">exact stakes — equal profit either way</span>
+          <span class="output-section-sub">exact stakes, equal profit either way</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-4">
@@ -1014,7 +887,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Rounded</span>
-          <span class="output-section-sub">whole-dollar stakes — easier to place fast</span>
+          <span class="output-section-sub">whole-dollar stakes, easier to place fast</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-4">
@@ -1044,7 +917,7 @@
       <div class="step-head">
         <span class="step-num">Counter</span>
         <span class="step-title">Already placed one side?</span>
-        <span class="step-sub">Bet one side already? Enter it — get the exact stake to lock the other.</span>
+        <span class="step-sub">Bet one side already? Enter it and get the exact stake to lock the other.</span>
       </div>
 
       <div class="sub-toolbar">
@@ -1097,41 +970,42 @@
       <details class="edu-pill">
         <summary>What is arbitrage, in plain English?</summary>
         <div class="edu-body">
-          <p>Two sportsbooks priced the <strong>same game</strong> so far apart that the two sides' implied win chances add up to <em>less than 100%</em>. Bet both sides — one at each book — and you profit <strong>no matter who wins</strong>. This tool splits your stake so the profit lands equal either way.</p>
-          <p>Speed matters: the arb has to be <strong>live when both bets land</strong>. If one line moves before you click the second, the lock is gone. Full story: <a href="/learn-arbitrage.html">Arbitrage (5 min) →</a></p>
+          <p>Two sportsbooks priced the <strong>same game</strong> so far apart that the two sides' implied win chances add up to <em>less than 100%</em>. Bet both sides, one at each book, and you profit <strong>no matter who wins</strong>. This tool splits your stake so the profit lands equal either way.</p>
+          <p>Speed matters: the arb has to be <strong>live when both bets land</strong>. If one line moves before you click the second, the lock is gone.</p>
         </div>
       </details>
       <details class="edu-pill">
-        <summary>The catch — arbing gets you limited</summary>
+        <summary>The catch: arbing gets you limited</summary>
         <div class="edu-body">
-          <p>An arb is real, guaranteed money — but it's also the <strong>fastest way to get your account limited</strong>. Books profile hard for it: both sides of a market, odd stake sizes, action only when there's an edge. They spot the pattern and cut your max bet to pocket change.</p>
-          <p>So <strong>vary your stakes, skip the thinnest arbs, and don't hammer the same book</strong> — a limited account can't make +EV bets later, either.</p>
+          <p>An arb is real, guaranteed money, but it's also the <strong>fastest way to get your account limited</strong>. Books profile hard for it: both sides of a market, odd stake sizes, action only when there's an edge. They spot the pattern and cut your max bet to pocket change.</p>
+          <p>So <strong>vary your stakes, skip the thinnest arbs, and don't hammer the same book</strong>. A limited account can't make +EV bets later, either.</p>
         </div>
       </details>
       <details class="edu-pill">
         <summary>Why show rounded stakes?</summary>
         <div class="edu-body">
-          <p>Most arb calculators hand you stakes like <em>$34.27 / $65.73</em> — fine on paper, awkward at the betslip and a flashing "I'm an arber" signal to the book. The <strong>Rounded</strong> row gives whole-dollar stakes that place faster and look like normal bets, at the cost of a few cents of guaranteed profit.</p>
-          <p>Already got one side down? Use the <strong>second panel</strong> — enter your existing stake and it returns the exact counter-bet to lock the other side.</p>
+          <p>Most arb calculators hand you stakes like <em>$34.27 / $65.73</em>. Fine on paper, but awkward at the betslip and a flashing "I'm an arber" signal to the book. The <strong>Rounded</strong> row gives whole-dollar stakes that place faster and look like normal bets, at the cost of a few cents of guaranteed profit.</p>
+          <p>Already got one side down? Use the <strong>second panel</strong>. Enter your existing stake and it returns the exact counter-bet to lock the other side.</p>
         </div>
       </details>
     </div>
 
     <!-- Next steps -->
+    <div data-pps-ask data-tags="calc-user" data-source="arbitrage"></div>
     <div class="next-steps">
       <div class="next-steps-label">Next Steps</div>
       <div class="next-steps-grid">
-        <a class="next-step" href="/middle-calculator.html">
-          <div class="ns-title">Same setup, shot at BOTH sides →</div>
-          <div class="ns-tool">Middle Calculator</div>
+        <a class="next-step" href="/devig_calculator.html">
+          <div class="ns-title">What is the fair price? →</div>
+          <div class="ns-tool">Devig and Hold</div>
         </a>
         <a class="next-step" href="/hedge-calculator.html">
           <div class="ns-title">Lock a bet you already hold →</div>
           <div class="ns-tool">Hedge Calculator</div>
         </a>
-        <a class="next-step lesson" href="/learn-arbitrage.html">
-          <div class="ns-title">▸ New to arbing?</div>
-          <div class="ns-tool">Arbitrage — 5 min</div>
+        <a class="next-step lesson" href="/coming-soon.html">
+          <div class="ns-title">▸ Want the full lesson?</div>
+          <div class="ns-tool">The Profit Path lessons · coming soon</div>
         </a>
       </div>
     </div>
@@ -1140,7 +1014,7 @@
 </div>
 
 <div class="footer">
-  © 2026 PROFITPATH Sports · <a href="/index.html">Home</a> · <a href="/middle-calculator.html">Middle</a> · <a href="/hedge-calculator.html">Hedge</a> · <a href="/odds_calculator.html">Odds Converter</a> · <a href="/bet-x-ray.html">Bet X-Ray</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/affiliate-disclosure.html">Affiliate</a>
+  © 2026 PROFITPATH Sports · Math, not picks. · <a href="/index.html">Home</a> · <a href="/price-boards.html">Cards</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy.html">Privacy</a> · <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
 </div>
 
 <script>
@@ -1218,9 +1092,9 @@
     const isArb = margin < 1;
 
     if (isArb) {
-      setStatus('Arb found — ' + ((1 / margin - 1) * 100).toFixed(2) + '% guaranteed return on total stake.', 'positive');
+      setStatus('Arb found: ' + ((1 / margin - 1) * 100).toFixed(2) + '% guaranteed return on total stake.', 'positive');
     } else {
-      setStatus('No arb — the two prices carry ' + ((margin - 1) * 100).toFixed(2) + '% combined overround. Betting both sides loses.', 'negative');
+      setStatus('No arb. The two prices carry ' + ((margin - 1) * 100).toFixed(2) + '% combined overround. Betting both sides loses.', 'negative');
     }
 
     if (total === null || total <= 0) {
