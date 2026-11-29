@@ -941,6 +941,21 @@
     .step table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     .step table th, .step table td { padding:8px 7px !important; font-size:12.5px !important; white-space:nowrap; }
   }
+  /* Summary strip: the verdict, fair price, edge and stake in one line above the inputs. */
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
   /* Example bar: the page opens with a worked example so the verdict is on screen at once. */
   .example-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 4px; padding:12px 16px; border:1px dashed rgba(245,181,69,0.45); border-radius:10px; background:rgba(245,181,69,0.06); font-size:13.5px; line-height:1.5; color:var(--text); }
   .example-bar b { color:#F5B545; font-weight:700; }
@@ -1079,6 +1094,16 @@
       <span><b>Example loaded.</b> A sharp book has this market at +105 / −125. Your book offers +122 on the first side. Change any number to run your own bet.</span>
       <button type="button" id="exampleClear">Clear it</button>
     </div>
+
+    <a class="xs thin" id="xraySummary" href="#verdictBanner" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The read</span><span class="xs-title" id="xsTitle">Enter the prices below to get a read.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsFair">—</b><i>Fair price</i></div>
+        <div><b id="xsEdge">—</b><i>Your edge</i></div>
+        <div><b id="xsStake">—</b><i>Stake</i></div>
+      </div>
+      <span class="xs-more">Full breakdown ↓</span>
+    </a>
 
     <!-- STEP 01 + 02 — Combined setup row -->
     <div class="step setup-step" id="step1">
@@ -1966,7 +1991,31 @@
     });
   })();
 
+  // Summary strip above the inputs. It mirrors the full results below, so it can never disagree with them.
+  (function () {
+    const banner = document.getElementById('verdictBanner');
+    const strip = document.getElementById('xraySummary');
+    function txt(id) { return document.getElementById(id).textContent.trim(); }
+    function sync() {
+      const cls = (banner.className.match(/\b(bad|thin|marginal|solid|strong)\b/) || ['thin'])[0];
+      const title = banner.querySelector('.verdict-title').textContent.trim();
+      const waiting = title === 'Awaiting inputs';
+      strip.className = 'xs ' + cls;
+      document.getElementById('xsTitle').textContent = waiting ? 'Enter the prices below to get a read.' : title;
+      const sideA = state.source === 'market' ? state.side === 'A' : true;
+      document.getElementById('xsFair').textContent = waiting ? '\u2014' : txt(sideA ? 'fairAmerA' : 'fairAmerB');
+      document.getElementById('xsEdge').textContent = waiting ? '\u2014' : txt('evPct');
+      document.getElementById('xsStake').textContent = waiting ? '\u2014' : txt('recStake');
+    }
+    const mo = new MutationObserver(sync);
+    [banner, document.getElementById('recStake'), document.getElementById('evPct'), document.getElementById('fairAmerA'), document.getElementById('fairAmerB')].forEach(function (el) {
+      mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true });
+    });
+    window.__xraySync = sync;
+  })();
+
   recompute();
+  window.__xraySync();
 </script>
 <script>
   /* Sidebar behavior */
