@@ -365,7 +365,7 @@
     background:linear-gradient(90deg,transparent,var(--green),transparent); }
   .cb-lede { font-size:14px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:66ch; } .cb-lede strong { color:var(--text); }
   @media(max-width:700px){ .cb-section { padding:1.3rem 1rem 1.2rem !important; } .cb-lede { font-size:13px; } }
-  /* vs the line he was given */
+  /* vs the line they were given */
   #vslGrid .win-cell { cursor:default; }
   .dots { display:inline-flex;gap:3px;align-items:center;vertical-align:middle;margin-right:6px; }
   .dot { width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.12); }
@@ -490,7 +490,7 @@
   <div class="header">
     <div class="hero-eyebrow">NFL · Every Skill Player · Every Prop</div>
     <h1 class="title" style="margin:0">NFL Prop Finder</h1>
-    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on him</strong>: how often he clears any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, his game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
+    <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on them</strong>: how often they clear any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, their game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
   </div>
   <div data-gated class="section">
     <div class="search-wrap big">
@@ -543,7 +543,7 @@
         <button type="button" data-side="0" class="active">Over</button>
         <button type="button" data-side="1">Under</button>
       </div>
-      <div class="stepper" title="Test any threshold. His history recomputes instantly">
+      <div class="stepper" title="Test any threshold. The history recomputes instantly">
         <button type="button" id="stepDn">−</button>
         <span class="stepper-val" id="stepVal">O49.5</span>
         <button type="button" id="stepUp">+</button>
@@ -553,23 +553,23 @@
     <div class="mu-line" id="matchupLine" style="display:none"></div>
     <div id="linesBox"></div>
     <div class="ln-note" id="lnNote">Live lines load with the player.</div>
-    <div class="det-note">The highlighted line is the market's main number. Tap any other posted line to see how often he clears it. Prices are part of Pro.</div>
+    <div class="det-note">The highlighted line is the market's main number. Tap any other posted line to see how often they clear it. Prices are part of Pro.</div>
   </div>
 
   <div class="section">
-    <div class="section-label" id="clearLabel">How often he clears it</div>
+    <div class="section-label" id="clearLabel">How often they clear it</div>
     <div class="win-grid" id="winGrid"></div>
   </div>
 
   <div class="section" id="vslSec">
-    <div class="section-label" id="vslLabel">Against the line he was given</div>
+    <div class="section-label" id="vslLabel">Against the line they were given</div>
     <div class="win-grid" id="vslGrid"></div>
     <div class="det-note" id="vslNote"></div>
   </div>
 
   <div class="section">
     <div class="chart-head"><div class="section-label" id="chartLabel">Game by game</div>
-      <div class="side-seg" id="chartSeg" title="Grade every bar against today's line, or against the line the market hung on him for that game"><button type="button" data-m="today" class="active">Today's line</button><button type="button" data-m="own">His line that game</button></div></div>
+      <div class="side-seg" id="chartSeg" title="Grade every bar against today's line, or against the line the market hung on them for that game"><button type="button" data-m="today" class="active">Today's line</button><button type="button" data-m="own">Line that game</button></div></div>
     <div class="chart-wrap"><svg id="chart" preserveAspectRatio="none"></svg></div>
     <div class="chart-legend" id="chartLegend"></div>
     <div class="gd" id="gameDetail" style="display:none"></div>
@@ -586,7 +586,7 @@
       <div class="cb-badge">SGP X-Ray</div>
       <h3 class="cb-title">Same-Game Combo</h3>
       <div class="cb-rule"></div>
-      <p class="cb-lede">Two props on one player are <strong>not</strong> independent: 100 yards and 8 catches happen in the same kind of game. Pick his legs below and we count the games where <strong>all of them actually landed</strong>.</p>
+      <p class="cb-lede">Two props on one player are <strong>not</strong> independent: 100 yards and 8 catches happen in the same kind of game. Pick their legs below and we count the games where <strong>all of them actually landed</strong>.</p>
     </div>
     <div id="comboBox"></div>
   </div>
@@ -600,10 +600,10 @@
   <h3>How to use the NFL prop finder</h3>
   <ol class="how-to-steps">
     <li><strong>Search a player, pick a prop.</strong> The line snaps to the market's main number when one is posted; tap any alt line on the strip, or step to any threshold.</li>
-    <li><strong>Read the matchup and the report.</strong> The matchup line is what this week&rsquo;s opponent has allowed per game to his position, ranked against all 32 (green = soft). The badge on his name is the official injury report; questionable players are the ones JD skips.</li>
-    <li><strong>Read the clear rates.</strong> L10/L5/L3 show form; "vs" his upcoming opponent shows the head-to-head, with the sample printed on it, because two meetings is trivia, not a trend.</li>
+    <li><strong>Read the matchup and the report.</strong> The matchup line is what this week&rsquo;s opponent has allowed per game to their position, ranked against all 32 (green = soft). The badge on their name is the official injury report; questionable players are the ones JD skips.</li>
+    <li><strong>Read the clear rates.</strong> L10/L5/L3 show form; "vs" their upcoming opponent shows the head-to-head, with the sample printed on it, because two meetings is trivia, not a trend.</li>
     <li><strong>Flip Over/Under.</strong> Every panel follows the side you're actually betting.</li>
-    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of his props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than treating them as separate bets.</li>
+    <li><strong>Build the combo before you take an SGP.</strong> Pick two or more of their props and the panel counts the games where <em>all</em> of them landed. Two props on one player move together, so the real chance is usually higher than treating them as separate bets.</li>
     <li><strong>Mind the season boundary.</strong> Until 2026 weeks pile up, most of what you're reading is 2025: same player, new defensive coordinators everywhere.</li>
   </ol>
   <div class="lock-in">
@@ -832,7 +832,7 @@ async function loadPlayer(id){
   if(inj&&(inj[0]||inj[1])){ const st=inj[0]||inj[1]; document.getElementById('pMeta').innerHTML+=' · <span class="inj-badge '+esc(st.replace(/\s/g,''))+'" title="Week '+INJ.week+' official report">'+esc(st)+(inj[2]?' · '+esc(inj[2]):'')+(inj[0]&&inj[1]?' <span class="inj-pr">('+esc(inj[1])+')</span>':'')+'</span>'; }
   else if(INJ&&INJ.week){ document.getElementById('pMeta').innerHTML+=' · <span class="inj-ok" title="Week '+INJ.week+' official report">not on the injury report</span>'; }
   const od=ODDS&&ODDS.generatedAt?new Date(ODDS.generatedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):null;
-  status.textContent='Stats through '+d+' · '+(LAD?'lines live as of '+od+' · '+Object.keys(LAD).length+' markets posted on him':(ODDS?'no lines posted on him yet (lines as of '+od+')':'lines feed unavailable right now'));
+  status.textContent='Stats through '+d+' · '+(LAD?'lines live as of '+od+' · '+Object.keys(LAD).length+' markets posted on them':(ODDS?'no lines posted on them yet (lines as of '+od+')':'lines feed unavailable right now'));
   status.className='status-bar ok';
   renderPropChips();
   const defs=propsFor(SHARD.pos);
@@ -913,7 +913,7 @@ function render(){ renderClearRates(); renderVsl(); renderChart(); renderSplits(
 /* ---------- same-game combo ----------
    Two props on the same player are NOT independent: 100 receiving yards and 8 catches
    happen in the same kind of game. Multiplying their prices (what a naive parlay does)
-   understates the real chance. Counting his own games where BOTH landed is the honest
+   understates the real chance. Counting their own games where BOTH landed is the honest
    number, and the gap between the two is the correlation the book is selling you. */
 function comboHas(k){ return COMBO.some(l=>l.key===k); }
 function comboToggle(k,label){
@@ -956,7 +956,7 @@ function renderCombo(){
   const picker=defs.map(d=>{ const lad=ladderFor(d[0]); return '<button type="button" class="cb-pick'+(comboHas(d[0])?' on':'')+(lad?'':' noline')+'" data-k="'+d[0]+'" data-l="'+esc(d[1])+'">'+esc(d[1])+(lad?'':' <span class="cb-nl">no line</span>')+'</button>'; }).join('');
   let body='';
   if(COMBO.length<2){
-    body='<div class="cb-empty">Pick <strong>two or more</strong> of his props above. We\'ll count the games where <em>all</em> of them landed: the number a same-game parlay is really worth.</div>';
+    body='<div class="cb-empty">Pick <strong>two or more</strong> of their props above. We\'ll count the games where <em>all</em> of them landed: the number a same-game parlay is really worth.</div>';
   } else {
     const all=combined(), l10=all.slice(-10), cur=SHARD.g;
     const legRows=COMBO.map(l=>{
@@ -979,20 +979,20 @@ function renderCombo(){
     const evEmp=(sgpP!=null&&jAll&&jAll.p!=null)?(jAll.p*toDec(SGPIN)-1):null;
     const evInd=(sgpP!=null&&indep!=null)?(indep*toDec(SGPIN)-1):null;
     const n=jAll?jAll.n:0, small=n<12;
-    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th>'+(FREE_NO_ODDS?'':'<th class="r">Best</th><th class="r">Fair</th>')+'<th class="r" title="his games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
+    body='<table class="cb-t"><thead><tr><th></th><th>Leg</th><th class="r">Side</th><th class="r">Line</th>'+(FREE_NO_ODDS?'':'<th class="r">Best</th><th class="r">Fair</th>')+'<th class="r" title="their games where this leg alone landed">Alone</th></tr></thead><tbody>'+legRows+'</tbody></table>'
       +'<div class="cb-grid">'
       +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">If the legs were independent</div><div class="cb-v">'+(indep!=null?fromProb(indep)+' <span class="cb-pc">'+(100*indep).toFixed(1)+'%</span>':'\u2014')+'</div><div class="cb-s">'+(indep!=null?'multiply the fair prices: what a parlay of different games would pay':'one leg has no two-sided price at its line; the games count below still works')+'</div></div>')
-      +'<div class="cb-card hit"><div class="cb-k">His games where all '+COMBO.length+' landed</div><div class="cb-v">'+(jAll&&jAll.p!=null?jAll.hits+'<span class="cb-of">/'+jAll.n+'</span> <span class="cb-pc">'+(100*jAll.p).toFixed(0)+'%</span>':'\u2014')+'</div><div class="cb-s">L10 '+(j10?j10.hits+'/'+j10.n:'\u2014')+' \u00b7 '+IDX.season+' '+(jCur?jCur.hits+'/'+jCur.n:'\u2014')+(small?' \u00b7 <span class="cb-warn">small sample</span>':'')+'</div></div>'
-      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together: the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other: worth LESS than the multiplication':'roughly independent in his games')+'</div></div>')
-      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Fair price from his games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if his rate is the truth</div></div>')
+      +'<div class="cb-card hit"><div class="cb-k">Games where all '+COMBO.length+' landed</div><div class="cb-v">'+(jAll&&jAll.p!=null?jAll.hits+'<span class="cb-of">/'+jAll.n+'</span> <span class="cb-pc">'+(100*jAll.p).toFixed(0)+'%</span>':'\u2014')+'</div><div class="cb-s">L10 '+(j10?j10.hits+'/'+j10.n:'\u2014')+' \u00b7 '+IDX.season+' '+(jCur?jCur.hits+'/'+jCur.n:'\u2014')+(small?' \u00b7 <span class="cb-warn">small sample</span>':'')+'</div></div>'
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Correlation</div><div class="cb-v '+(lift!=null?(lift>1.15?'good':lift<0.9?'bad':''):'')+'">'+(lift!=null?(lift>=1?'\u00d7'+lift.toFixed(2):'\u00d7'+lift.toFixed(2)):'\u2014')+'</div><div class="cb-s">'+(lift==null?'needs both numbers':lift>1.15?'these legs travel together: the combo is worth MORE than the multiplication':lift<0.9?'these legs fight each other: worth LESS than the multiplication':'roughly independent in their games')+'</div></div>')
+      +(FREE_NO_ODDS?'':'<div class="cb-card"><div class="cb-k">Fair price from their games</div><div class="cb-v">'+(jAll&&jAll.p?fromProb(jAll.p):'\u2014')+'</div><div class="cb-s">what the combo should pay if their rate is the truth</div></div>')
       +'</div>'
       +(FREE_NO_ODDS?'':'<div class="cb-sgp"><label>Book\'s SGP price <input type="text" id="sgpIn" value="'+esc(SGPIN)+'" placeholder="+450" inputmode="text" size="7"></label>'
       +(sgpP!=null?'<span class="cb-sgpout">pays '+fmtOdds(SGPIN)+' \u00b7 implies <strong>'+(100*sgpP).toFixed(1)+'%</strong>'
-        +(jAll&&jAll.p!=null?' \u00b7 vs his <strong>'+(100*jAll.p).toFixed(0)+'%</strong> \u2192 EV <strong class="'+(evEmp>0?'ev-pos':'ev-neg')+'">'+(evEmp>0?'+':'')+(100*evEmp).toFixed(1)+'%</strong>':'')
+        +(jAll&&jAll.p!=null?' \u00b7 vs their <strong>'+(100*jAll.p).toFixed(0)+'%</strong> \u2192 EV <strong class="'+(evEmp>0?'ev-pos':'ev-neg')+'">'+(evEmp>0?'+':'')+(100*evEmp).toFixed(1)+'%</strong>':'')
         +(evInd!=null?' <span class="thin">(against the independent price: '+(evInd>0?'+':'')+(100*evInd).toFixed(1)+'%)</span>':'')+'</span>'
         :'<span class="cb-sgpout thin">paste the parlay price your book shows to see what it is really charging</span>')+'</div>')
-      +'<div class="cb-foot">Counted over '+n+' of his games ('+IDX.prevSeason+' plus '+IDX.season+'), graded at the lines above. '
-      +(FREE_NO_ODDS?'':'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>his games</em> and what the book implies is that cut. ')
+      +'<div class="cb-foot">Counted over '+n+' of their games ('+IDX.prevSeason+' plus '+IDX.season+'), graded at the lines above. '
+      +(FREE_NO_ODDS?'':'A book builds correlation into an SGP and then takes its cut on top; the gap between <em>their games</em> and what the book implies is that cut. ')
       +(small?'With '+n+' games this is a hint, not a hit rate. Two or three games either way swings it double digits.':'')+'</div>';
   }
   box.innerHTML='<div class="cb-picker">'+picker+'</div>'+body;
@@ -1032,8 +1032,8 @@ function renderLines(){
   const box=document.getElementById('linesBox'),note=document.getElementById('lnNote');
   const lad=ladderFor(PROP.key);
   if(!lad){ box.innerHTML=''; note.style.display='block';
-    note.textContent=ODDS===false?'Lines feed unavailable right now. The stepper still works on his full history.':
-      (LAD?'No '+PROP.label.toLowerCase()+' line posted on him yet. The stepper works on his full history.':'No lines posted on him this week. The stepper works on his full history.');
+    note.textContent=ODDS===false?'Lines feed unavailable right now. The stepper still works on their full history.':
+      (LAD?'No '+PROP.label.toLowerCase()+' line posted on them yet. The stepper works on their full history.':'No lines posted on them this week. The stepper works on their full history.');
     return; }
   note.style.display='none';
   const keys=Object.keys(lad).map(parseFloat).sort((a,b)=>a-b);
@@ -1055,7 +1055,7 @@ function renderLines(){
       +'<div class="pg"><div class="pg-k">Other side</div><div class="pg-v">'+(other?fmtOdds(other[1])+' <span class="pg-b">'+esc(bookName(other[0]))+'</span>':'—')+'</div></div>'
       +'</div>';
     if(CMPOPEN) price+=cmpTable(lad,LINE,fair);
-  } else price='<div class="det-note">No book quotes '+(SIDE?'U':'O')+LINE+'. Tap a posted line above, or keep stepping to test his history.</div>';
+  } else price='<div class="det-note">No book quotes '+(SIDE?'U':'O')+LINE+'. Tap a posted line above, or keep stepping to test their history.</div>';
   const prevStrip=box.querySelector('.ln-strip'), keepScroll=prevStrip&&prevStrip.dataset.m===MKT[PROP.key]?prevStrip.scrollLeft:null;
   box.innerHTML='<div class="ln-strip" data-m="'+MKT[PROP.key]+'">'+strip+'</div>'+price;
   const ns=box.querySelector('.ln-strip');
@@ -1084,8 +1084,8 @@ function renderClearRates(){
   for(const[k,lbl,rows]of windows) WINDOWS_MAP[k]={label:lbl,rows};
   if(!WINDOWS_MAP[WINSEL]) WINSEL='l10';
   document.getElementById('clearLabel').innerHTML=(SIDE
-    ?'How often he stays UNDER '+LINE+' '+esc(PROP.label.toLowerCase())
-    :'How often he clears O'+LINE+' '+esc(PROP.label.toLowerCase()))
+    ?'How often they stay UNDER '+LINE+' '+esc(PROP.label.toLowerCase())
+    :'How often they clear O'+LINE+' '+esc(PROP.label.toLowerCase()))
     +' <span class="win-hint">· tap a window to chart it · L-windows span the season boundary</span>';
   document.getElementById('winGrid').innerHTML=windows.map(([key,lbl,rows])=>{
     const cr=clearRate(rows);
@@ -1190,9 +1190,9 @@ async function boot(){
 }
 
 
-/* ---------- vs the line he was given ----------
-   The windows above grade his past games against TODAY's number. These grade each game
-   against the line the market actually hung on him that night (the main line at close).
+/* ---------- vs the line they were given ----------
+   The windows above grade their past games against TODAY's number. These grade each game
+   against the line the market actually hung on them that night (the main line at close).
    This season from our own tracker; NBA last season from SGO's finished-event closes. */
 let VSL=null,VSLP=null,CHARTMODE='today';
 const VSL_BASE='/data/nfl/lines/';
@@ -1208,17 +1208,17 @@ function renderVsl(){
   const grid=document.getElementById('vslGrid'), note=document.getElementById('vslNote'), lbl=document.getElementById('vslLabel');
   if(!grid||!PROP) return;
   const rows=vslRows(PROP.key), cur=rows.filter(r=>(VSL||[]).includes(r)), prev=rows.filter(r=>(VSLP||[]).includes(r));
-  lbl.innerHTML=(SIDE?'How often he stayed under the line he was given':'How often he cleared the line he was given')
+  lbl.innerHTML=(SIDE?'How often they stayed under the line they were given':'How often they cleared the line they were given')
     +' <span class="win-hint">· '+esc(PROP.label.toLowerCase())+' · each game graded against that game\'s closing line, not today\'s</span>';
-  if(!rows.length){ grid.innerHTML=''; note.textContent=VSL===null?'Loading…':'No tracked lines on him for this prop yet. The tracker logs every line the market hangs from here on.'; return; }
+  if(!rows.length){ grid.innerHTML=''; note.textContent=VSL===null?'Loading…':'No tracked lines on them for this prop yet. The tracker logs every line the market hangs from here on.'; return; }
   const tally=rs=>{ const n=rs.length, p=rs.filter(vslPush).length, h=rs.filter(r=>!vslPush(r)&&vslHit(r)).length; return {n,p,h,pct:(n-p)?h/(n-p):null}; };
   const cells=[[IDX.seasonLabel||String(IDX.season),cur],['L10 tracked',rows.slice(-10)],['L5 tracked',rows.slice(-5)]];
   if(prev.length) cells.push([IDX.prevSeasonLabel||String(IDX.prevSeason),prev]);
   const margin=rows.reduce((s,r)=>s+(r[7]-r[5]),0)/rows.length, avgClose=rows.reduce((s,r)=>s+r[5],0)/rows.length;
   grid.innerHTML=cells.map(([l,rs])=>{ const t=tally(rs); const c=t.pct==null?'':t.pct>=0.6?'good':t.pct<=0.4?'bad':'';
     return '<div class="win-cell'+(t.n<3?' tiny':'')+'"><div class="win-lbl">'+esc(l)+'</div><div class="win-val '+c+'">'+(t.pct!=null?Math.round(t.pct*100)+'%':'—')+'</div><div class="win-sub">'+t.h+'/'+(t.n-t.p)+' games'+(t.p?' · '+t.p+' push':'')+'</div></div>'; }).join('')
-    +'<div class="win-cell"><div class="win-lbl">Avg vs his line</div><div class="win-val '+(margin>0?'good':margin<0?'bad':'')+'">'+(margin>0?'+':'')+margin.toFixed(1)+'</div><div class="win-sub">result minus close · '+rows.length+' games</div></div>'
-    +'<div class="win-cell"><div class="win-lbl">His avg line</div><div class="win-val">'+avgClose.toFixed(1)+'</div><div class="win-sub">today '+(SIDE?'U':'O')+LINE+'</div></div>';
+    +'<div class="win-cell"><div class="win-lbl">Avg vs their line</div><div class="win-val '+(margin>0?'good':margin<0?'bad':'')+'">'+(margin>0?'+':'')+margin.toFixed(1)+'</div><div class="win-sub">result minus close · '+rows.length+' games</div></div>'
+    +'<div class="win-cell"><div class="win-lbl">Avg line given</div><div class="win-val">'+avgClose.toFixed(1)+'</div><div class="win-sub">today '+(SIDE?'U':'O')+LINE+'</div></div>';
   const dots=rows.slice(-10).map(r=>'<span class="dot '+(vslPush(r)?'':vslHit(r)?'hit':'miss')+'" title="'+esc(vslG(r[0]))+' '+(r[2]?'vs ':'@ ')+esc(r[1])+': '+r[7]+' vs '+r[5]+'"></span>').join('');
   note.innerHTML='<span class="dots">'+dots+'</span>last 10 tracked games, oldest to newest · line = the market\'s main number at close (SportsGameOdds consensus) · this season from our own tracker'+(prev.length?', last season from SGO\'s closing lines, playoffs included':'')+' · the toggle on the chart draws every bar against its own line.';
 }
@@ -1227,8 +1227,8 @@ function renderOwnChart(){
   const all=vslRows(PROP.key), cur=all.filter(r=>(VSL||[]).includes(r)), prev=all.filter(r=>(VSLP||[]).includes(r));
   const pick={cur:cur,[String(IDX.season)]:cur,l20:all.slice(-20),l15:all.slice(-15),l10:all.slice(-10),l5:all.slice(-5),l3:all.slice(-3),prev:prev};
   const rows=pick[WINSEL]||all.slice(-10), winLbl=(WINDOWS_MAP[WINSEL]||{}).label||'L10';
-  document.getElementById('chartLabel').textContent=PROP.label+' · '+winLbl+' · vs his line each game ('+rows.length+' tracked)';
-  if(!rows.length){ svg.innerHTML=''; legend.textContent='No tracked lines in this window. Switch back to today\'s line for his full history.'; return; }
+  document.getElementById('chartLabel').textContent=PROP.label+' · '+winLbl+' · vs their line each game ('+rows.length+' tracked)';
+  if(!rows.length){ svg.innerHTML=''; legend.textContent='No tracked lines in this window. Switch back to today\'s line for their full history.'; return; }
   const vals=rows.map(r=>r[7]), maxV=Math.max(...vals,...rows.map(r=>r[5]),1);
   const W=1000,H=250,TOP=34,pad=rows.length>40?2:6,bw=W/rows.length,dense=rows.length>24;
   const y=v=>H-8-(v/maxV)*(H-TOP-14);
@@ -1240,7 +1240,7 @@ function renderOwnChart(){
       +'<line x1="'+x.toFixed(1)+'" x2="'+(x+w).toFixed(1)+'" y1="'+y(r[5]).toFixed(1)+'" y2="'+y(r[5]).toFixed(1)+'" class="thresh own"/>'
       +(!dense?(v>0?'<text x="'+cx+'" y="'+Math.min(top+20,H-12).toFixed(1)+'" class="bar-v in">'+v+'</text>':'<text x="'+cx+'" y="'+(H-16)+'" class="bar-v zero">0</text>'):''); });
   svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=out;
-  legend.innerHTML='<span>'+esc(vslG(rows[0][0]))+' → '+esc(vslG(rows[rows.length-1][0]))+'</span><span class="thresh-lbl">▬ his closing line that game</span>'
+  legend.innerHTML='<span>'+esc(vslG(rows[0][0]))+' → '+esc(vslG(rows[rows.length-1][0]))+'</span><span class="thresh-lbl">▬ their closing line that game</span>'
     +'<span><span class="sw ok"></span>'+(SIDE?'stayed under':'cleared')+'</span><span><span class="sw no"></span>missed</span><span><span class="sw push"></span>push</span><span class="thin">· hover a bar for the numbers</span>';
 }
 document.querySelectorAll('#chartSeg button').forEach(b=>b.addEventListener('click',()=>{
