@@ -904,6 +904,50 @@
   .inputs-master .input-cell label { font-size: 12px; }
   #step1 .out-box { padding: 12px 14px; }
   #step1 .out-value { font-size: clamp(19px, 2.2vw, 24px); }
+  .plain-intro {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    margin: 22px 0 2px;
+    padding: 15px 18px;
+    background: var(--cyan-faint);
+    border: 1px solid var(--cyan-border);
+    border-radius: 10px;
+  }
+  .plain-intro-label {
+    flex-shrink: 0;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    border: 1px solid var(--cyan-border);
+    border-radius: 5px;
+    padding: 5px 7px;
+    margin-top: 2px;
+  }
+  .plain-intro p {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .plain-intro strong { color: var(--cyan); font-weight: 600; }
+  @media (max-width: 540px) {
+    .plain-intro { flex-direction: column; gap: 9px; }
+  }
+  /* Phones: the compare and sensitivity tables were wider than the card and lost their last column. Tighten them, and let them scroll sideways if they still do not fit. */
+  @media (max-width:600px){
+    .step table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .step table th, .step table td { padding:8px 7px !important; font-size:12.5px !important; white-space:nowrap; }
+  }
+  /* Example bar: the page opens with a worked example so the verdict is on screen at once. */
+  .example-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 4px; padding:12px 16px; border:1px dashed rgba(245,181,69,0.45); border-radius:10px; background:rgba(245,181,69,0.06); font-size:13.5px; line-height:1.5; color:var(--text); }
+  .example-bar b { color:#F5B545; font-weight:700; }
+  .example-bar span { flex:1 1 260px; }
+  .example-bar button { flex:none; background:transparent; color:#F5B545; border:1px solid rgba(245,181,69,0.45); border-radius:6px; padding:7px 14px; font:600 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .example-bar button:hover { background:rgba(245,181,69,0.12); }
+  .example-bar[hidden] { display:none; }
 </style>
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
@@ -1013,7 +1057,8 @@
   <div class="header">
     <div class="header-meta">
       <a href="/calculators.html" class="back-link">← Calculators</a>
-      <span class="header-eyebrow">★ Flagship Tool · Free · No Signup ★</span>
+      <span class="header-eyebrow">Only at Profit Path · Free</span>
+      <a class="help-pill" href="#verdictBanner" style="text-decoration:none">See the verdict ↓</a>
     </div>
     <div class="title-row">
       <h1>Bet <span class="accent-phrase">X-Ray</span></h1>
@@ -1023,7 +1068,17 @@
     </p>
   </div>
 
+  <div class="plain-intro">
+    <span class="plain-intro-label">In plain English</span>
+    <p>Before you place a bet, three questions matter: <strong>what is it really worth, is your price better than that, and how much should you put on it?</strong> Bet X-Ray answers all three from two numbers you can look up, then tells you in one line what the math says.</p>
+  </div>
+
   <div class="body">
+
+    <div class="example-bar" id="exampleBar">
+      <span><b>Example loaded.</b> A sharp book has this market at +105 / −125. Your book offers +122 on the first side. Change any number to run your own bet.</span>
+      <button type="button" id="exampleClear">Clear it</button>
+    </div>
 
     <!-- STEP 01 + 02 — Combined setup row -->
     <div class="step setup-step" id="step1">
@@ -1072,11 +1127,11 @@
         <div id="marketInputs" class="inputs-row cols-2">
           <div class="input-cell">
             <label>Sharp side A odds</label>
-            <input type="text" inputmode="numeric" id="sharpA" placeholder="−110">
+            <input type="text" inputmode="numeric" id="sharpA" placeholder="−110" value="+105">
           </div>
           <div class="input-cell">
             <label>Sharp side B odds</label>
-            <input type="text" inputmode="numeric" id="sharpB" placeholder="−110">
+            <input type="text" inputmode="numeric" id="sharpB" placeholder="−110" value="-125">
           </div>
         </div>
 
@@ -1098,7 +1153,7 @@
         <div class="inputs-row inputs-book">
           <div class="input-cell">
             <label>Your book's price</label>
-            <input type="text" inputmode="numeric" id="bookPrice" placeholder="+105">
+            <input type="text" inputmode="numeric" id="bookPrice" placeholder="+105" value="+122">
           </div>
         </div>
       </div>
@@ -1334,7 +1389,7 @@
         <summary>What is this pipeline, in plain English?</summary>
         <div class="edu-body">
           <p>One tool that runs the full sharp-betting pipeline: <strong>devig</strong> the market to get the fair price, compute your <strong>edge</strong> against your book's price, <strong>size</strong> the bet with Kelly, then sanity-check it with hit rates, variance, sensitivity, CLV, and risk of ruin.</p>
-          <p>Two ways in at Step 01: <strong>Sharp market:</strong> paste both sides from a sharp source (Pinnacle, Circa, or the <a href="/consensus-calculator.html">Consensus Calc</a>) and the vig is stripped for you. <strong>My own model:</strong> enter your true probability directly (%, decimal, or American odds). Never your gut. A model or a devigged market, nothing else.</p>
+          <p>Two ways in at Step 01: <strong>Sharp market:</strong> paste both sides from a sharp source (Pinnacle, Circa, or a consensus of sharp books) and the vig is stripped for you. <strong>My own model:</strong> enter your true probability directly (%, decimal, or American odds). Never your gut. A model or a devigged market, nothing else.</p>
         </div>
       </details>
       <details class="edu-pill">
@@ -1372,9 +1427,9 @@
           <div class="ns-title">Size the bet on its own →</div>
           <div class="ns-tool">Kelly Calculator</div>
         </a>
-        <a class="next-step" href="/long-run-simulator.html">
-          <div class="ns-title">See the edge play out over time →</div>
-          <div class="ns-tool">Long Run Simulator</div>
+        <a class="next-step" href="/devig_calculator.html">
+          <div class="ns-title">Just want the fair price? →</div>
+          <div class="ns-tool">Devig and Hold</div>
         </a>
         <a class="next-step lesson" href="/coming-soon.html">
           <div class="ns-title">▸ Want the full lesson?</div>
@@ -1895,6 +1950,21 @@
     });
     if (el && el.tagName === 'SELECT') el.addEventListener('change', recompute);
   });
+
+  // The page opens on a worked example. Clearing it empties the three price boxes.
+  (function () {
+    const bar = document.getElementById('exampleBar');
+    const EX = { sharpA: '+105', sharpB: '-125', bookPrice: '+122' };
+    document.getElementById('exampleClear').addEventListener('click', function () {
+      Object.keys(EX).forEach(function (id) { document.getElementById(id).value = ''; });
+      bar.hidden = true; recompute(); document.getElementById('sharpA').focus();
+    });
+    Object.keys(EX).forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        if (Object.keys(EX).some(function (k) { return document.getElementById(k).value.trim() !== EX[k]; })) bar.hidden = true;
+      });
+    });
+  })();
 
   recompute();
 </script>
