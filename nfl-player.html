@@ -365,6 +365,17 @@
     background:linear-gradient(90deg,transparent,var(--green),transparent); }
   .cb-lede { font-size:14px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:66ch; } .cb-lede strong { color:var(--text); }
   @media(max-width:700px){ .cb-section { padding:1.3rem 1rem 1.2rem !important; } .cb-lede { font-size:13px; } }
+  /* vs the line he was given */
+  #vslGrid .win-cell { cursor:default; }
+  .dots { display:inline-flex;gap:3px;align-items:center;vertical-align:middle;margin-right:6px; }
+  .dot { width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.12); }
+  .dot.hit { background:var(--green); } .dot.miss { background:rgba(255,61,61,.5); }
+  .bar.push { fill:rgba(255,255,255,.25); }
+  .thresh.own { stroke:var(--cyan);stroke-width:2.5;stroke-dasharray:none;opacity:.95; }
+  .bar-ln { fill:var(--cyan);font-family:'DM Mono',monospace;font-size:10px;text-anchor:middle; }
+  .chart-legend .sw.push { background:rgba(255,255,255,.25); }
+  #chartSeg { margin-left:auto; } #chartSeg button { padding:0.35rem 0.7rem;font-size:10px; }
+  .chart-head { display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;margin-bottom:0.85rem; } .chart-head .section-label { margin-bottom:0; }
 </style>
 <link rel="stylesheet" href="/styles/sidebar.css">
 <link rel="stylesheet" href="/styles/topbar.css">
@@ -550,8 +561,15 @@
     <div class="win-grid" id="winGrid"></div>
   </div>
 
+  <div class="section" id="vslSec">
+    <div class="section-label" id="vslLabel">Against the line he was given</div>
+    <div class="win-grid" id="vslGrid"></div>
+    <div class="det-note" id="vslNote"></div>
+  </div>
+
   <div class="section">
-    <div class="section-label" id="chartLabel">Game by game</div>
+    <div class="chart-head"><div class="section-label" id="chartLabel">Game by game</div>
+      <div class="side-seg" id="chartSeg" title="Grade every bar against today's line, or against the line the market hung on him for that game"><button type="button" data-m="today" class="active">Today's line</button><button type="button" data-m="own">His line that game</button></div></div>
     <div class="chart-wrap"><svg id="chart" preserveAspectRatio="none"></svg></div>
     <div class="chart-legend" id="chartLegend"></div>
     <div class="gd" id="gameDetail" style="display:none"></div>
@@ -806,7 +824,8 @@ async function loadPlayer(id){
     ?'This week: <strong>'+(g.home?'vs ':'@ ')+esc(g.opp)+'</strong> · '+fmtGameDay(g.date,g.time)+' · Week '+g.week
     :'<span class="thin">No upcoming game on the schedule.</span>';
   const d=new Date(IDX.generatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  await Promise.all([loadOdds(),loadSide()]);
+  VSL=null; VSLP=null; CHARTMODE='today'; document.querySelectorAll('#chartSeg button').forEach(x=>x.classList.toggle('active',x.dataset.m==='today'));
+  await Promise.all([loadOdds(),loadSide(),loadVsl(id)]);
   if(!document.getElementById('mybooksWrap').dataset.on){ mountMyBooks(); document.getElementById('mybooksWrap').dataset.on='1'; }
   LAD=findLadders();
   const inj=INJ&&INJ.players&&INJ.players[SHARD.id];
@@ -889,7 +908,7 @@ function renderMatchup(){
   }
   el.style.display='grid'; el.innerHTML=cards+foot;
 }
-function render(){ renderClearRates(); renderChart(); renderSplits(); renderLines(); renderMatchup(); renderGameDetail(); renderCombo();
+function render(){ renderClearRates(); renderVsl(); renderChart(); renderSplits(); renderLines(); renderMatchup(); renderGameDetail(); renderCombo();
   document.getElementById('stepVal').textContent=(SIDE?'U':'O')+LINE; }
 /* ---------- same-game combo ----------
    Two props on the same player are NOT independent: 100 receiving yards and 8 catches
@@ -1083,6 +1102,7 @@ function renderClearRates(){
 }
 
 function renderChart(){
+  if(CHARTMODE==='own'){ renderOwnChart(); return; }
   const win=WINDOWS_MAP[WINSEL]||{label:'L10',rows:combined().slice(-10)};
   const rows=win.rows;
   const svg=document.getElementById('chart');
@@ -1168,6 +1188,64 @@ async function boot(){
   const id=new URLSearchParams(location.search).get('id');
   if(id) loadPlayer(id); else renderLanding();
 }
+
+
+/* ---------- vs the line he was given ----------
+   The windows above grade his past games against TODAY's number. These grade each game
+   against the line the market actually hung on him that night (the main line at close).
+   This season from our own tracker; NBA last season from SGO's finished-event closes. */
+let VSL=null,VSLP=null,CHARTMODE='today';
+const VSL_BASE='/data/nfl/lines/';
+const vslG=g=>'wk '+g;
+async function loadVsl(id){
+  const t=Math.floor(Date.now()/3600000);
+  try{ const r=await fetch(VSL_BASE+id+'.json?_='+t,{cache:'no-store'}); VSL=r.ok?(await r.json()).rows:[]; }catch(e){ VSL=[]; }
+  VSLP=[];
+}
+function vslRows(key){ const all=(VSLP||[]).concat(VSL||[]).filter(r=>r[3]===key); all.sort((a,b)=>a[0]-b[0]); return all; }
+const vslHit=r=>SIDE?r[7]<r[5]:r[7]>r[5], vslPush=r=>r[7]===r[5];
+function renderVsl(){
+  const grid=document.getElementById('vslGrid'), note=document.getElementById('vslNote'), lbl=document.getElementById('vslLabel');
+  if(!grid||!PROP) return;
+  const rows=vslRows(PROP.key), cur=rows.filter(r=>(VSL||[]).includes(r)), prev=rows.filter(r=>(VSLP||[]).includes(r));
+  lbl.innerHTML=(SIDE?'How often he stayed under the line he was given':'How often he cleared the line he was given')
+    +' <span class="win-hint">· '+esc(PROP.label.toLowerCase())+' · each game graded against that game\'s closing line, not today\'s</span>';
+  if(!rows.length){ grid.innerHTML=''; note.textContent=VSL===null?'Loading…':'No tracked lines on him for this prop yet. The tracker logs every line the market hangs from here on.'; return; }
+  const tally=rs=>{ const n=rs.length, p=rs.filter(vslPush).length, h=rs.filter(r=>!vslPush(r)&&vslHit(r)).length; return {n,p,h,pct:(n-p)?h/(n-p):null}; };
+  const cells=[[IDX.seasonLabel||String(IDX.season),cur],['L10 tracked',rows.slice(-10)],['L5 tracked',rows.slice(-5)]];
+  if(prev.length) cells.push([IDX.prevSeasonLabel||String(IDX.prevSeason),prev]);
+  const margin=rows.reduce((s,r)=>s+(r[7]-r[5]),0)/rows.length, avgClose=rows.reduce((s,r)=>s+r[5],0)/rows.length;
+  grid.innerHTML=cells.map(([l,rs])=>{ const t=tally(rs); const c=t.pct==null?'':t.pct>=0.6?'good':t.pct<=0.4?'bad':'';
+    return '<div class="win-cell'+(t.n<3?' tiny':'')+'"><div class="win-lbl">'+esc(l)+'</div><div class="win-val '+c+'">'+(t.pct!=null?Math.round(t.pct*100)+'%':'—')+'</div><div class="win-sub">'+t.h+'/'+(t.n-t.p)+' games'+(t.p?' · '+t.p+' push':'')+'</div></div>'; }).join('')
+    +'<div class="win-cell"><div class="win-lbl">Avg vs his line</div><div class="win-val '+(margin>0?'good':margin<0?'bad':'')+'">'+(margin>0?'+':'')+margin.toFixed(1)+'</div><div class="win-sub">result minus close · '+rows.length+' games</div></div>'
+    +'<div class="win-cell"><div class="win-lbl">His avg line</div><div class="win-val">'+avgClose.toFixed(1)+'</div><div class="win-sub">today '+(SIDE?'U':'O')+LINE+'</div></div>';
+  const dots=rows.slice(-10).map(r=>'<span class="dot '+(vslPush(r)?'':vslHit(r)?'hit':'miss')+'" title="'+esc(vslG(r[0]))+' '+(r[2]?'vs ':'@ ')+esc(r[1])+': '+r[7]+' vs '+r[5]+'"></span>').join('');
+  note.innerHTML='<span class="dots">'+dots+'</span>last 10 tracked games, oldest to newest · line = the market\'s main number at close (SportsGameOdds consensus) · this season from our own tracker'+(prev.length?', last season from SGO\'s closing lines, playoffs included':'')+' · the toggle on the chart draws every bar against its own line.';
+}
+function renderOwnChart(){
+  const svg=document.getElementById('chart'), legend=document.getElementById('chartLegend');
+  const all=vslRows(PROP.key), cur=all.filter(r=>(VSL||[]).includes(r)), prev=all.filter(r=>(VSLP||[]).includes(r));
+  const pick={cur:cur,[String(IDX.season)]:cur,l20:all.slice(-20),l15:all.slice(-15),l10:all.slice(-10),l5:all.slice(-5),l3:all.slice(-3),prev:prev};
+  const rows=pick[WINSEL]||all.slice(-10), winLbl=(WINDOWS_MAP[WINSEL]||{}).label||'L10';
+  document.getElementById('chartLabel').textContent=PROP.label+' · '+winLbl+' · vs his line each game ('+rows.length+' tracked)';
+  if(!rows.length){ svg.innerHTML=''; legend.textContent='No tracked lines in this window. Switch back to today\'s line for his full history.'; return; }
+  const vals=rows.map(r=>r[7]), maxV=Math.max(...vals,...rows.map(r=>r[5]),1);
+  const W=1000,H=250,TOP=34,pad=rows.length>40?2:6,bw=W/rows.length,dense=rows.length>24;
+  const y=v=>H-8-(v/maxV)*(H-TOP-14);
+  let out='';
+  rows.forEach((r,i)=>{ const v=r[7],ok=vslHit(r),push=vslPush(r); const x=i*bw+pad/2,w=bw-pad,cx=(x+w/2).toFixed(1);
+    const top0=y(v),top=v>0?Math.min(top0,H-8-26):top0,h=Math.max(H-8-top,2);
+    if(!dense) out+='<text x="'+cx+'" y="12" class="bar-opp">'+(r[2]?'vs ':'@ ')+esc(r[1])+'</text><text x="'+cx+'" y="26" class="bar-wk">'+esc(vslG(r[0]))+'</text>';
+    out+='<rect x="'+x.toFixed(1)+'" y="'+(v>0?top:H-10).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(v>0?h:2).toFixed(1)+'" rx="2" class="bar '+(push?'push':ok?'ok':'no')+'"><title>'+esc(vslG(r[0]))+' '+(r[2]?'vs ':'@ ')+r[1]+': '+v+' vs '+(SIDE?'U':'O')+r[5]+(push?' (push)':ok?(SIDE?' (stayed under)':' (cleared)'):' (missed)')+'</title></rect>'
+      +'<line x1="'+x.toFixed(1)+'" x2="'+(x+w).toFixed(1)+'" y1="'+y(r[5]).toFixed(1)+'" y2="'+y(r[5]).toFixed(1)+'" class="thresh own"/>'
+      +(!dense?(v>0?'<text x="'+cx+'" y="'+Math.min(top+20,H-12).toFixed(1)+'" class="bar-v in">'+v+'</text>':'<text x="'+cx+'" y="'+(H-16)+'" class="bar-v zero">0</text>'):''); });
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=out;
+  legend.innerHTML='<span>'+esc(vslG(rows[0][0]))+' → '+esc(vslG(rows[rows.length-1][0]))+'</span><span class="thresh-lbl">▬ his closing line that game</span>'
+    +'<span><span class="sw ok"></span>'+(SIDE?'stayed under':'cleared')+'</span><span><span class="sw no"></span>missed</span><span><span class="sw push"></span>push</span><span class="thin">· hover a bar for the numbers</span>';
+}
+document.querySelectorAll('#chartSeg button').forEach(b=>b.addEventListener('click',()=>{
+  CHARTMODE=b.dataset.m; document.querySelectorAll('#chartSeg button').forEach(x=>x.classList.toggle('active',x===b)); GAMESEL=null; renderChart(); renderGameDetail();
+}));
 
 (function(){
   var loadedAt=Date.now();
