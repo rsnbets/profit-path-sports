@@ -566,7 +566,7 @@ const SORTV={player:r=>r.p.name.toLowerCase(),game:r=>new Date(r.p.g.startsAt).g
   best:r=>{const b=SIDE?r.pr&&r.pr.bestUnder:r.pr&&r.pr.bestOver; return b?toDec(b[1]):null;},
   fair:r=>{const f=r.pr&&r.pr.fairOver!=null?(SIDE?1-r.pr.fairOver:r.pr.fairOver):null; return f;},
   l5:r=>rate(r.l5,3),l10:r=>rate(r.l10,5),l15:r=>rate(r.l15,5),sea:r=>rate(r.sea,3),prev:r=>rate(r.prev,5),
-  vsl:r=>{const v=r.vsl&&r.vsl.l10; if(!v||v[0]-v[2]<3) return null; const h=SIDE?v[0]-v[1]-v[2]:v[1]; return h/(v[0]-v[2])+v[0]*1e-4;},
+  vsl:r=>{const v=r.vsl&&r.vsl.cur; if(!v||v[0]-v[2]<3) return null; const h=SIDE?v[0]-v[1]-v[2]:v[1]; return h/(v[0]-v[2])+v[0]*1e-4;},
   vt:r=>rate(r.vt,3),last:r=>r.last,avg5:r=>r.avg5,mu:r=>r.mu&&r.mu[1],rep:r=>r.inj?(r.inj[0]||r.inj[1]||''):''};
 const bookOK=b=>!MYBOOKS.size||MYBOOKS.has(b);
 function mountMyBooks(){
@@ -774,9 +774,10 @@ function renderTabs(){
 function tierOf(opp,b,key,season){ const R=(season===IDX.prevSeason?(MU&&MU.prev&&MU.prev.ranks):(MU&&MU.ranks))||null; const m=R&&R[opp]&&R[opp][b]&&R[opp][b][key]; if(!m) return null; const n=Object.keys(R).length; return m[1]<=8?'top-8':m[1]>n-8?'bottom-8':'mid'; }
 function hit(rows,key,line){ if(!rows.length) return null; const h=rows.filter(r=>SIDE?valOf(r,key)<line:valOf(r,key)>line).length; return {h,n:rows.length,p:h/rows.length}; }
 function cell(cr,tiny){ if(!cr) return '<td class="r thin">—</td>'; const c=cr.p>=0.7?'good':cr.p<=0.3?'bad':''; return '<td class="r hitc '+c+(cr.n<3?' tiny':'')+'" title="'+cr.h+'/'+cr.n+'">'+Math.round(cr.p*100)+'%<span class="hn">'+cr.h+'/'+cr.n+'</span></td>'; }
-function vslCell(v){ const t=v&&v.l10; if(!t||!t[0]) return '<td class="r thin">—</td>'; const n=t[0]-t[2]; if(!n) return '<td class="r thin">—</td>';
+function vslCell(v){ const t=v&&v.cur; if(!t||!t[0]) return '<td class="r thin" title="no line posted on this prop yet this season">—</td>'; const n=t[0]-t[2]; if(!n) return '<td class="r thin">—</td>';
   const h=SIDE?t[0]-t[1]-t[2]:t[1], p=h/n, c=p>=0.7?'good':p<=0.3?'bad':'';
-  return '<td class="r hitc '+c+(n<3?' tiny':'')+'" title="vs the line the market hung on them, last '+t[0]+' tracked game'+(t[0]===1?'':'s')+(t[2]?' · '+t[2]+' push':'')+'">'+Math.round(p*100)+'%<span class="hn">'+h+'/'+n+'</span></td>'; }
+  const pv=v.prev&&v.prev[0]?' · last season '+(SIDE?v.prev[0]-v.prev[1]-v.prev[2]:v.prev[1])+'/'+(v.prev[0]-v.prev[2]):'';
+  return '<td class="r hitc '+c+(n<3?' tiny':'')+'" title="vs the line the market hung on them, every night a book posted this prop this season: '+t[0]+' game'+(t[0]===1?'':'s')+(t[2]?' · '+t[2]+' push':'')+pv+'">'+Math.round(p*100)+'%<span class="hn">'+h+'/'+n+'</span></td>'; }
 function renderTable(){
   const [lbl,mkts]=TABS[TAB]; const ps=playersSel(), allGames=!GAME;
   document.getElementById('mktLabel').textContent=lbl+': '+(GAME?GAME.away+' @ '+GAME.home:'all '+ODDS.games.length+' games');
@@ -802,7 +803,7 @@ function renderTable(){
   const side=SIDE?'U':'O';
   const COLS=[['player','Player','',''],...(allGames?[['game','Game','','kickoff in your time zone']]:[]),['prop','Prop','',''],['line','Line','r',''],...(FREE_NO_ODDS?[]:[['best','Best '+(SIDE?'under':'over'),'r','best available price for this side'],['fair','Fair','r','vig-free price from the two-sided books']]),['l5','L5','r','last 5 games'],['l10','L10','r','last 10 games'],['l15','L15','r','last 15 games'],
     ['sea',String(IDX.season),'r','this season'],['prev',String(IDX.prevSeason),'r','last season, playoffs included'],
-    ['vsl','vs Line','r','how often they beat the line the market hung on them, last 10 tracked games (this season from our tracker)'],
+    ['vsl','vs Line','r','how often they beat the line the market hung on them, every game this season where a book posted this prop (this season from our tracker)'],
     ['vt','Similar D','r','vs defenses in the same tier (top-8 / mid / bottom-8) as this week\'s opponent; 2025 by final rank'],
     ['last','Last','r','most recent game'],['avg5','Avg5','r','average over their last 5'],['mu','Matchup','r','opponent rank vs their position for this stat (1 = stingiest)'],['rep','Report','','official injury report']];
   const arrow=k=>SORT&&SORT.k===k?(SORT.dir===1?' \u25bc':' \u25b2'):'';
