@@ -627,10 +627,14 @@ async function boot(){
   document.querySelectorAll('#sideSeg button').forEach(b=>b.addEventListener('click',()=>{ SIDE=+b.dataset.side; document.querySelectorAll('#sideSeg button').forEach(x=>x.classList.toggle('active',x===b)); renderTable(); }));
   document.querySelectorAll('#poSeg button').forEach(b=>b.addEventListener('click',()=>{ setPO(+b.dataset.po); renderTable(); }));
   const q=new URLSearchParams(location.search);
+  // a late nightly build can leave yesterday in slate.json: drop games that tipped more than 4 hours ago
+  const cutoff=Date.now()-4*3600*1000;
+  SLATE.games=SLATE.games.filter(g=>new Date(g.utc).getTime()>cutoff);
   const dates=[...new Set(SLATE.games.map(g=>g.date))];
   const wantG=q.get('g'), wantD=q.get('d');
   const g=wantG?SLATE.games.find(x=>x.id===wantG||gameKey(x)===wantG):null;
   DATE=g?g.date:(dates.includes(wantD)?wantD:dates[0]);
+  if(!dates.length){ st.className='status-bar err'; st.textContent='No upcoming games in the slate file. It refreshes with the nightly build.'; return; }
   renderGameSelect(); renderGraded();
   if(q.get('view')==='graded') showGraded(true);
   selectGame(g||null);
