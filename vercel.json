@@ -590,6 +590,36 @@
       "source": "/triple-stack",
       "destination": "/coming-soon.html",
       "permanent": false
+    },
+    {
+      "source": "/player.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/player",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/hot-streaks.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/hot-streaks",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/starting-pitchers.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/starting-pitchers",
+      "destination": "/coming-soon.html",
+      "permanent": false
     }
   ]
 }
