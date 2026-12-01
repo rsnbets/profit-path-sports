@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NFL Prop Finder | PROFITPATH Sports</title>
+<title>NFL Prop Shop | PROFITPATH Sports</title>
   <meta name="description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="NFL Prop Finder | PROFITPATH Sports">
+  <meta property="og:title" content="NFL Prop Shop | PROFITPATH Sports">
   <meta property="og:description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://profitpathsports.com/nfl-player.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NFL Prop Finder">
+  <meta name="twitter:title" content="NFL Prop Shop">
   <meta name="twitter:description" content="Search any NFL skill player: hit rates at any line, this week's opponent, game-by-game charts and home/away splits. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -491,7 +491,7 @@
 <div class="card" id="landingCard" style="display:none;">
   <div class="header">
     <div class="hero-eyebrow">NFL · Every Skill Player · Every Prop</div>
-    <h1 class="title" style="margin:0">NFL Prop Finder</h1>
+    <h1 class="title" style="margin:0">NFL Prop Shop</h1>
     <p class="title-sub">Type any NFL player. Get <strong>every prop that matters on them</strong>: how often they clear any line over the <strong>season, last 10/5/3</strong> and <strong>against this week's opponent</strong>, their game-by-game chart, and home/away splits. The posted line sits right next to the history.</p>
   </div>
   <div data-gated class="section">
@@ -599,7 +599,7 @@
 
 <div class="how-to-use" id="how-to-use">
   <div class="how-to-eyebrow">Profit Path Sports</div>
-  <h3>How to use the NFL prop finder</h3>
+  <h3>How to use the NFL Prop Shop</h3>
   <ol class="how-to-steps">
     <li><strong>Search a player, pick a prop.</strong> The line snaps to the market's main number when one is posted; tap any alt line on the strip, or step to any threshold.</li>
     <li><strong>Read the matchup and the report.</strong> The matchup line is what this week&rsquo;s opponent has allowed per game to their position, ranked against all 32 (green = soft). The badge on their name is the official injury report; questionable players are the ones JD skips.</li>
@@ -623,7 +623,7 @@ const PROPS={
   WR:[["rec","Receptions",4.5,1],["recyd","Rec Yds",49.5,5],["tgt","Targets",6.5,1],
       ["anytd","Anytime TD",0.5,1],["rr","Rush+Rec Yds",54.5,5],["ryd","Rush Yds",9.5,5]],
 };
-// Prop Finder key -> SGO market in props.json (NFL_EV). tgt has no market.
+// Prop key -> SGO market in props.json (NFL_EV). tgt has no market.
 const MKT={pyd:'passing_yards',ptd:'passing_touchdowns',cmp:'passing_completions',att:'passing_attempts',
   int:'passing_interceptions',ryd:'rushing_yards',car:'rushing_attempts',rec:'receiving_receptions',
   recyd:'receiving_yards',anytd:'touchdowns',rr:'rushing+receiving_yards',pr:'passing+rushing_yards',
@@ -814,7 +814,7 @@ async function loadPlayer(id){
     status.textContent='No data for that player id ('+e.message+')';
     return;
   }
-  document.title=SHARD.name+': NFL Prop Finder | PROFITPATH Sports';
+  document.title=SHARD.name+': NFL Prop Shop | PROFITPATH Sports';
   COMBO=[]; SGPIN='';
   const hs=document.getElementById('headshot');
   hs.style.visibility='visible'; hs.src=SHARD.headshot||'';

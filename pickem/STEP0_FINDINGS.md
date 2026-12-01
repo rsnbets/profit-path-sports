@@ -35,7 +35,7 @@ What would fix it (belongs in the fetcher, not this tool): add two Sunday crons 
 
 **Access from CI.** `raw.githubusercontent.com/rsnbets/nfl-ev/main/lines.json` returns 404 (private). The site repo has no NFL sync workflow; the committed `data/nfl/lines.json` the Key Number Toolkit reads is from Sep 9. The pick'em data build therefore clones `rsnbets/nfl-ev` with a token secret named `NFL_EV_TOKEN` (a fine-grained PAT with read access to that one repo). Without the secret it logs the gap and uses nflverse for every game. Locally it reads the sibling `NFL_EV/` clone directly.
 
-**De-vig method.** `profitpath-core` does not exist as a repo. The house method lives in `js/keynum-math.js` and the NFL Prop Finder: power de-vig per two-sided book (`p1^k + p2^k = 1`), then the median across books. The build ports that exactly and tags the result `store` with the book count. Books with a missing side are skipped. If fewer than 2 books price a game, the build falls back to nflverse.
+**De-vig method.** `profitpath-core` does not exist as a repo. The house method lives in `js/keynum-math.js` and the NFL Prop Shop page: power de-vig per two-sided book (`p1^k + p2^k = 1`), then the median across books. The build ports that exactly and tags the result `store` with the book count. Books with a missing side are skipped. If fewer than 2 books price a game, the build falls back to nflverse.
 
 ## 0.2 ESPN NFL scoreboard
 

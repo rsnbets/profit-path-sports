@@ -37,7 +37,7 @@ SOON = [
 ]
 # In-season boards only. MLB boards come back in March.
 BOARDS = [
-    ("/nfl-player.html", "NFL Prop Finder", False),
+    ("/nfl-player.html", "NFL Prop Shop", False),
     ("/nfl-hot-streaks.html", "NFL Streak Scanner", False),
     ("https://nfl-ev-sigma.vercel.app/all.html", "All Sports EV Board", True),
 ]

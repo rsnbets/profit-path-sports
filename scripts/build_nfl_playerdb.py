@@ -11,7 +11,7 @@ Writes:
                               2025 weeks ("prev"), headshot, position
   data/nfl/matchups.json      what each DEFENSE allows per game to each position
                               (QB/RB/WR/TE/K) this season, with league rank
-                              (1 = allows the least) — the Prop Finder's matchup line
+                              (1 = allows the least) — the Prop Shop's matchup line
   data/nfl/injuries.json      the latest official injury report, by gsis_id
 
 Same discipline as MLB: shards carry no timestamp (idle player = identical

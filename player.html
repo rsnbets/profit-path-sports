@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔎 Player Prop Finder: MLB</title>
+<title>🔎 MLB Prop Shop</title>
   <meta name="description" content="Search any MLB player and get every prop that matters — tonight's lines with vig-free fair prices, clear rates over season/L15/L10/L5 and vs tonight's opponent, game-by-game charts, splits, and head-to-head history. Free, no signup.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="🔎 Player Prop Finder: MLB">
+  <meta property="og:title" content="🔎 MLB Prop Shop">
   <meta property="og:description" content="Any player, every prop — tonight's lines, fair prices, clear rates, charts, splits, head-to-head.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://profitpathsports.com/player.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="🔎 Player Prop Finder: MLB">
+  <meta name="twitter:title" content="🔎 MLB Prop Shop">
   <meta name="twitter:description" content="Any player, every prop — tonight's lines, fair prices, clear rates, charts, splits, head-to-head.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -364,7 +364,7 @@
     <div class="chip-row">
       <a class="chip" href="/hot-streaks.html">🔥 Hot Streak Scanner 🔥</a>
       <a class="chip" href="/starting-pitchers.html">⚾ Starting Pitcher Board — tonight's starters ⚾</a>
-      <a class="chip" href="/nfl-player.html">🏈 NFL Prop Finder 🏈</a>
+      <a class="chip" href="/nfl-player.html">🏈 NFL Prop Shop 🏈</a>
     </div>
   </div>
 </div>
@@ -373,7 +373,7 @@
 <div class="card" id="playerCard" style="display:none;">
   <div class="p-header">
     <div class="p-topline">
-      <a class="back-btn" href="/player.html" id="backBtn">← Prop Finder</a>
+      <a class="back-btn" href="/player.html" id="backBtn">← Prop Shop</a>
       <div class="search-wrap slim">
       <input type="text" id="searchIn2" class="search-in" placeholder="Search another player…" autocomplete="off" spellcheck="false">
       <div class="search-drop" id="searchDrop2"></div>
@@ -449,7 +449,7 @@
 
 <div class="how-to-use" id="how-to-use">
   <div class="how-to-eyebrow">Profit Path Sports</div>
-  <h3>How to use the prop finder</h3>
+  <h3>How to use the Prop Shop</h3>
   <ol class="how-to-steps">
     <li><strong>Search a player, pick a prop.</strong> The line chips are tonight's actual posted lines — best Over and Under price across every book we track, with the vig-free fair price beside each.</li>
     <li><strong>Read the clear rates.</strong> Season is the anchor; L15/L10/L5 show form; vs Opp shows the head-to-head — with the sample size printed right on it, because three games is a coin flip, not a pattern.</li>
@@ -651,7 +651,7 @@ async function loadPlayer(id){
     return;
   }
   GROUP=SHARD.pit&&!SHARD.bat?'pit':(SHARD.bat?'bat':'pit');
-  document.title='⚾ '+SHARD.name+' — Player Prop Finder';
+  document.title='⚾ '+SHARD.name+' — MLB Prop Shop';
   document.getElementById('headshot').src='https://img.mlbstatic.com/mlb-photos/image/upload/w_240,q_90/v1/people/'+SHARD.id+'/headshot/67/current';
   document.getElementById('headshot').style.visibility='visible';
   document.getElementById('pName').textContent=SHARD.name;
@@ -952,7 +952,7 @@ async function renderBvP(g){
 function renderLanding(){
   document.getElementById('playerCard').style.display='none';
   document.getElementById('landingCard').style.display='block';
-  document.title='🔎 Player Prop Finder — Profit Path Sports';
+  document.title='🔎 MLB Prop Shop — Profit Path Sports';
   document.getElementById('searchIn').focus();
 }
 

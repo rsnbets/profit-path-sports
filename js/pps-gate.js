@@ -132,7 +132,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-pps-gate]'), function (host) {
       host.classList.add('pps-gate-card');
       host.innerHTML = '<p class="pps-gate-title">Free. One email opens every tool.</p>'
-        + '<p class="pps-gate-note">Enter your email to use the Prop Finder, the Streak Scanner and the other tools. One email opens all of them. The calculators need no email.</p>'
+        + '<p class="pps-gate-note">Enter your email to use the Prop Shop, the Streak Scanner and the other tools. One email opens all of them. The calculators need no email.</p>'
         + formHTML('Open the tools');
       wire(host, function () { remember(); root.classList.remove('pps-gated'); });
     });

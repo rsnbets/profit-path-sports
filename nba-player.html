@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NBA Prop Finder | PROFITPATH Sports</title>
+<title>NBA Prop Shop | PROFITPATH Sports</title>
   <meta name="description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="NBA Prop Finder | PROFITPATH Sports">
+  <meta property="og:title" content="NBA Prop Shop | PROFITPATH Sports">
   <meta property="og:description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
   <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://profitpathsports.com/nba-player.html">
   <meta property="og:site_name" content="Profit Path Sports">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NBA Prop Finder">
+  <meta name="twitter:title" content="NBA Prop Shop">
   <meta name="twitter:description" content="Search any NBA player: hit rates at any line, tonight's opponent, game-by-game charts, splits and injury status. Free with one email.">
   <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -495,7 +495,7 @@
 <div class="card" id="landingCard" style="display:none;">
   <div class="header">
     <div class="hero-eyebrow">NBA · Every Rostered Player · Every Prop</div>
-    <h1 class="title" style="margin:0">NBA Prop Finder</h1>
+    <h1 class="title" style="margin:0">NBA Prop Shop</h1>
     <p class="title-sub">Type any NBA player. Get <strong>every prop that matters on them</strong>: how often they clear any line over the <strong>season, last 20/10/5</strong> and <strong>against tonight's opponent</strong>, their game-by-game chart, home/away splits, what the opponent allows to their position, and the injury designation. Playoff games can be switched in or out. The posted line sits right next to the history.</p>
   </div>
   <div data-gated class="section">
@@ -608,7 +608,7 @@
 
 <div class="how-to-use" id="how-to-use">
   <div class="how-to-eyebrow">Profit Path Sports</div>
-  <h3>How to use the NBA prop finder</h3>
+  <h3>How to use the NBA Prop Shop</h3>
   <ol class="how-to-steps">
     <li><strong>Search a player, pick a prop.</strong> The line snaps to the market's main number when one is posted; tap any alt line on the strip, or step to any threshold.</li>
     <li><strong>Read the matchup and the designation.</strong> The matchup card is what tonight's opponent allows per game to their position (guards, forwards or centers), ranked against all 30. Green = soft. The badge on their name is ESPN's current injury designation.</li>
@@ -631,7 +631,7 @@ const PROPS_ALL=[["pts","Points",19.5,1],["reb","Rebounds",7.5,1],["ast","Assist
   ["pra","Pts+Reb+Ast",29.5,1],["pr","Pts+Reb",24.5,1],["pa","Pts+Ast",24.5,1],["ra","Reb+Ast",12.5,1],
   ["stl","Steals",0.5,1],["blk","Blocks",0.5,1],["sb","Stl+Blk",1.5,1],["dd","Double-Double",0.5,1],["tov","Turnovers",2.5,1],["min","Minutes",29.5,2]];
 const propsFor=()=>PROPS_ALL;
-// Prop Finder key -> SGO market name, for the day an NBA props feed exists. min has no market.
+// Prop key -> SGO market name, for the day an NBA props feed exists. min has no market.
 const MKT={pts:'points',reb:'rebounds',ast:'assists',tpm:'threePointersMade',pra:'points+rebounds+assists',pr:'points+rebounds',
   pa:'points+assists',ra:'rebounds+assists',stl:'steals',blk:'blocks',sb:'blocks+steals',dd:'doubleDouble',tov:'turnovers'};
 let MU=null,INJ=null;   // matchups.json, injuries.json
@@ -790,7 +790,7 @@ async function loadPlayer(id){
     status.textContent='No data for that player id ('+e.message+')';
     return;
   }
-  document.title=SHARD.name+': NBA Prop Finder | PROFITPATH Sports';
+  document.title=SHARD.name+': NBA Prop Shop | PROFITPATH Sports';
   COMBO=[]; SGPIN=''; GAMESEL=null;
   const hs=document.getElementById('headshot');
   hs.style.visibility='visible'; hs.src=SHARD.headshot||'';
