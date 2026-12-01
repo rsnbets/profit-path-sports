@@ -686,10 +686,15 @@ function findLadders(){
   return ks.length===1?ODDS.players[ks[0]]:(ks.length?ODDS.players[ks[0]]:null);
 }
 function ladderFor(key){ const m=MKT[key]; return (LAD&&m&&LAD[m])||null; }
-function mainLine(lad,market){ // the consensus line: most books quoting it (two-sided counts double); anytime TD = 0.5
+function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
   if(market==='touchdowns'&&lad['0.5']) return 0.5;
-  let best=null,bs=-1;
-  for(const [k,bk] of Object.entries(lad)){ const s=Object.values(bk).reduce((a,[o,u])=>a+(o?1:0)+(u?1:0),0); if(s>bs||(s===bs&&Math.abs(parseFloat(k)-parseFloat(best))<0)){bs=s;best=k;} }
+  let best=null,bt=-1,bd=Infinity;
+  for(const [k,bk] of Object.entries(lad)){
+    const fo=[],ro=[];
+    for(const [o,u] of Object.values(bk)){ if(o&&u){ const f=devigPower(toProb(o),toProb(u)); if(f) fo.push(f[0]); } else if(o){ const p=toProb(o); if(p!=null) ro.push(p); } else if(u){ const p=toProb(u); if(p!=null) ro.push(1-p); } }
+    const p=fo.length?median(fo):median(ro); if(p==null) continue;
+    const d=Math.abs(p-0.5); if(fo.length>bt||(fo.length===bt&&d<bd)){bt=fo.length;bd=d;best=k;}
+  }
   return best==null?null:parseFloat(best);
 }
 function priceAt(lad,line){ // -> {bestOver:[book,odds], bestUnder, fairOver, nTwo, n}

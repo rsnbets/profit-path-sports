@@ -550,7 +550,17 @@ function devigPower(pa,pb){ if(!pa||!pb)return null; let lo=0,hi=10; for(let i=0
 function median(a){ if(!a.length)return null; const s=[...a].sort((x,y)=>x-y),m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function normName(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
-function mainLine(lad,market){ if(market==='touchdowns'&&lad['0.5']) return 0.5; let best=null,bs=-1; for(const [k,bk] of Object.entries(lad)){ const s=Object.values(bk).reduce((a,[o,u])=>a+(o?1:0)+(u?1:0),0); if(s>bs){bs=s;best=k;} } return best==null?null:parseFloat(best); }
+function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
+  if(market==='touchdowns'&&lad['0.5']) return 0.5;
+  let best=null,bt=-1,bd=Infinity;
+  for(const [k,bk] of Object.entries(lad)){
+    const fo=[],ro=[];
+    for(const [o,u] of Object.values(bk)){ if(o&&u){ const f=devigPower(toProb(o),toProb(u)); if(f) fo.push(f[0]); } else if(o){ const p=toProb(o); if(p!=null) ro.push(p); } else if(u){ const p=toProb(u); if(p!=null) ro.push(1-p); } }
+    const p=fo.length?median(fo):median(ro); if(p==null) continue;
+    const d=Math.abs(p-0.5); if(fo.length>bt||(fo.length===bt&&d<bd)){bt=fo.length;bd=d;best=k;}
+  }
+  return best==null?null:parseFloat(best);
+}
 function priceAt(lad,line){ const bk=lad[String(line)]||null; if(!bk) return null; let bo=null,bu=null; const fo=[];
   for(const [b,[o,u]] of Object.entries(bk)){ if(bookOK(b)&&o&&(!bo||toDec(o)>toDec(bo[1]))) bo=[b,o]; if(bookOK(b)&&u&&(!bu||toDec(u)>toDec(bu[1]))) bu=[b,u]; if(o&&u){ const f=devigPower(toProb(o),toProb(u)); if(f) fo.push(f[0]); } }
   return {bestOver:bo,bestUnder:bu,fairOver:median(fo),nTwo:fo.length,n:Object.keys(bk).length}; }
