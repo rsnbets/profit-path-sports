@@ -1,0 +1,80 @@
+/* Midnight theme for the prop tool pages (Prop Finder, Streak Scanner, slates).
+   Same tokens as styles/theme-midnight.css. These pages are token-driven, so most of the
+   change is the remap below. Chart colours drawn in script are left alone. */
+:root {
+  --blaze: #FF5A1F; --blaze-2: #FF8A3D; --sky: #61D1F9; --plus: #3DFF8F; --minus: #FF4D5E;
+  --bg: #05070B; --panel: #0B0E14; --surface: #0B0E14; --inset: #111621; --raised: #192030;
+  --border: rgba(255,255,255,0.08); --border-2: rgba(255,255,255,0.12);
+  --text: #EEF2F6; --muted: #B4BECB; --dim: rgba(238,242,246,0.6);
+  --green: #3DFF8F; --green-faint: rgba(61,255,143,0.07); --green-border: rgba(61,255,143,0.26);
+  --cyan: #61D1F9; --cyan-faint: rgba(97,209,249,0.07); --cyan-border: rgba(97,209,249,0.26);
+  --red: #FF4D5E; --blue: #61D1F9; --gold: #3DFF8F; --purple: #61D1F9;
+}
+html, body { background: #05070B !important; }
+body, p, td, li, .title-sub, .det-note, .lock-in, .ln-note, .p-tonight, .empty-note, .how-to-note, .g-explain { font-weight: 400 !important; }
+
+/* Page card */
+.card {
+  background: linear-gradient(160deg, #121826, #0B0E14) !important; border: 0 !important; border-radius: 24px !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10), 0 50px 90px -40px rgba(0,0,0,0.9), 0 0 60px -30px rgba(97,209,249,0.22) !important;
+}
+.header, .p-header { background: transparent !important; }
+
+/* Titles */
+h1.title, h1.p-title, .title, .p-title {
+  font-family: 'Big Shoulders Display', 'Anton', Impact, 'Arial Narrow', sans-serif !important; font-weight: 900 !important;
+  text-transform: uppercase !important; letter-spacing: 0 !important; line-height: .94 !important; padding-bottom: 0 !important;
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: #fff !important; color: #fff !important;
+}
+h1.title, .title { font-size: clamp(46px, 7.4vw, 84px) !important; }
+h1.p-title, .p-title { font-size: clamp(36px, 5vw, 56px) !important; }
+.hero-eyebrow { font-family: 'Space Grotesk', system-ui, sans-serif !important; font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: .22em !important; color: var(--sky) !important; }
+.title-sub { font-size: 16px !important; line-height: 1.6 !important; color: #C3CCD8 !important; }
+.p-meta { font-size: 13.5px !important; color: #C3CCD8 !important; }
+.p-tonight { font-size: 14.5px !important; color: #C3CCD8 !important; }
+
+/* Labels */
+.section-label, .seg-lbl, .chip-group-lbl, .gsel-lbl, .lock-lbl, .how-to-eyebrow, th {
+  font-family: 'Space Grotesk', system-ui, sans-serif !important; font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: .14em !important; color: #C3CCD8 !important;
+}
+.section-label { color: var(--sky) !important; font-size: 12px !important; letter-spacing: .2em !important; }
+.status-bar { font-family: 'Space Grotesk', system-ui, sans-serif !important; font-size: 11.5px !important; letter-spacing: .14em !important; color: #C3CCD8 !important; }
+.det-note, .hdr-hint, .g-sub { font-size: 13.5px !important; color: #B4BECB !important; }
+.lock-in, .ln-note, .how-to-note { font-size: 14.5px !important; color: #D5DCE5 !important; border-radius: 0 14px 14px 0 !important; }
+.empty-note { font-size: 15px !important; color: #C3CCD8 !important; }
+td { font-size: 14.5px; }
+
+/* Chips, segments and steppers: selected is solid orange, like the calculators */
+.chip { font-size: 12.5px !important; color: #D5DCE5 !important; border-color: rgba(255,255,255,0.12) !important; background: rgba(255,255,255,0.04) !important; }
+.chip:hover { color: #fff !important; border-color: rgba(255,138,61,0.5) !important; }
+.chip.active { background: linear-gradient(135deg, #FF5A1F, #FF8A3D) !important; border-color: transparent !important; color: #05070B !important; font-weight: 800 !important; }
+.seg, .side-seg, .po-seg, .stepper { border: 0 !important; border-radius: 14px !important; background: rgba(0,0,0,0.35) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); padding: 4px; gap: 3px; }
+.seg button, .side-seg button, .po-seg button { border-radius: 10px !important; font-size: 12.5px !important; color: #EEF2F6 !important; }
+.seg button.active, .side-seg button.active, .po-seg button.active, .seg .active, .side-seg .active, .po-seg .active {
+  background: linear-gradient(135deg, #FF5A1F, #FF8A3D) !important; color: #05070B !important; font-weight: 800 !important;
+}
+
+/* Inputs and buttons */
+.search-in, .gsel { background: rgba(255,255,255,0.05) !important; border: 0 !important; border-radius: 14px !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.12) !important; color: #fff !important; font-size: 17px !important; font-weight: 600 !important; }
+.search-in:focus, .gsel:focus { box-shadow: inset 0 0 0 1.5px var(--blaze-2), 0 0 0 4px rgba(255,90,31,0.16) !important; outline: none !important; }
+.search-in::placeholder { color: rgba(238,242,246,0.5) !important; }
+.back-btn, .hdr-btn, .how-to-jump, .mb-btn { border-radius: 999px !important; font-size: 11.5px !important; color: #EEF2F6 !important; border-color: rgba(255,255,255,0.18) !important; background: rgba(255,255,255,0.04) !important; }
+.back-btn:hover, .hdr-btn:hover, .how-to-jump:hover, .mb-btn:hover { color: var(--blaze-2) !important; border-color: var(--blaze-2) !important; }
+
+/* Inner panels */
+.chart-wrap, .gd, .mb-panel { border-radius: 16px !important; }
+.cb-section { border-radius: 22px !important; }
+.how-to-use { border-radius: 22px !important; }
+.how-to-use h3 { font-family: 'Big Shoulders Display', 'Anton', Impact, sans-serif !important; font-size: 26px !important; letter-spacing: .01em !important; color: #fff !important; }
+.how-to-steps { font-size: 15px !important; }
+
+/* Nav accents */
+.tb-item.open > button, .tb-item.open > button .car, .tb-link.active, .tb-menu a.active, .pps-footer a:hover { color: var(--blaze-2) !important; }
+.tb-menu a.active { background: rgba(255,90,31,0.08) !important; }
+
+/* These pages centre everything in a flex column, which shrank the nav bar to a box. */
+body { padding: 0 0 2rem !important; align-items: stretch !important; }
+.pps-topbar { align-self: stretch; width: 100%; }
+body > .card, body > .how-to-use, body > [data-pps-ask], body > .footer, body > footer { align-self: center; width: min(1040px, calc(100% - 28px)) !important; }
+body > .card { margin-top: 14px; }
