@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hedge Calculator: Size the Other Side | PROFITPATH Sports</title>
-<meta name="description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
+<meta name="description" content="Size the other side of a live ticket. Slide from letting it ride to a full hedge, or find the price to wait for. Both outcomes side by side. Free.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Hedge Calculator: Size the Other Side | PROFITPATH Sports">
-<meta property="og:description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
+<meta property="og:description" content="Size the other side of a live ticket. Slide from letting it ride to a full hedge, or find the price to wait for. Both outcomes side by side. Free.">
 <meta property="og:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PROFITPATH Sports">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hedge Calculator: Size the Other Side">
-<meta name="twitter:description" content="Bet the other side of a live ticket for equal profit, to win back your stake, or a custom split. Exact hedge stake, both outcomes side by side. Free.">
+<meta name="twitter:description" content="Size the other side of a live ticket. Slide from letting it ride to a full hedge, or find the price to wait for. Both outcomes side by side. Free.">
 <meta name="twitter:image" content="https://profitpathsports.com/images/og-default.png?v=3">
 <meta name="theme-color" content="#090909">
 
@@ -818,6 +818,24 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -893,7 +911,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -936,18 +954,50 @@
 
   <div class="body">
 
+    <div class="before-note">
+      <span class="before-k">Before you bet</span>
+      <p><strong>Run this before you place the hedge.</strong> Your original bet is already set. The hedge price is the number that can still move, so check it again right before you bet. If it has changed, type the new price and use the new stake.</p>
+    </div>
+
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Lock in a result</b>
+        <p>You have $100 at +250 and the other side is +150. Put $140 on the hedge and you make $110 either way.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Hedge part of it</b>
+        <p>Slide to any point between letting it ride and a full hedge. See both results before you choose.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Know what price to wait for</b>
+        <p>Want $125 either way on that same bet? Hold out for +180 on the other side.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="hedgeSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The hedge</span><span class="xs-title" id="xsTitle">Enter your bet and the hedge price.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsA">—</b><i>If original wins</i></div>
+        <div><b id="xsB">—</b><i>If hedge wins</i></div>
+        <div><b id="xsRoi">—</b><i id="xsRoiL">Hedged</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="segs" id="xsSegs"></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
       <div class="sub-toolbar">
-        <span class="sub-label">Strategy</span>
-        <div class="pill-group" id="modeGroup">
-          <button class="pill active" data-mode="equal">Equal Profit</button>
-          <button class="pill" data-mode="stake">Win Back Stake</button>
-          <button class="pill" data-mode="custom">Custom Amount</button>
+        <span class="sub-label">I know</span>
+        <div class="pill-group" id="qGroup">
+          <button type="button" class="pill active" data-q="price">The hedge price</button>
+          <button type="button" class="pill" data-q="need">The profit I want</button>
         </div>
       </div>
-      <div class="mode-note" id="modeNote">
-        <strong>Equal Profit</strong>: the same locked-in result no matter which side wins. The most predictable hedge, with the exact same payout every time.
-      </div>
+      <div class="mode-note" id="modeNote"></div>
 
       <div class="inputs-grid">
         <div class="input-cell">
@@ -955,49 +1005,87 @@
           <input type="text" id="originalStake" inputmode="decimal" spellcheck="false" autocomplete="off" value="100">
         </div>
         <div class="input-cell">
-          <label for="originalOdds">Original odds</label>
+          <label for="originalOdds">Original price</label>
           <input type="text" id="originalOdds" inputmode="text" spellcheck="false" autocomplete="off" value="+250">
         </div>
-        <div class="input-cell">
-          <label for="hedgeOdds">Hedge odds (other side)</label>
+        <div class="input-cell" id="hedgeOddsCell">
+          <label for="hedgeOdds">Hedge price (other side)</label>
           <input type="text" id="hedgeOdds" inputmode="text" spellcheck="false" autocomplete="off" value="+150">
         </div>
-      </div>
-      <div class="custom-row" id="customRow" style="display:none;">
-        <div class="input-cell">
-          <label for="customStake">Custom hedge amount ($)</label>
-          <input type="text" id="customStake" inputmode="decimal" spellcheck="false" autocomplete="off" value="150">
+        <div class="input-cell" id="needCell" style="display:none;">
+          <label for="needAmt">Profit I want either way ($)</label>
+          <input type="text" id="needAmt" inputmode="text" spellcheck="false" autocomplete="off" value="125">
         </div>
       </div>
       <div class="input-hint">
-        American (+250) or decimal (3.50), auto-detected. The hedge odds are the price on the <b>opposite outcome</b> at any book.
+        Prices accept American (+250), decimal (3.50) or an exchange price in cents (40 or 40¢). Exchange fees are not included.
       </div>
 
-      <div class="output-section">
+      <!-- I know the hedge price: one slider, three linked numbers -->
+      <div class="output-section" id="priceSection">
         <div class="output-section-head">
-          <span class="output-section-label">The Hedge</span>
-          <span class="output-section-sub">what to bet on the other side</span>
+          <span class="output-section-label">How much to hedge</span>
+          <span class="output-section-sub">slide it, or type in any box below</span>
+          <span class="output-section-rule"></span>
+        </div>
+
+        <div class="hslider">
+          <div class="hslider-top">
+            <span>Let it ride</span>
+            <b id="pctOut">100% hedged</b>
+            <span>Fully hedged</span>
+          </div>
+          <input type="range" id="hedgePct" min="0" max="100" step="1" value="100" aria-label="How much of a full hedge to place">
+          <div class="hslider-marks">
+            <button type="button" class="hmark" data-set="0" style="left:0%">No hedge</button>
+            <button type="button" class="hmark" data-set="stake" id="markStake">Stake back</button>
+            <button type="button" class="hmark" data-set="100" style="left:100%">Equal profit</button>
+          </div>
+        </div>
+
+        <div class="outputs-grid cols-3 linked">
+          <div class="input-cell">
+            <label for="fStake">Hedge stake ($)</label>
+            <input type="text" id="fStake" inputmode="decimal" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="input-cell">
+            <label for="fOrig">If my original wins ($)</label>
+            <input type="text" id="fOrig" inputmode="text" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="input-cell">
+            <label for="fHedge">If the hedge wins ($)</label>
+            <input type="text" id="fHedge" inputmode="text" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- I know the profit I want: the price is the answer -->
+      <div class="output-section" id="needSection" style="display:none;">
+        <div class="output-section-head">
+          <span class="output-section-label">The price to wait for</span>
+          <span class="output-section-sub">and the stake to place when you get it</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-3">
           <div class="out-box">
-            <div class="out-label" id="hedgeStakeLabel">Hedge Stake</div>
-            <div class="out-value hedge empty" id="hedgeStake">—</div>
-            <div class="out-sub">bet this on the hedge side</div>
+            <div class="out-label">Hold out for</div>
+            <div class="out-value hedge empty" id="needPrice">—</div>
+            <div class="out-sub">or better, on the other side</div>
           </div>
           <div class="out-box">
-            <div class="out-label" id="profitLabel">Locked-In Profit</div>
-            <div class="out-value profit empty" id="lockedProfit">—</div>
-            <div class="out-sub" id="profitSub">guaranteed either way</div>
+            <div class="out-label">On an exchange</div>
+            <div class="out-value empty" id="needCents">—</div>
+            <div class="out-sub">or lower</div>
           </div>
           <div class="out-box">
-            <div class="out-label">ROI</div>
-            <div class="out-value empty" id="roi">—</div>
-            <div class="out-sub">on total wagered</div>
+            <div class="out-label">Hedge stake</div>
+            <div class="out-value empty" id="needStake">—</div>
+            <div class="out-sub">at that price</div>
           </div>
         </div>
-        <div class="status-banner neutral" id="statusBanner">Enter your original bet and the hedge odds.</div>
       </div>
+
+      <div class="status-banner neutral" id="statusBanner" style="margin-top:16px;">Enter your original bet and the hedge price.</div>
 
       <div class="output-section">
         <div class="output-section-head">
@@ -1021,9 +1109,7 @@
         </div>
       </div>
 
-
     </div>
-
 
 
     <!-- Education — collapsed, opt-in -->
@@ -1047,12 +1133,13 @@
         </div>
       </details>
       <details class="edu-pill">
-        <summary>The three strategies: which one do I pick?</summary>
+        <summary>How much should I hedge?</summary>
         <div class="edu-body">
           <ul>
-            <li><strong>Equal Profit</strong>: the same net result whichever side wins. The most predictable lock; start here.</li>
-            <li><strong>Win Back Stake</strong>: the hedge recovers your original stake. Original wins: you keep a free-roll profit. Original loses: you break even.</li>
-            <li><strong>Custom Amount</strong>: you set the hedge size. For partial hedges, live spots, or keeping some skin in the game.</li>
+            <li><strong>Equal profit</strong> (100% on the slider): the same result whichever side wins. The most predictable choice. Start here.</li>
+            <li><strong>Stake back</strong>: the hedge wins back your original stake. If the original wins you keep a profit. If it loses you break even.</li>
+            <li><strong>Anywhere in between</strong>: slide to a partial hedge, or type the result you want in either box. Useful when you want to keep some of the upside.</li>
+            <li><strong>The profit I want</strong>: if the hedge price is not there yet, name the profit you want and see the price to wait for.</li>
           </ul>
         </div>
       </details>
@@ -1086,172 +1173,186 @@
 </div>
 
 <script>
-  // ─── Element references ───
-  const stakeEl = document.getElementById('originalStake');
-  const origOddsEl = document.getElementById('originalOdds');
-  const hedgeOddsEl = document.getElementById('hedgeOdds');
-  const customStakeEl = document.getElementById('customStake');
-  const customRowEl = document.getElementById('customRow');
-  const modeNoteEl = document.getElementById('modeNote');
-  const hedgeStakeEl = document.getElementById('hedgeStake');
-  const hedgeStakeLabelEl = document.getElementById('hedgeStakeLabel');
-  const lockedProfitEl = document.getElementById('lockedProfit');
-  const profitLabelEl = document.getElementById('profitLabel');
-  const profitSubEl = document.getElementById('profitSub');
-  const roiEl = document.getElementById('roi');
-  const statusEl = document.getElementById('statusBanner');
-  const ob1Pay = document.getElementById('ob1Pay');
-  const ob1Loss = document.getElementById('ob1Loss');
-  const ob1Net = document.getElementById('ob1Net');
-  const ob2Pay = document.getElementById('ob2Pay');
-  const ob2Loss = document.getElementById('ob2Loss');
-  const ob2Net = document.getElementById('ob2Net');
+  // ─── Hedge Calculator  ───
+  // A hedge is one choice: how much to put on the other side. Every "strategy" is a point on that line:
+  //   0% = let it ride, 100% = equal profit either way, "stake back" sits in between.
+  // So the page has one slider and three linked numbers. Change any of them and the rest follow.
+  const $ = id => document.getElementById(id);
+  const stakeEl = $('originalStake'), origOddsEl = $('originalOdds'), hedgeOddsEl = $('hedgeOdds'), needAmtEl = $('needAmt');
+  const pctEl = $('hedgePct'), fStake = $('fStake'), fOrig = $('fOrig'), fHedge = $('fHedge');
+  const statusEl = $('statusBanner');
+  let q = 'price';        // 'price' = I know the hedge price, 'need' = I know the profit I want
+  let pct = 100;          // share of a full (equal-profit) hedge
+  let editing = null;     // the linked box being typed in, so we do not overwrite it mid-keystroke
 
-  let mode = 'equal';
-
-  const MODE_NOTE = {
-    equal: '<strong>Equal Profit</strong>: the same locked-in result no matter which side wins. The most predictable hedge, with the exact same payout every time.',
-    stake: '<strong>Win Back Stake</strong>: the hedge recovers your original stake. Free-roll: keep the upside if your original still hits, break even if it doesn\'t.',
-    custom: '<strong>Custom Amount</strong>: set your own hedge size. For partial hedges, live betting, or keeping some skin in the game.'
+  const NOTE = {
+    price: 'Slide from <strong>let it ride</strong> to <strong>fully hedged</strong> and watch both results change. Or type the result you want in either box and the hedge stake follows.',
+    need: 'Name the profit you want whichever side wins. You get the <strong>price to hold out for</strong> on the other side, and the stake to place when you see it.'
   };
-  const HEDGE_LABEL = { equal: 'Optimal Hedge', stake: 'Stake-Back Hedge', custom: 'Your Hedge' };
 
-  // ─── Parsers ───
   function parseOddsToDecimal(str) {
     if (!str) return null;
-    const s = str.trim().replace(/[−–—]/g, '-');
+    const s = str.trim().replace(/[−–—]/g, '-').replace(/^\$/, '');
     if (!s) return null;
-    if (s.includes('.')) {
-      const d = parseFloat(s);
-      return (isFinite(d) && d > 1) ? d : null;
+    // Exchange prices: 40, 40¢, 40c, 40% or a $0.40 share. A decimal above 1 (3.50) stays decimal odds.
+    const cm = s.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)?$/i);
+    if (cm) {
+      const v = parseFloat(cm[1]);
+      if (cm[2] || v < 1 || (/^\d+$/.test(cm[1]) && v < 100)) {
+        const p = (!cm[2] && v < 1) ? v : v / 100;
+        return (p > 0 && p < 1) ? 1 / p : null;
+      }
     }
+    if (s.includes('.')) { const d = parseFloat(s); return (isFinite(d) && d > 1) ? d : null; }
     const clean = s.replace(/^\+/, '');
     if (!/^-?\d+$/.test(clean)) return null;
     const n = parseInt(clean, 10);
     if (!isFinite(n) || Math.abs(n) < 100) return null;
     return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
   }
-  function parseMoney(str) {
-    const n = parseFloat(String(str).replace(/[$,\s]/g, ''));
-    return (isFinite(n) && n >= 0) ? n : null;
+  function parseSigned(str) {
+    const raw = String(str).replace(/[−–—]/g, '-').replace(/[$,\s+]/g, '');
+    return /^-?\d*\.?\d+$/.test(raw) ? parseFloat(raw) : null;
   }
-  function fmtDollar(n) {
-    return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function money(n) { return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function signed(n) { if (Math.abs(n) < 0.005) n = 0; return (n >= 0 ? '+' : '−') + money(n); }
+  function plain(n) { if (Math.abs(n) < 0.005) n = 0; return (n < 0 ? '-' : '') + Math.abs(n).toFixed(2); }
+  function decToAmerican(d) { return d >= 2 ? '+' + Math.round((d - 1) * 100) : '−' + Math.round(100 / (d - 1)); }
+  function setStatus(text, type) { statusEl.textContent = text; statusEl.className = 'status-banner ' + type; }
+  function setOut(id, text, cls) { const el = $(id); el.textContent = text; el.className = 'out-value' + (cls ? ' ' + cls : ''); }
+
+  function strip(title, n1, n2, extraLabel, extra) {
+    const s = $('hedgeSummary'), g = $('xsGauge'), waiting = title === null;
+    s.className = 'xs ' + (waiting ? 'thin' : 'fair');
+    $('xsTitle').textContent = waiting ? 'Enter your bet to size the hedge.' : title;
+    $('xsA').textContent = waiting ? '—' : signed(n1);
+    $('xsB').textContent = waiting ? '—' : signed(n2);
+    $('xsRoiL').textContent = extraLabel || 'Hedged';
+    $('xsRoi').textContent = waiting ? '—' : extra;
+    g.hidden = waiting;
+    if (waiting) return;
+    const k = v => v < -0.005 ? 'lose' : v > 0.005 ? 'win' : 'mix';
+    $('xsSegs').innerHTML = '<span class="seg ' + k(n1) + '">Original wins · ' + signed(n1) + '</span><span class="seg ' + k(n2) + '">Hedge wins · ' + signed(n2) + '</span>';
   }
-  function fmtSigned(n) {
-    return (n >= 0 ? '+' : '-') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function breakdown(S, a, b, H) {
+    const n1 = S * (a - 1) - H, n2 = H * (b - 1) - S;
+    $('ob1Pay').textContent = signed(S * (a - 1)); $('ob1Loss').textContent = signed(-H);
+    $('ob2Pay').textContent = signed(H * (b - 1)); $('ob2Loss').textContent = signed(-S);
+    $('ob1Net').textContent = signed(n1); $('ob1Net').className = 'oc-val ' + (n1 >= -0.005 ? 'pos' : 'neg');
+    $('ob2Net').textContent = signed(n2); $('ob2Net').className = 'oc-val ' + (n2 >= -0.005 ? 'pos' : 'neg');
+    return [n1, n2];
   }
-  function setOut(el, text, cls) {
-    el.textContent = text;
-    el.className = 'out-value' + (cls ? ' ' + cls : '');
-  }
-  function setStatus(text, type) {
-    statusEl.textContent = text;
-    statusEl.className = 'status-banner ' + type;
-  }
-  function clearAll() {
-    [hedgeStakeEl, lockedProfitEl, roiEl].forEach(el => setOut(el, '—', 'empty'));
-    [ob1Pay, ob1Loss, ob1Net, ob2Pay, ob2Loss, ob2Net].forEach(el => {
-      el.textContent = '—';
-    });
-    ob1Net.className = 'oc-val'; ob2Net.className = 'oc-val';
+  function blank(msg, type) {
+    ['ob1Pay', 'ob1Loss', 'ob1Net', 'ob2Pay', 'ob2Loss', 'ob2Net'].forEach(id => { $(id).textContent = '—'; });
+    ['needPrice', 'needCents', 'needStake'].forEach(id => setOut(id, '—', 'empty'));
+    [fStake, fOrig, fHedge].forEach(el => { if (el !== editing) el.value = ''; });
+    strip(null);
+    setStatus(msg, type || 'neutral');
   }
 
   function calc() {
-    const stake = parseMoney(stakeEl.value);
-    const decOrig = parseOddsToDecimal(origOddsEl.value);
-    const decHedge = parseOddsToDecimal(hedgeOddsEl.value);
+    const S = parseSigned(stakeEl.value), a = parseOddsToDecimal(origOddsEl.value);
+    stakeEl.classList.toggle('invalid', !(S > 0) && stakeEl.value.trim() !== '');
+    origOddsEl.classList.toggle('invalid', a === null && origOddsEl.value.trim() !== '');
+    [fStake, fOrig, fHedge, needAmtEl].forEach(el => el.classList.remove('invalid'));
+    if (!(S > 0) || a === null) return blank('Enter your original stake and price.');
+    const win = S * (a - 1);   // what the original bet wins on its own
 
-    stakeEl.classList.toggle('invalid', (stake === null || stake <= 0) && stakeEl.value.trim() !== '');
-    origOddsEl.classList.toggle('invalid', decOrig === null && origOddsEl.value.trim() !== '');
-    hedgeOddsEl.classList.toggle('invalid', decHedge === null && hedgeOddsEl.value.trim() !== '');
-
-    if (stake === null || stake <= 0 || decOrig === null || decHedge === null) {
-      clearAll();
-      setStatus('Enter your original bet and the hedge odds.', 'neutral');
+    if (q === 'need') {
+      // Lock the same profit T on both sides:  H = win − T,  b = 1 + (T + S) / H
+      const T = parseSigned(needAmtEl.value);
+      if (T === null) return blank('Enter the profit you want to lock in, like 125.');
+      if (T >= win - 0.005) { needAmtEl.classList.add('invalid'); return blank('No price gets you there. The original bet wins ' + money(win) + ' at most, and any hedge takes some of that.', 'negative'); }
+      if (T <= -S + 0.005) { needAmtEl.classList.add('invalid'); return blank('No hedge needed. With no hedge the most you can lose is your ' + money(S) + ' stake.', 'negative'); }
+      const H = win - T, b = 1 + (T + S) / H, amer = decToAmerican(b);
+      setOut('needPrice', amer, 'hedge');
+      setOut('needCents', (100 / b).toFixed(1) + '¢', '');
+      setOut('needStake', money(H), '');
+      const n = breakdown(S, a, b, H);
+      strip('Hold out for ' + amer, n[0], n[1], 'Hedge stake', money(H));
+      setStatus('At ' + amer + ' or better, a ' + money(H) + ' hedge leaves you ' + signed(T) + ' whichever side wins. A better price than that leaves you more.', T >= 0 ? 'positive' : 'neutral');
       return;
     }
 
-    const origProfit = stake * (decOrig - 1);   // profit if original wins
-    const origReturn = stake * decOrig;         // total return if original wins
+    const b = parseOddsToDecimal(hedgeOddsEl.value);
+    hedgeOddsEl.classList.toggle('invalid', b === null && hedgeOddsEl.value.trim() !== '');
+    if (b === null) return blank('Enter the hedge price on the other side.');
+    const full = S * a / b;            // equal-profit hedge
+    const back = S / (b - 1);          // hedge that wins back the original stake
 
-    // ─── hedge stake by strategy ───
-    let hedgeStake;
-    if (mode === 'equal') {
-      hedgeStake = origReturn / decHedge;
-    } else if (mode === 'stake') {
-      hedgeStake = stake / (decHedge - 1);
-    } else {
-      hedgeStake = parseMoney(customStakeEl.value);
-      customStakeEl.classList.toggle('invalid', hedgeStake === null && customStakeEl.value.trim() !== '');
-      if (hedgeStake === null) {
-        clearAll();
-        setStatus('Enter a valid custom hedge amount.', 'neutral');
-        return;
-      }
+    // Where the hedge stake comes from: a linked box being typed in, or the slider.
+    let H;
+    if (editing === fStake) H = parseSigned(fStake.value);
+    else if (editing === fOrig) { const t = parseSigned(fOrig.value); H = t === null ? null : win - t; }
+    else if (editing === fHedge) { const t = parseSigned(fHedge.value); H = t === null ? null : (t + S) / (b - 1); }
+    else H = full * pct / 100;
+    if (editing && (H === null || H < -0.005)) {
+      editing.classList.add('invalid');
+      const why = H === null ? 'Enter a dollar amount.'
+        : editing === fOrig ? 'No hedge gets you there. The original bet wins ' + money(win) + ' at most.'
+        : editing === fHedge ? 'No hedge needed. With no hedge you lose ' + money(S) + ' if the other side wins.'
+        : 'A hedge stake cannot be below zero.';
+      strip(null); setStatus(why, 'negative');
+      return;
     }
+    H = Math.max(0, H);
+    if (editing) pct = full > 0 ? H / full * 100 : 0;
 
-    const hedgeProfit = hedgeStake * (decHedge - 1);
-    const out1 = origProfit - hedgeStake;   // original wins: win original profit, lose hedge stake
-    const out2 = hedgeProfit - stake;       // hedge wins: win hedge profit, lose original stake
-    const total = stake + hedgeStake;
-    const floor = Math.min(out1, out2);
-    const ceil = Math.max(out1, out2);
+    pctEl.value = Math.min(100, Math.round(pct));
+    pctEl.style.setProperty('--p', Math.min(100, pct) + '%');
+    $('pctOut').textContent = pct > 100.5 ? Math.round(pct) + '% of a full hedge' : Math.round(pct) + '% hedged';
+    const mark = $('markStake'), backPct = back / full * 100;
+    mark.hidden = !(backPct > 3 && backPct < 97);
+    mark.style.left = backPct + '%';
 
-    hedgeStakeLabelEl.textContent = HEDGE_LABEL[mode];
-    setOut(hedgeStakeEl, fmtDollar(hedgeStake), 'hedge');
+    const n = breakdown(S, a, b, H), n1 = n[0], n2 = n[1];
+    if (editing !== fStake) fStake.value = H.toFixed(2);
+    if (editing !== fOrig) fOrig.value = plain(n1);
+    if (editing !== fHedge) fHedge.value = plain(n2);
 
-    // ─── headline profit + status ───
-    if (mode === 'equal') {
-      profitLabelEl.textContent = 'Locked-In Profit';
-      profitSubEl.textContent = 'guaranteed either way';
-      setOut(lockedProfitEl, fmtSigned(out1), out1 >= 0 ? 'profit' : 'neg');
-      const roiPct = (out1 / total) * 100;
-      setOut(roiEl, (roiPct >= 0 ? '+' : '') + roiPct.toFixed(2) + '%', roiPct >= 0 ? 'pos' : 'neg');
-      if (out1 > 0.005) setStatus('Locked in ' + fmtSigned(out1) + ' profit. Same result either way.', 'positive');
-      else if (out1 >= -0.005) setStatus('Break-even hedge. No profit, no loss whichever side wins.', 'neutral');
-      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(out1)) + '. The hedge odds are too short to lock a profit.', 'negative');
-    } else {
-      profitLabelEl.textContent = 'Worst-Case Profit';
-      profitSubEl.textContent = 'your floor, best case is ' + fmtSigned(ceil);
-      setOut(lockedProfitEl, fmtSigned(floor), floor >= 0 ? 'profit' : 'neg');
-      const roiPct = (floor / total) * 100;
-      setOut(roiEl, (roiPct >= 0 ? '+' : '') + roiPct.toFixed(2) + '%', roiPct >= 0 ? 'pos' : 'neg');
-      if (floor > 0.005) setStatus('Guaranteed profit: at least ' + fmtSigned(floor) + ', up to ' + fmtSigned(ceil) + '.', 'positive');
-      else if (Math.abs(floor) <= 0.005) setStatus('Break-even floor. You risk nothing, with upside of ' + fmtSigned(ceil) + '.', 'neutral');
-      else if (ceil > 0) setStatus('Mixed outcome: could win ' + fmtSigned(ceil) + ' or lose ' + fmtDollar(Math.abs(floor)) + '.', 'neutral');
-      else setStatus('Guaranteed loss of ' + fmtDollar(Math.abs(floor)) + '. This hedge locks in a loss.', 'negative');
-    }
-
-    // ─── outcome breakdown ───
-    ob1Pay.textContent = fmtSigned(origProfit);
-    ob1Loss.textContent = fmtSigned(-hedgeStake);
-    ob1Net.textContent = fmtSigned(out1);
-    ob1Net.className = 'oc-val ' + (out1 >= 0 ? 'pos' : 'neg');
-
-    ob2Pay.textContent = fmtSigned(hedgeProfit);
-    ob2Loss.textContent = fmtSigned(-stake);
-    ob2Net.textContent = fmtSigned(out2);
-    ob2Net.className = 'oc-val ' + (out2 >= 0 ? 'pos' : 'neg');
+    strip(H < 0.005 ? 'No hedge' : 'Stake ' + money(H), n1, n2, 'Hedged', Math.round(pct) + '%');
+    const lo = Math.min(n1, n2), hi = Math.max(n1, n2), better = n1 >= n2 ? 'your original' : 'the hedge';
+    if (H < 0.005) setStatus('No hedge. You win ' + money(win) + ' or lose your ' + money(S) + ' stake.', 'neutral');
+    else if (Math.abs(n1 - n2) < 0.01) setStatus(n1 >= 0 ? 'Fully hedged. You make ' + signed(n1) + ' whichever side wins.' : 'Fully hedged, at a loss of ' + money(n1) + ' whichever side wins. The hedge price is too short to lock a profit.', n1 > 0.005 ? 'positive' : n1 < -0.005 ? 'negative' : 'neutral');
+    else if (Math.abs(lo) < 0.005) setStatus('You break even at worst, and make ' + signed(hi) + ' if ' + better + ' wins.', 'positive');
+    else if (lo >= -0.005) setStatus((pct > 100.5 ? 'More than a full hedge. ' : '') + 'You make at least ' + signed(lo) + ', and ' + signed(hi) + ' if ' + better + ' wins.', 'positive');
+    else setStatus((pct > 100.5 ? 'More than a full hedge. ' : '') + 'You make ' + signed(hi) + ' if ' + better + ' wins, and lose ' + money(lo) + ' if it does not.', 'neutral');
   }
 
-  // ─── Mode toggle ───
-  document.getElementById('modeGroup').addEventListener('click', e => {
-    const btn = e.target.closest('.pill');
-    if (!btn) return;
-    document.querySelectorAll('#modeGroup .pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    mode = btn.dataset.mode;
-    modeNoteEl.innerHTML = MODE_NOTE[mode];
-    customRowEl.style.display = mode === 'custom' ? 'block' : 'none';
+  // Slider and its shortcut marks
+  pctEl.addEventListener('input', () => { editing = null; pct = Number(pctEl.value); calc(); });
+  document.querySelector('.hslider-marks').addEventListener('click', e => {
+    const m = e.target.closest('.hmark'); if (!m) return;
+    editing = null;
+    if (m.dataset.set === 'stake') {
+      const S = parseSigned(stakeEl.value), a = parseOddsToDecimal(origOddsEl.value), b = parseOddsToDecimal(hedgeOddsEl.value);
+      if (S > 0 && a && b) pct = (S / (b - 1)) / (S * a / b) * 100;
+    } else pct = Number(m.dataset.set);
+    calc();
+  });
+  // Linked boxes: type in any one, the other two and the slider follow
+  [fStake, fOrig, fHedge].forEach(el => {
+    el.addEventListener('input', () => { editing = el; calc(); });
+    el.addEventListener('focus', () => el.select());
+    el.addEventListener('blur', () => { if (editing === el) { editing = null; if (!el.classList.contains('invalid')) calc(); } });
+  });
+  [stakeEl, origOddsEl, hedgeOddsEl, needAmtEl].forEach(el => {
+    el.addEventListener('input', () => { editing = null; calc(); });
+    el.addEventListener('focus', () => el.select());
+  });
+  $('qGroup').addEventListener('click', e => {
+    const btn = e.target.closest('.pill'); if (!btn) return;
+    q = btn.dataset.q; editing = null;
+    document.querySelectorAll('#qGroup .pill').forEach(p => p.classList.toggle('active', p === btn));
+    $('hedgeOddsCell').style.display = q === 'need' ? 'none' : '';
+    $('needCell').style.display = q === 'need' ? '' : 'none';
+    $('priceSection').style.display = q === 'need' ? 'none' : '';
+    $('needSection').style.display = q === 'need' ? '' : 'none';
+    $('modeNote').innerHTML = NOTE[q];
     calc();
   });
 
-  [stakeEl, origOddsEl, hedgeOddsEl, customStakeEl].forEach(el => {
-    el.addEventListener('input', calc);
-    el.addEventListener('focus', () => el.select());
-  });
-
+  $('modeNote').innerHTML = NOTE[q];
   calc();
 </script>
 

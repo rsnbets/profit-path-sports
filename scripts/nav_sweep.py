@@ -23,10 +23,11 @@ CALCS = [
     ("/parlay-calculator.html", "Parlay"),
     ("/round-robin-calculator.html", "Round Robin"),
     ("/bonus-converter.html", "Bonus Bet Converter"),
-    ("/percent-odds-calculator.html", "Percent Odds"),
 ]
 # Not finished. Shown in the menu as plain text with no link (Rob, 2026-11-28).
 # The pages stay reachable by URL. To relaunch one, move its line back into CALCS.
+# Percent Odds is unlisted (2026-12-01): the Odds Converter takes percent and cents now.
+# Its page comes back under a new name later. Do not add it to SOON.
 SOON = [
     ("/bet-tracker.html", "Bet Tracker"),
     ("/dfs-slip-checker.html", "DFS Slip Checker"),

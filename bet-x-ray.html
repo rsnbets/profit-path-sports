@@ -968,6 +968,8 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -1043,7 +1045,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -1090,6 +1092,24 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Get a read on one bet</b>
+        <p>Type the sharp market and your book's price. See the fair price, your edge and a stake on one screen.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Skip three calculators</b>
+        <p>It runs the devig, the EV math and the Kelly sizing in one pass.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Stress test the edge</b>
+        <p>See what happens to the bet if your fair price is off by a few points.</p>
+      </div>
+    </div>
+
     <div class="example-bar" id="exampleBar">
       <span><b>Example loaded.</b> A sharp book has this market at +105 / −125. Your book offers +122 on the first side. Change any number to run your own bet.</span>
       <button type="button" id="exampleClear">Clear it</button>
@@ -1103,6 +1123,10 @@
         <div><b id="xsStake">—</b><i>Stake</i></div>
       </div>
       <span class="xs-more">Full breakdown ↓</span>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
+      </div>
     </a>
 
     <!-- STEP 01 + 02 — Combined setup row -->
@@ -1152,11 +1176,11 @@
         <div id="marketInputs" class="inputs-row cols-2">
           <div class="input-cell">
             <label>Sharp side A odds</label>
-            <input type="text" inputmode="numeric" id="sharpA" placeholder="−110" value="+105">
+            <input type="text" inputmode="text" id="sharpA" placeholder="−110" value="+105">
           </div>
           <div class="input-cell">
             <label>Sharp side B odds</label>
-            <input type="text" inputmode="numeric" id="sharpB" placeholder="−110" value="-125">
+            <input type="text" inputmode="text" id="sharpB" placeholder="−110" value="-125">
           </div>
         </div>
 
@@ -1178,9 +1202,10 @@
         <div class="inputs-row inputs-book">
           <div class="input-cell">
             <label>Your book's price</label>
-            <input type="text" inputmode="numeric" id="bookPrice" placeholder="+105" value="+122">
+            <input type="text" inputmode="text" id="bookPrice" placeholder="+105" value="+122">
           </div>
         </div>
+        <div class="input-hint">Prices accept American odds (+122, −125) or an exchange price in cents (45 or 45¢). Exchange fees are not included.</div>
       </div>
 
       <!-- Outputs · Fair Price -->
@@ -1373,7 +1398,7 @@
         <p style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:14px; font-weight:300;">Enter the price you expect this market to close at. Beating the close is the strongest sign of a sustainable edge.</p>
         <div class="input-cell">
           <label>Expected closing line (your side)</label>
-          <input type="text" inputmode="numeric" id="closePrice" placeholder="−115">
+          <input type="text" inputmode="text" id="closePrice" placeholder="−115">
         </div>
         <div class="outputs-grid cols-2" style="margin-top:8px;">
           <div class="out-box">
@@ -1541,6 +1566,14 @@
   }
   function parseAmerican(s) {
     if (s === null || s === undefined) return null;
+    // Exchange prices: 45, 45¢, 45c, 45% or a $0.45 share. Returned as the matching American price,
+    // so everything downstream keeps working on one format.
+    const cm = String(s).trim().replace(/^\$/, '').match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)?$/i);
+    if (cm && (cm[2] || parseFloat(cm[1]) < 100)) {
+      const v = parseFloat(cm[1]), pr = (!cm[2] && v < 1) ? v : v / 100;
+      if (!(pr > 0 && pr < 1)) return null;
+      return pr >= 0.5 ? -(pr / (1 - pr)) * 100 : ((1 - pr) / pr) * 100;
+    }
     const cleaned = String(s).replace(/[−–—]/g, '-').replace(/\s/g, '').replace(/[^\d.\-+]/g, '');
     if (cleaned === '' || cleaned === '-' || cleaned === '+') return null;
     const n = parseFloat(cleaned);
@@ -2006,6 +2039,18 @@
       document.getElementById('xsFair').textContent = waiting ? '\u2014' : txt(sideA ? 'fairAmerA' : 'fairAmerB');
       document.getElementById('xsEdge').textContent = waiting ? '\u2014' : txt('evPct');
       document.getElementById('xsStake').textContent = waiting ? '\u2014' : txt('recStake');
+      const g = document.getElementById('xsGauge');
+      const ev = parseFloat(txt('evPct').replace('\u2212', '-').replace('%', ''));
+      if (waiting || !isFinite(ev)) { g.hidden = true; }
+      else {
+        g.hidden = false;
+        const pos = 50 + Math.max(-8, Math.min(8, ev)) / 8 * 50;
+        const fill = document.getElementById('xsGaugeFill');
+        fill.style.left = Math.min(50, pos) + '%';
+        fill.style.width = Math.abs(pos - 50) + '%';
+        document.getElementById('xsGaugeDot').style.left = pos + '%';
+        g.classList.toggle('neg', ev < 0);
+      }
     }
     const mo = new MutationObserver(sync);
     [banner, document.getElementById('recStake'), document.getElementById('evPct'), document.getElementById('fairAmerA'), document.getElementById('fairAmerB')].forEach(function (el) {

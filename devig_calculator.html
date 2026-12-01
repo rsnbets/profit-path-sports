@@ -757,6 +757,24 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -832,7 +850,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -873,6 +891,37 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Find the fair price</b>
+        <p>A market at −175 / +135 has the book's cut built in. Take it out and the fair price is −156 / +156.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See what the book charges</b>
+        <p>That same market holds 5.83%. A lower hold means a cheaper market to bet into.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Devig an exchange market</b>
+        <p>Type both sides in cents. Prices of 54¢ and 48¢ come out to a fair 53% and 47%.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="devigSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">Fair price</span><span class="xs-title" id="xsTitle">Enter both sides to get the fair price.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsP1">—</b><i>Side 1 chance</i></div>
+        <div><b id="xsP2">—</b><i>Side 2 chance</i></div>
+        <div><b id="xsHold">—</b><i>Book's hold</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
+        <div class="gauge-scale"><span id="xsSplitL">Side 1</span><span id="xsSplitR">Side 2</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
 
       <div class="sub-toolbar">
@@ -898,15 +947,15 @@
       <div class="devig-inputs">
         <div class="input-cell">
           <label for="side1">Side 1 odds <span class="fmt-chip" id="fmt1">—</span></label>
-          <input type="text" id="side1" inputmode="text" spellcheck="false" autocomplete="off" placeholder="-175">
+          <input type="text" id="side1" inputmode="text" spellcheck="false" autocomplete="off" placeholder="-175" value="-175">
         </div>
         <div class="input-cell">
           <label for="side2">Side 2 odds <span class="fmt-chip" id="fmt2">—</span></label>
-          <input type="text" id="side2" inputmode="text" spellcheck="false" autocomplete="off" placeholder="+135">
+          <input type="text" id="side2" inputmode="text" spellcheck="false" autocomplete="off" placeholder="+135" value="+135">
         </div>
       </div>
       <div class="input-hint">
-        American (−175), decimal (1.57), or implied % (63.64%). The format is auto-detected.
+        American (−175), decimal (1.57), percent (63.64%) or cents (64 or 0.64). The format is detected for you.
       </div>
 
       <div class="output-section">
@@ -1028,6 +1077,17 @@
     const s = str.trim().replace(/[−–—]/g, '-');
     if (!s) return { prob: null, format: null, valid: false, empty: true };
 
+    // Cents: "64", "64¢", "64c" or a $0.64 share price
+    const cm = s.replace(/^\$/, '').match(/^(\d*\.?\d+)\s*(¢|c|cents?)?$/i);
+    if (cm && (cm[2] || parseFloat(cm[1]) < 100)) {
+      const v = parseFloat(cm[1]);
+      const cents = (!cm[2] && v < 1) ? v * 100 : v;
+      // A bare decimal above 1 with no unit (1.57) is decimal odds, so leave it for the branch below.
+      if (cm[2] || v < 1 || /^\d+$/.test(cm[1])) {
+        if (!isFinite(cents) || cents <= 0 || cents >= 100) return { prob: null, format: 'Cents', valid: false };
+        return { prob: cents / 100, format: 'Cents', valid: true };
+      }
+    }
     // Probability: "63.64%"
     if (s.endsWith('%')) {
       const p = parseFloat(s.slice(0, -1));
@@ -1140,6 +1200,29 @@
   });
 
   calculate();
+
+  // Summary strip mirrors the result tiles, so it can never disagree with them.
+  (function () {
+    function t(el) { return el.textContent.trim(); }
+    function sync() {
+      const strip = document.getElementById('devigSummary'), g = document.getElementById('xsGauge');
+      const waiting = out1Odds.classList.contains('empty');
+      strip.className = 'xs ' + (waiting ? 'thin' : 'fair');
+      document.getElementById('xsTitle').textContent = waiting ? 'Enter both sides to get the fair price.' : t(out1Odds) + ' / ' + t(out2Odds);
+      document.getElementById('xsP1').textContent = waiting ? '\u2014' : t(out1Pct);
+      document.getElementById('xsP2').textContent = waiting ? '\u2014' : t(out2Pct);
+      document.getElementById('xsHold').textContent = waiting ? '\u2014' : t(holdEl);
+      g.hidden = waiting;
+      if (!waiting) {
+        document.getElementById('xsSplitA').style.width = parseFloat(t(out1Pct)) + '%';
+        document.getElementById('xsSplitL').textContent = 'Side 1 \u00b7 ' + t(out1Pct);
+        document.getElementById('xsSplitR').textContent = 'Side 2 \u00b7 ' + t(out2Pct);
+      }
+    }
+    const mo = new MutationObserver(sync);
+    [out1Odds, out1Pct, out2Pct, holdEl].forEach(el => mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true }));
+    sync();
+  })();
 </script>
 
 <script>

@@ -639,6 +639,25 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+  .input-hint[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -714,7 +733,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -763,6 +782,37 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Size a bet to your bankroll</b>
+        <p>A 3% edge at +150 on a $1,000 bankroll works out to a $10 stake at half Kelly.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Stop over-betting a good edge</b>
+        <p>Stake too much and one bad run can wipe out a real edge. Kelly sets the ceiling.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Size an exchange bet</b>
+        <p>Type the price in cents. A 40¢ price with a 45% chance to win sizes at $41.67 on $1,000 at half Kelly.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="kellySummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The stake</span><span class="xs-title" id="xsTitle">Enter your edge and odds to size the bet.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsEdge">—</b><i>Your edge</i></div>
+        <div><b id="xsPct">—</b><i>Of bankroll</i></div>
+        <div><b id="xsFull">—</b><i>Full Kelly</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
       <div class="step-head">
         <span class="step-num">Kelly Sizing</span>
@@ -776,6 +826,11 @@
           <button class="pill active" data-mode="ev">Edge (EV %)</button>
           <button class="pill" data-mode="prob">Win probability</button>
         </div>
+        <span class="sub-label" style="margin-left:14px;">Enter price as</span>
+        <div class="pill-group" id="fmtGroup">
+          <button type="button" class="pill active" data-fmt="odds">Odds</button>
+          <button type="button" class="pill" data-fmt="pct">Percent or cents</button>
+        </div>
       </div>
 
       <div class="inputs-grid">
@@ -784,7 +839,7 @@
           <input type="text" id="bankroll" inputmode="decimal" spellcheck="false" autocomplete="off" value="1000">
         </div>
         <div class="input-cell">
-          <label for="odds">Odds</label>
+          <label for="odds">Your price</label>
           <input type="text" id="odds" inputmode="text" spellcheck="false" autocomplete="off" value="+150">
         </div>
         <div class="input-cell">
@@ -794,6 +849,10 @@
       </div>
       <div class="input-hint" id="inputHint">
         Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>+150</b> means risk $100 to win $150; a minus number means risk that much to win $100.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (+150) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>2.50</b> means a $1 bet pays back $2.50, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (2.50). Edge is the EV% from the <a href="/ev-calculator.html">EV Calculator</a>.
+      </div>
+
+      <div class="input-hint" id="hintPct" hidden>
+        Your price is read as a percent or a price in cents. <b>40</b>, <b>40%</b>, <b>40¢</b> and <b>0.40</b> all mean a 40% chance. Fees are not included, so add them to your price first. American odds still work here if you type the sign (+150 or −110).
       </div>
 
       <div class="output-section">
@@ -916,10 +975,19 @@
   };
 
   // ─── Parsers ───
+  let priceFmt = 'odds';
+  function pctToDecimal(n) {
+    if (!isFinite(n) || n <= 0) return null;
+    const p = n < 1 ? n : n / 100;      // 0.52 is a $0.52 share, 52 is 52 cents
+    return (p > 0 && p < 1) ? 1 / p : null;
+  }
   function parseOddsToDecimal(str) {
     if (!str) return null;
-    const s = str.trim().replace(/[−–—]/g, '-');
+    const s = str.trim().replace(/[−–—]/g, '-').replace(/^\$/, '');
     if (!s) return null;
+    const suf = s.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)$/i);
+    if (suf) return pctToDecimal(parseFloat(suf[1]));
+    if (priceFmt === 'pct' && /^\d*\.?\d+$/.test(s)) return parseFloat(s) < 100 ? pctToDecimal(parseFloat(s)) : null;
     if (s.includes('.')) {
       const d = parseFloat(s);
       return (isFinite(d) && d > 1) ? d : null;
@@ -929,6 +997,12 @@
     const n = parseInt(clean, 10);
     if (!isFinite(n) || Math.abs(n) < 100) return null;
     return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
+  }
+  function decToAmerican(d) {
+    return d >= 2 ? '+' + Math.round((d - 1) * 100) : '-' + Math.round(100 / (d - 1));
+  }
+  function decToPct(d) {
+    return String(parseFloat((100 / d).toFixed(2)));
   }
   function parseNum(str) {
     const n = parseFloat(String(str).replace(/[$,%\s]/g, ''));
@@ -1033,6 +1107,18 @@
     calc();
   });
 
+  // ─── Price format toggle ───
+  document.getElementById('fmtGroup').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn || btn.dataset.fmt === priceFmt) return;
+    const dec = parseOddsToDecimal(oddsEl.value);   // convert what is typed so the bet stays the same
+    priceFmt = btn.dataset.fmt;
+    document.querySelectorAll('#fmtGroup .pill').forEach(p => p.classList.toggle('active', p === btn));
+    if (dec !== null) oddsEl.value = priceFmt === 'pct' ? decToPct(dec) : decToAmerican(dec);
+    document.getElementById('hintPct').hidden = priceFmt !== 'pct';
+    calc();
+  });
+
   // ─── Fraction toggle ───
   document.getElementById('fracGroup').addEventListener('click', e => {
     const btn = e.target.closest('.pill');
@@ -1105,6 +1191,38 @@
     g.addEventListener('mouseenter', place);
     g.addEventListener('focus', place);
   });
+})();
+</script>
+<script>
+// Summary strip mirrors the result tiles, so it can never disagree with them.
+(function () {
+  function txt(id) { return document.getElementById(id).textContent.trim(); }
+  function sync() {
+    var strip = document.getElementById('kellySummary'), g = document.getElementById('xsGauge');
+    var edgeT = txt('edgeOut'), stakeT = txt('betSize');
+    var ev = parseFloat(edgeT.replace('\u2212', '-').replace(/[+%]/g, ''));
+    var waiting = !isFinite(ev) || stakeT === '\u2014';
+    var stakeNum = parseFloat(stakeT.replace(/[$,]/g, ''));
+    var cls = waiting ? 'thin' : (ev > 0 && stakeNum > 0 ? 'solid' : 'bad');
+    strip.className = 'xs ' + cls;
+    document.getElementById('xsTitle').textContent = waiting ? 'Enter your edge and odds to size the bet.' : (cls === 'solid' ? stakeT + ' stake' : 'No edge, no stake');
+    document.getElementById('xsEdge').textContent = waiting ? '\u2014' : edgeT;
+    document.getElementById('xsPct').textContent = waiting ? '\u2014' : txt('betPct');
+    document.getElementById('xsFull').textContent = waiting ? '\u2014' : txt('fullKellyOut');
+    if (waiting) { g.hidden = true; return; }
+    g.hidden = false;
+    var pos = 50 + Math.max(-8, Math.min(8, ev)) / 8 * 50;
+    var fill = document.getElementById('xsGaugeFill');
+    fill.style.left = Math.min(50, pos) + '%';
+    fill.style.width = Math.abs(pos - 50) + '%';
+    document.getElementById('xsGaugeDot').style.left = pos + '%';
+    g.classList.toggle('neg', ev < 0);
+  }
+  var mo = new MutationObserver(sync);
+  ['edgeOut', 'betSize', 'betPct', 'fullKellyOut'].forEach(function (id) {
+    mo.observe(document.getElementById(id), { attributes: true, childList: true, characterData: true, subtree: true });
+  });
+  sync();
 })();
 </script>
 </body>

@@ -145,8 +145,26 @@
   .sh-tagline strong { color:#F0EEE8; font-weight:600; }
   @media (max-width:640px){ .sh { padding-top:60px; } }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
-<body>
+<body class="bonus-page">
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
 <button class="pps-sidebar-toggle" aria-label="Toggle navigation" id="ppsSidebarToggle">
@@ -219,7 +237,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -251,34 +269,71 @@
     <a class="sh-help" href="#how-to-use">How to use ↓</a>
   </div>
   <div class="sh-title-row"><h1 class="sh-h1">Bonus Bet Converter</h1></div>
-  <p class="sh-tagline">A clean welcome-offer conversion lands 70-80% of face value as withdrawable cash. <strong>Most users land 0-40%.</strong> Type your bonus amount, qualifier odds, and hedge price. Get the exact hedge stake that converts bonus credit to real, guaranteed cash.</p>
+  <p class="sh-tagline">Turn a bonus bet into the most cash the odds allow.</p>
 </div>
+
+  <div class="before-note">
+    <span class="before-k">Before you bet</span>
+    <p><strong>Run this before you place either bet.</strong> The hedge stake depends on both prices. Once the bonus bet is placed its price is fixed, and if the other side has moved by then, the cash you end up with moves too.</p>
+  </div>
+
+  <div class="uses">
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>Turn a bonus into cash</b>
+      <p>A $100 bonus bet at +400, hedged at −450 on the other side, turns into $72.73 whichever side wins.</p>
+    </div>
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>See why long odds convert better</b>
+      <p>Put the same $100 bonus on +100, hedge at −120, and it turns into $45.45.</p>
+    </div>
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>Get the hedge stake</b>
+      <p>Exact to the cent, plus a whole-dollar version that is quicker to place.</p>
+    </div>
+  </div>
+
+  <div class="xs thin" id="bonusSummary" aria-live="polite">
+    <div class="xs-main"><span class="xs-eyebrow">This bonus turns into</span><span class="xs-title" id="xsTitle">Enter the bonus and both prices.</span></div>
+    <div class="xs-stats">
+      <div><b id="xsHedge">—</b><i>Hedge stake</i></div>
+      <div><b id="xsRate">—</b><i>Of face value</i></div>
+      <div><b id="xsPay">—</b><i>Bonus payout</i></div>
+    </div>
+    <div class="xs-gauge" id="xsGauge" hidden>
+      <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid" style="left:70%"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+      <div class="gauge-scale tri"><span>0%</span><span style="margin-left:40%">70%</span><span>100%</span></div>
+    </div>
+  </div>
 
   <div class="status-bar" id="statusBar">Enter your bonus details to calculate conversion rate</div>
 
   <div class="section">
-    <div class="section-label">▸ Input Data</div>
+    <div class="section-label">The bonus</div>
     <div class="inputs-grid">
       <div>
         <div class="input-label">Bonus Amount ($)</div>
-        <input class="odds-input" id="bonusAmt" type="number" value="25" min="0" />
-        <div class="sub">Free bet size</div>
+        <input class="odds-input" id="bonusAmt" type="number" value="100" min="0" />
+        <div class="sub">the size of the bonus bet</div>
       </div>
       <div>
-        <div class="input-label">Bonus Bet Odds</div>
-        <input class="odds-input" id="bonusOdds" type="text" inputmode="text" autocomplete="off" value="-236" />
+        <div class="input-label">Bonus bet price</div>
+        <input class="odds-input" id="bonusOdds" type="text" inputmode="text" autocomplete="off" value="+400" />
         <div class="sub" id="bonusDec">Decimal: <strong>—</strong></div>
       </div>
       <div>
-        <div class="input-label">Hedge Odds</div>
-        <input class="odds-input" id="hedgeOdds" type="text" inputmode="text" autocomplete="off" value="300" />
+        <div class="input-label">Hedge price (other side)</div>
+        <input class="odds-input" id="hedgeOdds" type="text" inputmode="text" autocomplete="off" value="-450" />
         <div class="sub" id="hedgeDec">Decimal: <strong>—</strong></div>
       </div>
     </div>
+    <div class="form-note">Prices accept American odds (+400, −450) or an exchange price in cents (20 or 20¢). Exchange fees are not included.</div>
   </div>
 
   <div class="section">
-    <div class="section-label">▸ Results</div>
+    <div class="section-label">What to stake</div>
     <div class="row-label">Exact Optimal</div>
     <div class="results-grid">
       <div class="rc"><div class="rc-lbl">Bonus Payout</div><div class="rc-val" id="ePayout" style="color:var(--gold)">—</div></div>
@@ -296,17 +351,17 @@
   </div>
 
   <div class="section">
-    <div class="section-label">▸ Outcome Breakdown</div>
+    <div class="section-label">Outcome breakdown</div>
     <div class="row-label" style="margin-top:0;">Exact Optimal</div>
     <div class="outcome-grid">
       <div class="oc">
-        <div class="oc-title">✅ Bonus Bet Wins</div>
+        <div class="oc-title">If the bonus bet wins</div>
         <div class="oc-row"><span>Bonus payout</span><span id="ob1a">—</span></div>
         <div class="oc-row"><span>Hedge loss</span><span id="ob1b">—</span></div>
         <div class="oc-row profit"><span>Net profit</span><span id="ob1c">—</span></div>
       </div>
       <div class="oc">
-        <div class="oc-title">❌ Bonus Bet Loses</div>
+        <div class="oc-title">If the bonus bet loses</div>
         <div class="oc-row"><span>Hedge return</span><span id="ob2a">—</span></div>
         <div class="oc-row"><span>Hedge cost</span><span id="ob2b">—</span></div>
         <div class="oc-row profit"><span>Net profit</span><span id="ob2c">—</span></div>
@@ -315,13 +370,13 @@
     <div class="row-label">Rounded (nearest $1)</div>
     <div class="outcome-grid">
       <div class="oc">
-        <div class="oc-title">✅ Bonus Bet Wins</div>
+        <div class="oc-title">If the bonus bet wins</div>
         <div class="oc-row"><span>Bonus payout</span><span id="rb1a">—</span></div>
         <div class="oc-row"><span>Hedge loss</span><span id="rb1b">—</span></div>
         <div class="oc-row profit"><span>Net profit</span><span id="rb1c">—</span></div>
       </div>
       <div class="oc">
-        <div class="oc-title">❌ Bonus Bet Loses</div>
+        <div class="oc-title">If the bonus bet loses</div>
         <div class="oc-row"><span>Hedge return</span><span id="rb2a">—</span></div>
         <div class="oc-row"><span>Hedge cost</span><span id="rb2b">—</span></div>
         <div class="oc-row profit"><span>Net profit</span><span id="rb2c">—</span></div>
@@ -335,6 +390,7 @@
   <div class="how-to-eyebrow">How to use this</div>
   <h3>Convert bonus bets to cash</h3>
   <ol class="how-to-steps">
+    <li>Do this <strong>before you place either bet</strong>. Have both prices in front of you first.</li>
     <li>Enter your <strong>bonus bet amount</strong> (e.g. $200).</li>
     <li>Enter the <strong>long-odds line</strong> you'll bet the bonus on at Book A, typically <strong>+300 or longer</strong>, since long odds maximize conversion.</li>
     <li>Enter the <strong>hedge line</strong> at Book B: the favorite at the matching odds (e.g. −300 to −400 if the bonus is on +400).</li>
@@ -342,12 +398,17 @@
   </ol>
   <div class="how-to-note">
     <strong>Why this version helps:</strong> We show both the <em>exact</em> hedge stake and a <em>rounded-to-the-nearest-dollar</em> version, since real-world stakes are easier to place. We also show profit on both outcomes side-by-side so you can sanity-check the lock before placing the bets. <br><br>
-    <strong>Pro tip:</strong> hedge on a sharp book or peer-to-peer exchange (ProphetX) for tightest pricing, and to avoid being flagged for matched-betting at recreational books.
+    <strong>Pro tip:</strong> hedge on a sharp book or a betting exchange for the tightest pricing, and to avoid being flagged for matched-betting at recreational books.
   </div>
 </div>
 
 <script>
-  function toDec(o) { o=parseFloat(o); if(isNaN(o)||o===0) return null; return o<0?100/Math.abs(o)+1:o/100+1; }
+  function toDec(o) {
+    // Exchange prices: 20, 20¢, 20c, 20% or a $0.20 share. A signed number, or 100 and up, is American odds.
+    const raw=String(o).trim().replace(/[−–—]/g,'-').replace(/^\$/,'');
+    const cm=raw.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)?$/i);
+    if(cm && (cm[2] || parseFloat(cm[1])<100)) { const v=parseFloat(cm[1]); const p=(!cm[2]&&v<1)?v:v/100; return (p>0&&p<1)?1/p:null; }
+    o=parseFloat(raw); if(isNaN(o)||o===0) return null; return o<0?100/Math.abs(o)+1:o/100+1; }
   function fm(n)  { return '$'+Math.abs(n).toFixed(2); }
   function fmp(n) { return (n>=0?'+$':'-$')+Math.abs(n).toFixed(2); }
   function fpc(n) { return (n*100).toFixed(2)+'%'; }
@@ -368,6 +429,7 @@
       var sb=document.getElementById('statusBar');
       sb.textContent='Enter a bonus amount above zero and American odds for both sides (for example 400 and -400).';
       sb.style.color='var(--muted)'; sb.style.borderColor='var(--border)'; sb.style.background='transparent';
+      window.__bonusSync && window.__bonusSync(null);
       return;
     }
 
@@ -394,8 +456,9 @@
     document.getElementById('rRate').style.color   = rc(rRate);
 
     const bar=document.getElementById('statusBar');
-    const label=eRate>=0.7?'🔥  Excellent (≥70%)':eRate>=0.6?'✅  Good (60-70%)':'⚠️  Low (<60%), not worth converting';
-    bar.textContent=label+'. '+fpc(eRate)+' of '+fm(amt)+' bonus = '+fm(eNet)+' guaranteed';
+    const label=eRate>=0.7?'Strong conversion (70% or more)':eRate>=0.6?'Fair conversion (60 to 70%)':'Low conversion (under 60%)';
+    bar.textContent=label+'. '+fpc(eRate)+' of the '+fm(amt)+' bonus, or '+fm(eNet)+' whichever side wins.';
+    window.__bonusSync && window.__bonusSync(eRate, eNet, hedge, payout);
     bar.style.color=eRate>=0.7?'var(--green)':eRate>=0.6?'var(--gold)':'var(--red)';
     bar.style.background=eRate>=0.7?'#0d2317':eRate>=0.6?'#1f1a0d':'#2d0f0f';
 
@@ -415,6 +478,20 @@
 
   }
 
+  // Summary strip, fed by calc() so it can never disagree with the results.
+  window.__bonusSync=function(rate, net, hedge, payout){
+    const strip=document.getElementById('bonusSummary'), g=document.getElementById('xsGauge'), waiting=rate===null;
+    strip.className='xs '+(waiting?'thin':rate>=0.7?'solid':rate>=0.6?'marginal':'bad');
+    document.getElementById('xsTitle').textContent=waiting?'Enter the bonus and both prices.':fm(net)+' in cash';
+    document.getElementById('xsHedge').textContent=waiting?'\u2014':fm(hedge);
+    document.getElementById('xsRate').textContent=waiting?'\u2014':fpc(rate);
+    document.getElementById('xsPay').textContent=waiting?'\u2014':fm(payout);
+    g.hidden=waiting; if(waiting) return;
+    const pos=Math.max(0,Math.min(100,rate*100));
+    document.getElementById('xsGaugeFill').style.width=pos+'%';
+    document.getElementById('xsGaugeDot').style.left=pos+'%';
+    g.style.setProperty('--g', rate>=0.7?'var(--plus)':rate>=0.6?'#FFC24B':'var(--minus)');
+  };
   ['bonusAmt','bonusOdds','hedgeOdds'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
   calc();
 </script>

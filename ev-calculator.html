@@ -620,6 +620,25 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+  .input-hint[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -695,7 +714,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -744,6 +763,37 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Check a price before you bet</b>
+        <p>Type your price and the fair price. See whether the bet makes or loses money over time.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Price an exchange bet</b>
+        <p>Buying at 48¢ when the fair chance is 52%? That is an edge of 8.33%.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See what an edge is worth</b>
+        <p>A 4% edge on a $100 stake is worth about $4 a bet over the long run.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="evSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The read</span><span class="xs-title" id="xsTitle">Enter two prices to get a read.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsEdge">—</b><i>Your edge</i></div>
+        <div><b id="xsEv">—</b><i>EV on stake</i></div>
+        <div><b id="xsStake">—</b><i>Kelly stake</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
       <div class="step-head">
         <span class="step-num">Expected Value</span>
@@ -751,13 +801,21 @@
         <span class="step-sub">Compare the price you're getting to the fair, no-vig price.</span>
       </div>
 
+      <div class="sub-toolbar">
+        <span class="sub-label">Enter prices as</span>
+        <div class="pill-group" id="fmtGroup">
+          <button type="button" class="pill active" data-fmt="odds">Odds</button>
+          <button type="button" class="pill" data-fmt="pct">Percent or cents</button>
+        </div>
+      </div>
+
       <div class="inputs-grid">
         <div class="input-cell">
-          <label for="yourOdds">Your odds</label>
+          <label for="yourOdds">Your price</label>
           <input type="text" id="yourOdds" inputmode="text" spellcheck="false" autocomplete="off" value="-110">
         </div>
         <div class="input-cell">
-          <label for="fairOdds">Fair / no-vig odds</label>
+          <label for="fairOdds">Fair price</label>
           <input type="text" id="fairOdds" inputmode="text" spellcheck="false" autocomplete="off" value="-120">
         </div>
         <div class="input-cell">
@@ -765,7 +823,10 @@
           <input type="text" id="stake" inputmode="decimal" spellcheck="false" autocomplete="off" value="100">
         </div>
       </div>
-      <div class="input-hint">
+      <div class="input-hint" id="hintPct" hidden>
+        Type a percent or a price in cents. <b>52</b>, <b>52%</b>, <b>52¢</b> and <b>0.52</b> all mean a 52% chance. Fees are not included, so add them to your price first. American odds still work here if you type the sign (+120 or −110).
+      </div>
+      <div class="input-hint" id="hintOdds">
         Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>−110</b> means risk $110 to win $100; a plus number means risk $100 to win that much.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (−110) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>1.91</b> means a $1 bet pays back $1.91, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (1.91). Don't have a fair price? Strip the <a class="gloss" href="/coming-soon.html">vig<span class="gloss-pop"><b>Vig</b> (juice): the sportsbook's built-in cut, baked into every price. The "fair" price is what's left once you take the vig back out.<span class="gloss-link">Lessons are coming soon →</span></span></a> with the <a href="/devig_calculator.html">Devig Calculator</a> first.
       </div>
 
@@ -910,11 +971,22 @@
 
   let kellyFrac = 0.5;
 
-  // ─── Parse American or decimal odds → decimal (>1) or null ───
+  // ─── Parse a price → decimal odds (>1) or null ───
+  // Odds mode: American (−110) or decimal (1.91). Percent mode: a bare number is a percent or cents.
+  // In either mode a %, ¢ or c suffix means percent, and a signed number means American.
+  let priceFmt = 'odds';
+  function pctToDecimal(n) {
+    if (!isFinite(n) || n <= 0) return null;
+    const p = n < 1 ? n : n / 100;      // 0.52 is a $0.52 share, 52 is 52 cents
+    return (p > 0 && p < 1) ? 1 / p : null;
+  }
   function parseOddsToDecimal(str) {
     if (!str) return null;
-    const s = str.trim().replace(/[−–—]/g, '-');
+    const s = str.trim().replace(/[−–—]/g, '-').replace(/^\$/, '');
     if (!s) return null;
+    const suf = s.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)$/i);
+    if (suf) return pctToDecimal(parseFloat(suf[1]));
+    if (priceFmt === 'pct' && /^\d*\.?\d+$/.test(s)) return parseFloat(s) < 100 ? pctToDecimal(parseFloat(s)) : null;
     if (s.includes('.')) {
       const d = parseFloat(s);
       return (isFinite(d) && d > 1) ? d : null;
@@ -924,6 +996,38 @@
     const n = parseInt(clean, 10);
     if (!isFinite(n) || Math.abs(n) < 100) return null;
     return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
+  }
+  function decToAmerican(d) {
+    return d >= 2 ? '+' + Math.round((d - 1) * 100) : '-' + Math.round(100 / (d - 1));
+  }
+  function decToPct(d) {
+    return String(parseFloat((100 / d).toFixed(2)));
+  }
+  // Summary strip: same verdict bands as Bet X-Ray.
+  function updateStrip(ev, evDolText, stakeText) {
+    const strip = document.getElementById('evSummary');
+    const g = document.getElementById('xsGauge');
+    let cls = 'thin', title = 'Enter two prices to get a read.';
+    if (ev !== null) {
+      if (ev < 0) { cls = 'bad'; title = '\u2212EV: pass'; }
+      else if (ev < 0.005) { cls = 'thin'; title = 'Edge too thin'; }
+      else if (ev < 0.02) { cls = 'marginal'; title = 'Marginal +EV'; }
+      else if (ev < 0.05) { cls = 'solid'; title = 'Solid +EV'; }
+      else { cls = 'strong'; title = 'Strong +EV'; }
+    }
+    strip.className = 'xs ' + cls;
+    document.getElementById('xsTitle').textContent = title;
+    document.getElementById('xsEdge').textContent = ev === null ? '\u2014' : (ev >= 0 ? '+' : '') + (ev * 100).toFixed(2) + '%';
+    document.getElementById('xsEv').textContent = evDolText;
+    document.getElementById('xsStake').textContent = stakeText;
+    if (ev === null) { g.hidden = true; return; }
+    g.hidden = false;
+    const pos = 50 + Math.max(-8, Math.min(8, ev * 100)) / 8 * 50;
+    const fill = document.getElementById('xsGaugeFill');
+    fill.style.left = Math.min(50, pos) + '%';
+    fill.style.width = Math.abs(pos - 50) + '%';
+    document.getElementById('xsGaugeDot').style.left = pos + '%';
+    g.classList.toggle('neg', ev < 0);
   }
   function parseMoney(str) {
     const n = parseFloat(String(str).replace(/[$,\s]/g, ''));
@@ -949,6 +1053,7 @@
     if (dy === null || df === null) {
       [trueWinEl, breakEvenEl, evPctEl, evDollarEl, profitWinEl, totalReturnEl,
        recStakeEl, recPctEl, fullKellyRefEl].forEach(el => setVal(el, '—', 'empty'));
+      updateStrip(null, '\u2014', '\u2014');
       return;
     }
 
@@ -990,11 +1095,27 @@
       setVal(recStakeEl, fullKelly <= 0 ? '$0.00' : '—', fullKelly <= 0 ? 'neg' : 'empty');
       setVal(recPctEl, fullKelly <= 0 ? '0.00%' : '—', fullKelly <= 0 ? '' : 'empty');
     }
+    updateStrip(evPerDollar, evDollarEl.textContent, recStakeEl.textContent);
   }
 
   [yourOddsEl, fairOddsEl, stakeEl, bankrollEl].forEach(el => {
     el.addEventListener('input', calc);
     el.addEventListener('focus', () => el.select());
+  });
+
+  document.getElementById('fmtGroup').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn || btn.dataset.fmt === priceFmt) return;
+    // Convert what is typed so the bet stays the same when the format changes.
+    const decs = [yourOddsEl, fairOddsEl].map(el => parseOddsToDecimal(el.value));
+    priceFmt = btn.dataset.fmt;
+    document.querySelectorAll('#fmtGroup .pill').forEach(p => p.classList.toggle('active', p === btn));
+    [yourOddsEl, fairOddsEl].forEach((el, i) => {
+      if (decs[i] !== null) el.value = priceFmt === 'pct' ? decToPct(decs[i]) : decToAmerican(decs[i]);
+    });
+    document.getElementById('hintPct').hidden = priceFmt !== 'pct';
+    document.getElementById('hintOdds').hidden = priceFmt === 'pct';
+    calc();
   });
 
   document.getElementById('kellyGroup').addEventListener('click', e => {

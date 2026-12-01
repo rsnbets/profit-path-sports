@@ -661,6 +661,24 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -736,7 +754,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -785,6 +803,37 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See the whole slip</b>
+        <p>Three legs by 2s is three separate parlays. At $10 each you have $30 at risk, not $10.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Know what a miss costs</b>
+        <p>Go 2 for 3 at −110 and that slip still makes $6.45. Go 1 for 3 and all $30 is gone.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Compare slip sizes</b>
+        <p>Switch between by 2s, by 3s or both, and watch the risk and the payout change.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="rrSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This slip puts</span><span class="xs-title" id="xsTitle">Enter your legs to see the slip.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsCount">—</b><i>Parlays</i></div>
+        <div><b id="xsMax">—</b><i>Max profit</i></div>
+        <div><b id="xsNeed">—</b><i>To profit</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="segs" id="xsSegs"></div>
+        <div class="gauge-scale"><span>0 winners</span><span id="xsSegsR">all win</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
       <div class="step-head">
         <span class="step-num">Round Robin</span>
@@ -813,7 +862,7 @@
           <input type="text" id="stake" inputmode="decimal" spellcheck="false" autocomplete="off" value="10">
         </div>
       </div>
-      <div class="input-hint">Odds accept American (−110, +150) or decimal (1.91). The stake is what you put on <b>each</b> parlay, the way sportsbooks ask for it.</div>
+      <div class="input-hint">Odds accept American (−110, +150) or decimal (1.91). For an exchange price, add the cents sign or type it as dollars: 52¢ or 0.52. The stake is what you put on <b>each</b> parlay, the way sportsbooks ask for it.</div>
 
       <div class="output-section">
         <div class="output-section-head">
@@ -909,8 +958,12 @@
   const addBtn = document.getElementById('addLeg');
 
   function toDecimal(str) {
-    const t = String(str).trim().replace(/[\u2212\u2013\u2014]/g, '-');
+    const t = String(str).trim().replace(/[\u2212\u2013\u2014]/g, '-').replace(/^\$/, '');
     if (!t) return null;
+    // Exchange prices: 52¢, 52c, 52% or a $0.52 share. A bare 52 stays decimal odds, as before.
+    const cm = t.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)$/i);
+    if (cm) { const p = parseFloat(cm[1]) / 100; return (p > 0 && p < 1) ? 1 / p : null; }
+    if (/^0?\.\d+$/.test(t)) { const p = parseFloat(t); return (p > 0 && p < 1) ? 1 / p : null; }
     const n = Number(t.replace(/^\+/, ''));
     if (!isFinite(n)) return null;
     if (/^[+-]/.test(t) || Math.abs(n) >= 100) {
@@ -1008,6 +1061,35 @@
   stakeEl.addEventListener('input', calc);
 
   renderLegs(); renderSizes(); calc();
+
+  // Summary strip mirrors the tiles and the table, so it can never disagree with them.
+  (function () {
+    function t(id) { return document.getElementById(id).textContent.trim(); }
+    function sync() {
+      const strip = document.getElementById('rrSummary'), g = document.getElementById('xsGauge');
+      const rows = Array.prototype.slice.call(bodyEl.querySelectorAll('tr')).reverse();   // 0 winners first
+      const waiting = t('outRisk') === '\u2014' || !rows.length;
+      strip.className = 'xs ' + (waiting ? 'thin' : 'fair');
+      document.getElementById('xsTitle').textContent = waiting ? 'Enter your legs to see the slip.' : t('outRisk') + ' at risk';
+      document.getElementById('xsCount').textContent = waiting ? '\u2014' : t('outCount');
+      document.getElementById('xsMax').textContent = waiting ? '\u2014' : t('outMaxProfit');
+      g.hidden = waiting;
+      if (waiting) { document.getElementById('xsNeed').textContent = '\u2014'; return; }
+      const n = rows.length - 1; let sure = null, h = '';
+      rows.forEach(function (tr, c) {
+        const worst = tr.children[1].className, best = tr.children[2].className;
+        const k = worst === 'pos' ? 'win' : best === 'pos' ? 'mix' : 'lose';
+        if (sure === null && k === 'win') sure = c;
+        h += '<span class="seg ' + k + '" title="' + c + ' of ' + n + '">' + c + '</span>';
+      });
+      document.getElementById('xsSegs').innerHTML = h;
+      document.getElementById('xsNeed').textContent = sure === null ? 'never' : sure + ' of ' + n;
+      document.getElementById('xsSegsR').textContent = n + ' winners';
+    }
+    const mo = new MutationObserver(sync);
+    [bodyEl, document.getElementById('outRisk'), document.getElementById('outMaxProfit')].forEach(el => mo.observe(el, { attributes: true, childList: true, characterData: true, subtree: true }));
+    sync();
+  })();
 </script>
 
 <script>

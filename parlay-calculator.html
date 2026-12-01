@@ -450,8 +450,26 @@
   .sh-tagline strong { color:#F0EEE8; font-weight:600; }
   @media (max-width:640px){ .sh { padding-top:60px; } }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
-<body>
+<body class="strip-page">
 
 
 <!-- ═══ SIDEBAR NAVIGATION ═══ -->
@@ -525,7 +543,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -556,9 +574,42 @@
     <a class="sh-help" href="#how-to-use">How to use ↓</a>
   </div>
   <div class="sh-title-row"><h1 class="sh-h1">Parlay Calculator</h1></div>
-  <p class="sh-tagline">Sportsbooks make most of their per-bet margin on parlays. <strong>This calc shows you why.</strong> Paste 2-10 legs, get combined odds and payout. If you enter no-vig fair odds for each leg, you also get the true EV after compounded vig.</p>
+  <p class="sh-tagline">See what a parlay really pays, and what the book keeps.</p>
 </div>
 
+
+<div class="pl-wrap">
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See what a parlay really pays</b>
+        <p>Two legs at −110 pay +264. With the book's cut taken out, the fair price is +300.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Watch the book's cut stack up</b>
+        <p>The book keeps 8.9% of that two-leg parlay. Every leg you add makes the cut bigger.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Check a profit boost</b>
+        <p>Add the boost and see whether it covers the book's cut or only shrinks it.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="parlaySummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This parlay pays</span><span class="xs-title" id="xsTitle">Enter a price for every leg.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsPay">—</b><i>Payout if it hits</i></div>
+        <div><b id="xsBe">—</b><i>Needs to hit</i></div>
+        <div><b id="xsEv">—</b><i>EV at fair</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>−20%</span><span>0</span><span>+20%</span></div>
+      </div>
+    </div>
+</div>
 
 <div class="form-strip">
   <div class="form-inner">
@@ -566,6 +617,7 @@
     <div class="section-label">Parlay Legs</div>
     <div id="legs-container"></div>
     <button class="add-leg-btn" id="add-leg" onclick="addLeg()">+ Add Leg</button>
+    <div class="form-note">Type American odds (−110) or an exchange price in cents (52 or 52¢). Fair prices are optional. With them you get the true chance and the EV.</div>
 
     <div class="section-label">Stake &amp; Boost</div>
     <div class="stake-row">
@@ -635,12 +687,20 @@
 
 <script>
   let legs = [
-    { odds: '-110', fair: '' },
-    { odds: '-110', fair: '' }
+    { odds: '-110', fair: '+100' },
+    { odds: '-110', fair: '+100' }
   ];
 
   function americanToDecimal(o) {
-    o = Number(o);
+    // Cents first: 52, 52¢, 52c, 52% and a $0.52 share price all mean a 52% chance.
+    const raw = String(o).trim().replace(/[−–—]/g, '-').replace(/^\$/, '');
+    const cm = raw.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)?$/i);
+    if (cm && (cm[2] || parseFloat(cm[1]) < 100)) {
+      const v = parseFloat(cm[1]);
+      const p = (!cm[2] && v < 1) ? v : v / 100;
+      return (p > 0 && p < 1) ? 1 / p : null;
+    }
+    o = Number(raw);
     if (!o || isNaN(o)) return null;
     if (Math.abs(o) < 100) return null;
     return o > 0 ? (o / 100) + 1 : (100 / Math.abs(o)) + 1;
@@ -666,11 +726,11 @@
       row.innerHTML = `
         <div class="leg-num">Leg ${String(i + 1).padStart(2, '0')}</div>
         <div class="leg-field">
-          <label class="form-label">Your Odds (American)</label>
+          <label class="form-label">Your price</label>
           <input type="text" inputmode="text" autocomplete="off" class="form-input" data-i="${i}" data-k="odds" value="${leg.odds}" placeholder="-110" oninput="updateLeg(this)">
         </div>
         <div class="leg-field">
-          <label class="form-label">Fair / No-Vig Odds <span style="text-transform:none;color:var(--dim);">(optional)</span></label>
+          <label class="form-label">Fair price <span>optional</span></label>
           <input type="text" inputmode="text" autocomplete="off" class="form-input" data-i="${i}" data-k="fair" value="${leg.fair}" placeholder="(optional)" oninput="updateLeg(this)">
         </div>
         <button class="leg-remove" onclick="removeLeg(${i})" ${legs.length <= 2 ? 'disabled' : ''} title="Remove leg">✕</button>
@@ -774,6 +834,34 @@
 
   renderLegs();
   calc();
+
+  // Summary strip mirrors the stats row, so it can never disagree with it.
+  (function () {
+    function t(id) { return document.getElementById(id).textContent.trim(); }
+    function sync() {
+      const strip = document.getElementById('parlaySummary'), g = document.getElementById('xsGauge');
+      const waiting = t('s-american') === '\u2014';
+      const evT = t('s-evpct'), ev = parseFloat(evT.replace('\u2212', '-').replace(/[+%]/g, ''));
+      const hasEv = !waiting && isFinite(ev);
+      strip.className = 'xs ' + (waiting ? 'thin' : hasEv ? (ev >= 0 ? 'solid' : 'bad') : 'fair');
+      document.getElementById('xsTitle').textContent = waiting ? 'Enter a price for every leg.' : t('s-american');
+      document.getElementById('xsPay').textContent = waiting ? '\u2014' : t('s-payout');
+      document.getElementById('xsBe').textContent = waiting ? '\u2014' : t('s-implied');
+      document.getElementById('xsEv').textContent = hasEv ? evT : '\u2014';
+      g.hidden = !hasEv;
+      if (hasEv) {
+        const pos = 50 + Math.max(-20, Math.min(20, ev)) / 20 * 50;
+        const fill = document.getElementById('xsGaugeFill');
+        fill.style.left = Math.min(50, pos) + '%';
+        fill.style.width = Math.abs(pos - 50) + '%';
+        document.getElementById('xsGaugeDot').style.left = pos + '%';
+        g.classList.toggle('neg', ev < 0);
+      }
+    }
+    const mo = new MutationObserver(sync);
+    ['s-american', 's-payout', 's-implied', 's-evpct'].forEach(id => mo.observe(document.getElementById(id), { attributes: true, childList: true, characterData: true, subtree: true }));
+    sync();
+  })();
 </script>
 <script>
   /* Sidebar behavior */

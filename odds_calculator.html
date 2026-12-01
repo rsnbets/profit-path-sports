@@ -686,6 +686,24 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -761,7 +779,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -802,6 +820,37 @@
 
   <div class="body">
 
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Find the implied probability</b>
+        <p>Every price has a win rate hidden in it. At −110 you need to win 52.38% of the time just to break even.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Turn exchange prices into odds</b>
+        <p>Betting exchanges quote prices in cents. A price of 40¢ is the same as +150 at a sportsbook.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Compare two prices</b>
+        <p>One book shows −120 and another shows 1.87. Put both in one format to see which pays more.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="oddsSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This price needs</span><span class="xs-title" id="xsTitle">Type odds in any box.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsAm">—</b><i>American</i></div>
+        <div><b id="xsDec">—</b><i>Decimal</i></div>
+        <div><b id="xsWin">—</b><i>To win</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
 
       <div class="convert-grid">
@@ -810,11 +859,11 @@
           <input type="text" id="oddsAmerican" inputmode="text" spellcheck="false" autocomplete="off" value="+100">
         </div>
         <div class="convert-cell">
-          <label for="oddsImplied">Implied % <span>break-even win rate</span></label>
+          <label for="oddsImplied">Percent or cents <span>betting exchanges</span></label>
           <input type="text" id="oddsImplied" inputmode="decimal" spellcheck="false" autocomplete="off" value="50.00%">
         </div>
         <div class="convert-cell">
-          <label for="oddsDecimal">Decimal <span>Europe · exchanges</span></label>
+          <label for="oddsDecimal">Decimal <span>Europe</span></label>
           <input type="text" id="oddsDecimal" inputmode="decimal" spellcheck="false" autocomplete="off" value="2.00">
         </div>
         <div class="convert-cell">
@@ -962,9 +1011,11 @@
     return 1 + a / b;
   }
   function parseImplied(str) {
-    const s = str.trim().replace(/%$/, '').trim();
-    if (!/^\d+(\.\d+)?$/.test(s)) return null;
-    const p = parseFloat(s);
+    // 52, 52%, 52¢, 52c and a $0.52 share price all mean a 52% chance.
+    const s = str.trim().replace(/^\$/, '').replace(/\s*(%|¢|c|cents?)$/i, '').trim();
+    if (!/^\d*\.?\d+$/.test(s)) return null;
+    let p = parseFloat(s);
+    if (p < 1) p = p * 100;
     if (!isFinite(p) || p <= 0 || p >= 100) return null;
     return 100 / p;
   }
@@ -993,7 +1044,23 @@
   function fmtDollar(n) {
     return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
-  function recomputePayout() {
+  function updateStrip() {
+    const strip = document.getElementById('oddsSummary'), g = document.getElementById('xsGauge');
+    const d = currentDecimal, waiting = d === null;
+    strip.className = 'xs ' + (waiting ? 'thin' : 'fair');
+    document.getElementById('xsTitle').textContent = waiting ? 'Type odds in any box.' : (100 / d).toFixed(2) + '% to break even';
+    document.getElementById('xsAm').textContent = waiting ? '\u2014' : fmtAmerican(d);
+    document.getElementById('xsDec').textContent = waiting ? '\u2014' : fmtDecimal(d);
+    document.getElementById('xsWin').textContent = waiting ? '\u2014' : payoutProfitEl.textContent;
+    g.hidden = waiting;
+    if (!waiting) {
+      const pos = 100 / d;
+      document.getElementById('xsGaugeFill').style.width = pos + '%';
+      document.getElementById('xsGaugeDot').style.left = pos + '%';
+    }
+  }
+  function recomputePayout() { computePayout(); updateStrip(); }
+  function computePayout() {
     const stake = parseFloat(stakeEl.value.replace(/[$,\s]/g, ''));
     if (currentDecimal === null || !isFinite(stake) || stake <= 0) {
       payoutProfitEl.textContent = '—';

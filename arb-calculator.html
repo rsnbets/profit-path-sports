@@ -718,6 +718,24 @@
 <link rel="stylesheet" href="/styles/topbar.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pps-gate.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:ital,wdth,wght@1,100..125,700..900&display=swap" rel="stylesheet">
+<style id="xs-strip">
+  .xs { --c: var(--dim); display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:10px 0 6px; padding:16px 18px; border:1px solid var(--border-2); border-left:4px solid var(--c); border-radius:12px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .15s; }
+  .xs:hover { color:var(--text); border-color:var(--c); }
+  .xs.bad { --c: var(--red); } .xs.marginal { --c: var(--yellow); } .xs.solid, .xs.strong { --c: var(--green); }
+  .xs-main { display:flex; flex-direction:column; gap:2px; flex:1 1 180px; min-width:0; }
+  .xs-eyebrow { font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .xs-title { font-family:'Space Grotesk',system-ui,sans-serif; font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--c); }
+  .xs.thin .xs-title { color:var(--text); font-size:17px; font-weight:600; letter-spacing:0; }
+  .xs-stats { display:flex; gap:22px; flex:none; }
+  .xs-stats div { display:flex; flex-direction:column; gap:1px; }
+  .xs-stats b { font-family:'Space Grotesk',system-ui,sans-serif; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); }
+  .xs-stats i { font-style:normal; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .xs-more { flex:none; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+  @media (max-width:600px){ .xs { gap:12px; padding:14px 14px; } .xs-stats { gap:16px; width:100%; justify-content:space-between; } .xs-stats b { font-size:17px; } .xs-more { width:100%; } }
+
+</style>
+<link rel="stylesheet" href="/styles/theme-midnight.css">
 </head>
 <body>
 
@@ -793,7 +811,7 @@
   });
   /* A calculator or a tool page lights up its hub in the nav. */
   var HUBS = {
-    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html", "/percent-odds-calculator.html"],
+    '/calculators.html': ["/bet-x-ray.html", "/odds_calculator.html", "/devig_calculator.html", "/ev-calculator.html", "/kelly-calculator.html", "/hedge-calculator.html", "/arb-calculator.html", "/parlay-calculator.html", "/round-robin-calculator.html", "/bonus-converter.html"],
     '/tools.html': ["/nfl-player.html", "/nfl-slate.html", "/nfl-hot-streaks.html", "/nba-player.html", "/nba-slate.html", "/nba-hot-streaks.html"]
   };
   Object.keys(HUBS).forEach(function (hub) {
@@ -834,15 +852,51 @@
 
   <div class="body">
 
+    <div class="before-note">
+      <span class="before-k">Before you bet</span>
+      <p><strong>Run this before you place either side.</strong> An arb only works if you get both prices. If one moves after you have placed the other, the profit shrinks or turns into a loss. Check both prices, then place the two bets back to back.</p>
+    </div>
+
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Check whether an arb is real</b>
+        <p>Book 1 has −650 and Book 2 has +1100 on the other side. Those prices add up to 95%. Anything under 100% is an arb.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Split the stake</b>
+        <p>On $100, put $91.23 on Book 1 and $8.77 on Book 2. You make $5.26 whichever side wins.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Finish one you started</b>
+        <p>Already placed one side? Enter that stake and get the amount for the other side.</p>
+      </div>
+    </div>
+
+    <div class="xs thin" id="arbSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This pair</span><span class="xs-title" id="xsTitle">Enter both prices to check for an arb.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsB1">—</b><i>Book 1 stake</i></div>
+        <div><b id="xsB2">—</b><i>Book 2 stake</i></div>
+        <div><b id="xsRet">—</b><i>Arb return</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
+        <div class="gauge-scale"><span id="xsSplitL">Book 1</span><span id="xsSplitR">Book 2</span></div>
+      </div>
+    </div>
+
     <div class="step" id="step1">
       <div class="inputs-grid">
         <div class="input-cell">
-          <label for="book1Odds">Book 1 odds</label>
+          <label for="book1Odds">Book 1 price</label>
           <input type="text" id="book1Odds" inputmode="text" spellcheck="false" autocomplete="off" value="-650">
           <div class="input-sub" id="prob1">implied <b>—</b></div>
         </div>
         <div class="input-cell">
-          <label for="book2Odds">Book 2 odds</label>
+          <label for="book2Odds">Book 2 price</label>
           <input type="text" id="book2Odds" inputmode="text" spellcheck="false" autocomplete="off" value="+1100">
           <div class="input-sub" id="prob2">implied <b>—</b></div>
         </div>
@@ -853,7 +907,7 @@
         </div>
       </div>
       <div class="input-hint">
-        American (−650) or decimal (1.15), auto-detected. An arb exists when the two implied percentages add up to <b>under 100%</b>.
+        American (−650), decimal (1.15) or an exchange price in cents (87 or 87¢). The format is detected for you. Exchange fees are not included. An arb exists when the two implied percentages add up to <b>under 100%</b>.
       </div>
 
       <div class="status-banner neutral" id="statusBanner">Enter odds for both sides to check for an arb.</div>
@@ -1034,8 +1088,17 @@
   // ─── Parsers ───
   function parseOddsToDecimal(str) {
     if (!str) return null;
-    const s = str.trim().replace(/[−–—]/g, '-');
+    const s = str.trim().replace(/[−–—]/g, '-').replace(/^\$/, '');
     if (!s) return null;
+    // Exchange prices: 87, 87¢, 87c, 87% or a $0.87 share. A decimal above 1 (1.15) stays decimal odds.
+    const cm = s.match(/^(\d*\.?\d+)\s*(%|¢|c|cents?)?$/i);
+    if (cm) {
+      const v = parseFloat(cm[1]);
+      if (cm[2] || v < 1 || (/^\d+$/.test(cm[1]) && v < 100)) {
+        const p = (!cm[2] && v < 1) ? v : v / 100;
+        return (p > 0 && p < 1) ? 1 / p : null;
+      }
+    }
     if (s.includes('.')) {
       const d = parseFloat(s);
       return (isFinite(d) && d > 1) ? d : null;
@@ -1198,6 +1261,32 @@
   });
 
   runAll();
+
+  // Summary strip mirrors the result tiles, so it can never disagree with them.
+  (function () {
+    function t(id) { return document.getElementById(id).textContent.trim(); }
+    function num(v) { return parseFloat(v.replace(/[\u2212]/g, '-').replace(/[$,+%]/g, '')); }
+    function sync() {
+      const strip = document.getElementById('arbSummary'), g = document.getElementById('xsGauge');
+      const waiting = t('maxProfit') === '\u2014';
+      const profit = num(t('maxProfit')), good = profit > 0.004;
+      strip.className = 'xs ' + (waiting ? 'thin' : good ? 'solid' : 'bad');
+      document.getElementById('xsTitle').textContent = waiting ? 'Enter both prices to check for an arb.' : good ? t('maxProfit') + ' either way' : 'No arb here';
+      document.getElementById('xsB1').textContent = waiting ? '\u2014' : t('maxBook1');
+      document.getElementById('xsB2').textContent = waiting ? '\u2014' : t('maxBook2');
+      document.getElementById('xsRet').textContent = waiting ? '\u2014' : t('maxArbPct');
+      g.hidden = waiting;
+      if (!waiting) {
+        const a = num(t('maxBook1')), b = num(t('maxBook2'));
+        document.getElementById('xsSplitA').style.width = (a / (a + b) * 100) + '%';
+        document.getElementById('xsSplitL').textContent = 'Book 1 \u00b7 ' + t('maxBook1');
+        document.getElementById('xsSplitR').textContent = 'Book 2 \u00b7 ' + t('maxBook2');
+      }
+    }
+    const mo = new MutationObserver(sync);
+    ['maxProfit', 'maxBook1', 'maxBook2', 'maxArbPct'].forEach(id => mo.observe(document.getElementById(id), { attributes: true, childList: true, characterData: true, subtree: true }));
+    sync();
+  })();
 </script>
 
 <script>
