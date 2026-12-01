@@ -540,7 +540,3 @@ body.bonus-page { padding: 0 0 2rem !important; align-items: stretch !important;
 .px-pair.make { border-top-color: rgba(255,255,255,0.09) !important; }
 .qc-result .qr-label { font-family: 'Space Grotesk', system-ui, sans-serif !important; font-size: 11.5px !important; color: #C3CCD8 !important; }
 .qc-result .qr-val.dim { color: #B4BECB !important; }
-
-/* Signup ask card and slide-in, on pages that load this theme */
-.pps-ask-card { background: linear-gradient(160deg, #151B28, #0B0E14) !important; border: 0 !important; border-radius: 20px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); color: #EEF2F6 !important; }
-.pps-slide { background: #0B0E14 !important; border-color: rgba(255,138,61,0.45) !important; }
