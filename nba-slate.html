@@ -327,6 +327,7 @@
   @media(max-width:600px){ .gsel { font-size:15px;padding:11px 46px 11px 14px; } .gsel-wrap { min-width:0;width:100%; } }
   table.slate td.gcell { font-family:'Space Grotesk',sans-serif;font-size:11.5px;white-space:nowrap; } table.slate td.gcell .at { color:var(--muted);margin:0 2px; }
   .po-seg button.active { background:var(--cyan-faint);color:var(--cyan);box-shadow:inset 0 -2px 0 var(--cyan); }
+  .side-seg.off { opacity:0.45; } .side-seg.off button.active { background:transparent;color:var(--muted);box-shadow:none; }
   .inj-badge.DayToDay { color:#e6c35a; } .inj-badge.Suspension { color:#e06c6c; }
   table.slate td.hisn { color:var(--cyan); }
 </style>
@@ -477,6 +478,10 @@
     <div class="lines-head">
       <div class="section-label" id="mktLabel">Market</div>
       <div class="lines-head-right">
+        <div class="side-seg po-seg" id="liveSeg" title="Live lines: only props a book is posting on right now, straight from our odds store. All players: every rostered player, with their own number (median of their last 20 played) in blue where no book posts one">
+          <button type="button" data-live="1" class="active">Live lines</button>
+          <button type="button" data-live="0">All players</button>
+        </div>
         <div class="side-seg po-seg" id="poSeg" title="Count playoff games in every window, or regular season only">
           <button type="button" data-po="0">Reg season</button>
           <button type="button" data-po="1" class="active">+ Playoffs</button>
@@ -578,6 +583,8 @@ const ord=k=>k+((k%100>=11&&k%100<=13)?'th':k%10===1?'st':k%10===2?'nd':k%10===3
 
 let SLATE=null,IDX=null,F={},MU=null,INJ=null,GAME=null,DATE=null,TAB=1,SIDE=0,SHARDS={},SUMM=null;   // SUMM = per-player vs-their-own-line summary
 let PO=1; try{ if(localStorage.getItem('pps_nba_po')==='0') PO=0; }catch(e){}
+let LIVE=1; try{ if(localStorage.getItem('pps_nba_live')==='0') LIVE=0; }catch(e){}   // 1 = only props with a line in the odds store right now
+const liveOn=()=>!!(LIVE&&ODDS);                                                      // the filter needs the feed; without it every player shows
 let SORT=null;   // {k, dir}; null = default (market order, then L10)
 const rate=(h,minN)=>(h&&h.n>=minN)?h.p+h.n*1e-4:null;      // tiny samples sink; ties break on n
 const SORTV={player:r=>r.p.name.toLowerCase(),game:r=>new Date(r.g.utc).getTime()*-1,prop:r=>MLABEL[r.key]||r.key,line:r=>r.line,
@@ -622,6 +629,11 @@ function wireSearch(){
 async function getJSON(u){ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw new Error(u+' '+r.status); return r.json(); }
 function setPO(v){ PO=v?1:0; try{ localStorage.setItem('pps_nba_po',String(PO)); }catch(e){}
   document.querySelectorAll('#poSeg button').forEach(b=>b.classList.toggle('active',+b.dataset.po===PO)); }
+function setLIVE(v){ LIVE=v?1:0; try{ localStorage.setItem('pps_nba_live',String(LIVE)); }catch(e){}
+  const seg=document.getElementById('liveSeg'); seg.classList.toggle('off',!ODDS);
+  if(!ODDS) seg.title='The lines feed is unavailable right now, so every player shows';
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.live===LIVE)); }
+function hasLive(p){ const l=laddersFor(p); return !!(l&&Object.values(MKT).some(m=>l[m]&&mainLine(l[m])!=null)); }
 async function boot(){
   const st=document.getElementById('statusBar');
   try{
@@ -635,9 +647,10 @@ async function boot(){
   const sd=new Date(IDX.generatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric'});
   const od=ODDS&&ODDS.generatedAt?new Date(ODDS.generatedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):null;
   st.className='status-bar ok'; st.textContent=(od?'Lines as of '+od+' · ':'Lines feed unavailable right now · ')+'stats through '+sd+' · '+SLATE.games.length+' game'+(SLATE.games.length===1?'':'s')+' in the next week';
-  setPO(PO); wireSearch();
+  setPO(PO); setLIVE(LIVE); wireSearch();
   document.querySelectorAll('#sideSeg button').forEach(b=>b.addEventListener('click',()=>{ SIDE=+b.dataset.side; document.querySelectorAll('#sideSeg button').forEach(x=>x.classList.toggle('active',x===b)); renderTable(); }));
   document.querySelectorAll('#poSeg button').forEach(b=>b.addEventListener('click',()=>{ setPO(+b.dataset.po); renderTable(); }));
+  document.querySelectorAll('#liveSeg button').forEach(b=>b.addEventListener('click',()=>{ setLIVE(+b.dataset.live); renderTabs(); renderTable(); }));
   const q=new URLSearchParams(location.search);
   // a late nightly build can leave yesterday in slate.json: drop games that tipped more than 4 hours ago
   const cutoff=Date.now()-4*3600*1000;
@@ -770,7 +783,7 @@ function eligible(p){ const sh=SHARDS[p.id]; if(!sh) return false; const rows=pl
   const l10=rows.slice(-10); return l10.reduce((s,r)=>s+r[F.min],0)/l10.length>=MIN_AVG_MIN; }
 function renderTabs(){
   const w=document.getElementById('mktChips'); w.innerHTML='';
-  const n=playersSel().filter(eligible).length;
+  const n=playersSel().filter(eligible).filter(p=>!liveOn()||hasLive(p)).length;
   TABS.forEach(([lbl],i)=>{ const b=document.createElement('button'); b.className='chip'+(i===TAB?' active':''); b.innerHTML=esc(lbl)+(i===0?' <span class="thin">'+n+' players</span>':''); b.onclick=()=>{TAB=i;SORT=null;renderTabs();renderTable();}; w.appendChild(b); });
 }
 // their number: median of their last 20 games played, on a half. Books usually hang near it. Replaced by the market's main line when a feed exists.
@@ -792,7 +805,8 @@ function renderTable(){
   for(const key of keys) for(const p of ps){
     const sh=SHARDS[p.id]; const all=playedRows(sh); const cur=all.filter(r=>sh.g.includes(r)), prevR=all.filter(r=>sh.prev.includes(r));
     const lads=laddersFor(p), lad=lads&&MKT[key]?lads[MKT[key]]:null, ml=lad?mainLine(lad):null;
-    const mkt=ml!=null, line=mkt?ml:lineFor(all,key); if(line==null) continue;
+    const mkt=ml!=null; if(liveOn()&&!mkt) continue;                       // live lines only: skip props no book is posting
+    const line=mkt?ml:lineFor(all,key); if(line==null) continue;
     const pr=mkt?priceAt(lad,line):null;
     const g=p.g, opp=p.team===g.home?g.away:g.home; const b=BUCKET[p.pos]||'F';
     const live=muLive(opp); const mu=live&&live.R[opp]&&live.R[opp][b]&&live.R[opp][b][key]||null;
@@ -853,7 +867,7 @@ function renderTable(){
   }));
   const SNAME={player:'player',game:'game',prop:'prop',line:'line',best:'best price',fair:'fair price',l5:'L5',l10:'L10',l20:'L20',vsl:'vs line',sea:IDX.seasonLabel,prev:IDX.prevSeasonLabel,vt:'similar-D',last:'last game',avg5:'avg5',mu:'matchup rank',rep:'report'};
   const anyPrevMu=rows.some(r=>r.muPrev);
-  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line, or their own number in blue (median of their last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable')+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):'No eligible players for this game yet.';
+  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line'+(liveOn()?' · live lines only: every row is a prop a book posts right now':', or their own number in blue (median of their last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable'))+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):(liveOn()?'No lines posted yet for '+(GAME?'this game':'this date')+'. Books usually post the night before. Switch to All players to read every rostered player against their own number.':'No eligible players for this game yet.');
 }
 (function(){ var loadedAt=Date.now(); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&Date.now()-loadedAt>60*60*1000) location.reload(); }); })();
 boot();
