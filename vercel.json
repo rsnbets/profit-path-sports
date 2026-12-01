@@ -1,0 +1,595 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/bet-tracker.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/bet-tracker",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/bonus-finder.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/bonus-finder",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/consensus-calculator.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/consensus-calculator",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/dfs-slip-checker.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/dfs-slip-checker",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/edge-finder.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/edge-finder",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/key-numbers.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/key-numbers",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/long-run-simulator.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/long-run-simulator",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/middle-calculator.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/middle-calculator",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/percent-odds-calculator.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/percent-odds-calculator",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/roulette.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/roulette",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-betmgm.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-betmgm",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-draftkings.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-draftkings",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-fanduel.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-fanduel",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-hardrock.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-hardrock",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-prophetx.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/book-prophetx",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/exchange-playbook.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/exchange-playbook",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/free-money-guide.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/free-money-guide",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-deposit-fanduel.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-deposit-fanduel",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-place-fanduel-bet.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-place-fanduel-bet",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-use-bonus-bet-fanduel.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-use-bonus-bet-fanduel",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-verify-account.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/how-to-verify-account",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-bonus.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-bonus",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-losing.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-losing",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-maintain.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-maintain",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-new.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-new",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-sharp.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/lane-sharp",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-alt-ladder.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-alt-ladder",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-alt-lines.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-alt-lines",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-arbitrage.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-arbitrage",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-best-number.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-best-number",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-betting-vs-trading.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-betting-vs-trading",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-step-by-step.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-step-by-step",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-traps.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-traps",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-types.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-types",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-walkthrough.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-bonus-walkthrough",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-clv.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-clv",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-cross-market-ev.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-cross-market-ev",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-ev.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-ev",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-exchange-liquidity.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-exchange-liquidity",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-finding-bets.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-finding-bets",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-finding-bonus-bets.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-finding-bonus-bets",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-futures.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-futures",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-implied.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-implied",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-kelly.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-kelly",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-manual-scan.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-manual-scan",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-middles.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-middles",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-odds.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-odds",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-parlays.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-parlays",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-prob-gap-vs-ev.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-prob-gap-vs-ev",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-prop-void-rules.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-prop-void-rules",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-props.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-props",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-top-down-bottom-up.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-top-down-bottom-up",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-vig.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-vig",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-wide-markets.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/learn-wide-markets",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/parlay-the-smart-way.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/parlay-the-smart-way",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/profit-path-dfs-guide.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/profit-path-dfs-guide",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/sharp-snapshot.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/sharp-snapshot",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/triple-stack.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/triple-stack",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    }
+  ]
+}
