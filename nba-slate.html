@@ -451,7 +451,7 @@
     <div class="p-hero hero-center">
       <div class="p-id">
         <h1 class="p-title" style="margin:0">NBA Prop Slate</h1>
-        <div class="p-meta">Every prop on every game: <strong>how often he's cleared his number</strong> over L5 / L10 / L20 / season, his last game, the matchup by position, and the injury designation.</div>
+        <div class="p-meta">Every prop on every game: <strong>how often they've cleared their number</strong> over L5 / L10 / L20 / season, their last game, the matchup by position, and the injury designation.</div>
       </div>
     </div>
     <div data-gated class="hdr-search hero-center">
@@ -514,9 +514,9 @@
   <ol class="how-to-steps">
     <li><strong>Pick the game, then the market.</strong> Points, rebounds, assists, threes, combos, defense, turnovers, minutes: the same tabs you would walk at a props site. "All games" shows the whole date.</li>
     <li><strong>Line = the market's main number</strong> on that player right now, and every hit rate is graded against <em>that</em> number, not a round one.</li>
-    <li><strong>L5 / L10 / L20 / Season</strong> are how often he has cleared it (or stayed under, if you flip the side). Last is his most recent game. Rows sort by L10, so the streaks float up. Click any column to sort.</li>
-    <li><strong>Matchup</strong> is what tonight's opponent allows per game to his position (guards, forwards, centers), ranked 1 to 30 (1 = stingiest; green = soft). Under five games this season it uses last season's final ranks. <strong>Report</strong> is ESPN's current injury designation.</li>
-    <li><strong>+ Playoffs / Reg season</strong> switches postseason games in or out of every window and of his number.</li>
+    <li><strong>L5 / L10 / L20 / Season</strong> are how often they have cleared it (or stayed under, if you flip the side). Last is their most recent game. Rows sort by L10, so the streaks float up. Click any column to sort.</li>
+    <li><strong>Matchup</strong> is what tonight's opponent allows per game to their position (guards, forwards, centers), ranked 1 to 30 (1 = stingiest; green = soft). Under five games this season it uses last season's final ranks. <strong>Report</strong> is ESPN's current injury designation.</li>
+    <li><strong>+ Playoffs / Reg season</strong> switches postseason games in or out of every window and of their number.</li>
   </ol>
   <div class="lock-in">
     <span class="lock-lbl">★ Key point</span>
@@ -556,7 +556,7 @@ const MLABEL={pts:'Points',reb:'Rebounds',ast:'Assists',tpm:'Threes',pra:'Pts+Re
 const COMBO_PARTS={pra:['pts','reb','ast'],pr:['pts','reb'],pa:['pts','ast'],ra:['reb','ast'],sb:['stl','blk']};
 const BUCKET={PG:'G',SG:'G',G:'G',SF:'F',PF:'F',F:'F',GF:'F',FC:'C',C:'C'};
 const POS_LABEL={G:'guards',F:'forwards',C:'centers'};
-const MIN_AVG_MIN=10;          // a player under 10 minutes a night over his last 10 is not a prop
+const MIN_AVG_MIN=10;          // a player under 10 minutes a night over their last 10 is not a prop
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function normName(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
 function median(a){ if(!a.length)return null; const s=[...a].sort((x,y)=>x-y),m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; }
@@ -564,7 +564,7 @@ const isDD=r=>[r[F.pts],r[F.reb],r[F.ast],r[F.stl],r[F.blk]].filter(v=>v>=10).le
 function valOf(r,key){ if(key==='dd') return isDD(r); const p=COMBO_PARTS[key]; if(p) return p.reduce((s,k)=>s+(r[F[k]]||0),0); return r[F[key]]||0; }
 const ord=k=>k+((k%100>=11&&k%100<=13)?'th':k%10===1?'st':k%10===2?'nd':k%10===3?'rd':'th');
 
-let SLATE=null,IDX=null,F={},MU=null,INJ=null,GAME=null,DATE=null,TAB=1,SIDE=0,SHARDS={},SUMM=null;   // SUMM = per-player vs-his-own-line summary
+let SLATE=null,IDX=null,F={},MU=null,INJ=null,GAME=null,DATE=null,TAB=1,SIDE=0,SHARDS={},SUMM=null;   // SUMM = per-player vs-their-own-line summary
 let PO=1; try{ if(localStorage.getItem('pps_nba_po')==='0') PO=0; }catch(e){}
 let SORT=null;   // {k, dir}; null = default (market order, then L10)
 const rate=(h,minN)=>(h&&h.n>=minN)?h.p+h.n*1e-4:null;      // tiny samples sink; ties break on n
@@ -572,7 +572,7 @@ const SORTV={player:r=>r.p.name.toLowerCase(),game:r=>new Date(r.g.utc).getTime(
   best:r=>{const b=SIDE?r.pr&&r.pr.bestUnder:r.pr&&r.pr.bestOver; return b?toDec(b[1]):null;},
   fair:r=>r.pr&&r.pr.fairOver!=null?(SIDE?1-r.pr.fairOver:r.pr.fairOver):null,
   l5:r=>rate(r.l5,3),l10:r=>rate(r.l10,5),l20:r=>rate(r.l20,5),sea:r=>rate(r.sea,3),prev:r=>rate(r.prev,5),
-  vsl:r=>{const v=r.vsl&&r.vsl.l10; if(!v||v[0]-v[2]<3) return null; const h=SIDE?v[0]-v[1]-v[2]:v[1]; return h/(v[0]-v[2])+v[0]*1e-4;},
+  vsl:r=>{const v=r.vsl&&r.vsl.cur; if(!v||v[0]-v[2]<3) return null; const h=SIDE?v[0]-v[1]-v[2]:v[1]; return h/(v[0]-v[2])+v[0]*1e-4;},
   vt:r=>rate(r.vt,3),last:r=>r.last,avg5:r=>r.avg5,mu:r=>r.mu&&r.mu[1],rep:r=>r.inj?(r.inj[0]||''):''};
 
 function wireSearch(){
@@ -627,10 +627,14 @@ async function boot(){
   document.querySelectorAll('#sideSeg button').forEach(b=>b.addEventListener('click',()=>{ SIDE=+b.dataset.side; document.querySelectorAll('#sideSeg button').forEach(x=>x.classList.toggle('active',x===b)); renderTable(); }));
   document.querySelectorAll('#poSeg button').forEach(b=>b.addEventListener('click',()=>{ setPO(+b.dataset.po); renderTable(); }));
   const q=new URLSearchParams(location.search);
+  // a late nightly build can leave yesterday in slate.json: drop games that tipped more than 4 hours ago
+  const cutoff=Date.now()-4*3600*1000;
+  SLATE.games=SLATE.games.filter(g=>new Date(g.utc).getTime()>cutoff);
   const dates=[...new Set(SLATE.games.map(g=>g.date))];
   const wantG=q.get('g'), wantD=q.get('d');
   const g=wantG?SLATE.games.find(x=>x.id===wantG||gameKey(x)===wantG):null;
   DATE=g?g.date:(dates.includes(wantD)?wantD:dates[0]);
+  if(!dates.length){ st.className='status-bar err'; st.textContent='No upcoming games in the slate file. It refreshes with the nightly build.'; return; }
   renderGameSelect(); renderGraded();
   if(q.get('view')==='graded') showGraded(true);
   selectGame(g||null);
@@ -671,7 +675,7 @@ async function renderGraded(){
   document.getElementById('gradedExplain').innerHTML=
     '<p><strong>What this is.</strong> Five times a day the odds feed records every player prop on the board: the main line. When a game finishes and the morning box scores land, each of those props is scored against what the player actually did. Nobody logs a pick; this is the whole board, graded, so the hit rates can\'t be cherry-picked after the fact.</p>'
     +'<p><strong>Over hit at close</strong> is the share of props where the player went <em>over</em> the line the market closed at. A well-priced market sits near 50%. It is a check on the books, not a strategy: "bet every over" just pays vig.</p>'
-    +'<p><strong>The read test</strong> is the part that matters. For every prop we also compute what the sheet said <em>before</em> the game: his hit rate over the last 10 games against the opening line, using only games played before that night. If props that looked hot then clear the close more often than props that looked cold, the read is worth something.</p>'
+    +'<p><strong>The read test</strong> is the part that matters. For every prop we also compute what the sheet said <em>before</em> the game: their hit rate over the last 10 games against the opening line, using only games played before that night. If props that looked hot then clear the close more often than props that looked cold, the read is worth something.</p>'
     +(games.length<10?'<p class="g-warn"><strong>Too early to read anything into this.</strong> Tracking started '+(since||'on opening night')+', so only '+games.length+' game'+(games.length===1?' has':'s have')+' been tracked and finished. A full NBA week is about 50 games.</p>':'')
     +(rows.length&&moved===0?'<p class="g-warn"><strong>Line movement isn\'t measurable yet.</strong> Every prop here was seen on a single pull before tip, so its open and close are the same number.</p>':'');
   if(!rows.length){ document.getElementById('gradedTbl').innerHTML=''; document.getElementById('gradedNote').textContent=''; return; }
@@ -757,7 +761,7 @@ function renderTabs(){
   const n=playersSel().filter(eligible).length;
   TABS.forEach(([lbl],i)=>{ const b=document.createElement('button'); b.className='chip'+(i===TAB?' active':''); b.innerHTML=esc(lbl)+(i===0?' <span class="thin">'+n+' players</span>':''); b.onclick=()=>{TAB=i;SORT=null;renderTabs();renderTable();}; w.appendChild(b); });
 }
-// his number: median of his last 20 games played, on a half. Books usually hang near it. Replaced by the market's main line when a feed exists.
+// their number: median of their last 20 games played, on a half. Books usually hang near it. Replaced by the market's main line when a feed exists.
 function lineFor(rows,key){ const v=rows.slice(-20).map(r=>valOf(r,key)); const m=median(v); if(m==null) return null;
   const h=Math.round(m*2)/2; return Math.max(0.5, Number.isInteger(h)?h-0.5:h); }
 function muLive(opp){ if(!MU||!MU.ranks) return null; const n=MU.games&&MU.games[opp]||0;
@@ -765,9 +769,10 @@ function muLive(opp){ if(!MU||!MU.ranks) return null; const n=MU.games&&MU.games
 function tierOf(opp,b,key,R){ const m=R&&R[opp]&&R[opp][b]&&R[opp][b][key]; if(!m) return null; const n=Object.keys(R).length; return m[1]<=10?'top-10':m[1]>n-10?'bottom-10':'mid'; }
 function hit(rows,key,line){ if(!rows.length) return null; const h=rows.filter(r=>SIDE?valOf(r,key)<line:valOf(r,key)>line).length; return {h,n:rows.length,p:h/rows.length}; }
 function cell(cr,title){ if(!cr) return '<td class="r thin">—</td>'; const c=cr.p>=0.7?'good':cr.p<=0.3?'bad':''; return '<td class="r hitc '+c+(cr.n<3?' tiny':'')+'" title="'+esc(title?title+' · ':'')+cr.h+'/'+cr.n+'">'+Math.round(cr.p*100)+'%<span class="hn">'+cr.h+'/'+cr.n+'</span></td>'; }
-function vslCell(v){ const t=v&&v.l10; if(!t||!t[0]) return '<td class="r thin">—</td>'; const n=t[0]-t[2]; if(!n) return '<td class="r thin">—</td>';
+function vslCell(v){ const t=v&&v.cur; if(!t||!t[0]) return '<td class="r thin" title="no line posted on this prop yet this season">—</td>'; const n=t[0]-t[2]; if(!n) return '<td class="r thin">—</td>';
   const h=SIDE?t[0]-t[1]-t[2]:t[1], p=h/n, c=p>=0.7?'good':p<=0.3?'bad':'';
-  return '<td class="r hitc '+c+(n<3?' tiny':'')+'" title="vs the line the market hung on him, last '+t[0]+' tracked game'+(t[0]===1?'':'s')+(t[2]?' · '+t[2]+' push':'')+'">'+Math.round(p*100)+'%<span class="hn">'+h+'/'+n+'</span></td>'; }
+  const pv=v.prev&&v.prev[0]?' · last season '+(SIDE?v.prev[0]-v.prev[1]-v.prev[2]:v.prev[1])+'/'+(v.prev[0]-v.prev[2]):'';
+  return '<td class="r hitc '+c+(n<3?' tiny':'')+'" title="vs the line the market hung on them, every night a book posted this prop this season: '+t[0]+' game'+(t[0]===1?'':'s')+(t[2]?' · '+t[2]+' push':'')+pv+'">'+Math.round(p*100)+'%<span class="hn">'+h+'/'+n+'</span></td>'; }
 function renderTable(){
   const [lbl,keys]=TABS[TAB]; const ps=playersSel().filter(eligible), allGames=!GAME;
   document.getElementById('mktLabel').textContent=lbl+' · '+(GAME?GAME.away+' @ '+GAME.home:'all '+gamesOnDate(DATE).length+' games · '+dateLabel(DATE));
@@ -795,13 +800,13 @@ function renderTable(){
   } else { const k10=r=>rate(r.l10,5)??-1, k5=r=>rate(r.l5,3)??-1;
     rows.sort((a,b)=>(TAB===0?0:(keys.indexOf(a.key)-keys.indexOf(b.key)))||(k10(b)-k10(a))||(k5(b)-k5(a))); }
   const side=SIDE?'U':'O';
-  const COLS=[['player','Player','',''],...(allGames?[['game','Game','','tip-off in your time zone']]:[]),['prop','Prop','',''],['line','Line','r','the market\'s main number on him right now; when no book posts one, his own number (median of his last 20 played, on a half), shown in blue'],
+  const COLS=[['player','Player','',''],...(allGames?[['game','Game','','tip-off in your time zone']]:[]),['prop','Prop','',''],['line','Line','r','the market\'s main number on them right now; when no book posts one, their own number (median of their last 20 played, on a half), shown in blue'],
     ...(FREE_NO_ODDS?[]:[['best','Best '+(SIDE?'under':'over'),'r','best available price for this side'],['fair','Fair','r','vig-free price from the two-sided books']]),
     ['l5','L5','r','last 5 games played'],['l10','L10','r','last 10 games played'],['l20','L20','r','last 20 games played'],
     ['sea',IDX.seasonLabel,'r','this season'],['prev',IDX.prevSeasonLabel,'r','last season'],
-    ['vsl','vs Line','r','how often he beat the line the market hung on him, last 10 tracked games (this season from our tracker, last season from SGO closes)'],
+    ['vsl','vs Line','r','how often they beat the line the market hung on them, every game this season where a book posted this prop (this season from our tracker, last season from SGO closes)'],
     ['vt','Similar D','r','vs defenses in the same tier (top-10 / mid / bottom-10) as tonight\'s opponent'],
-    ['last','Last','r','most recent game'],['avg5','Avg5','r','average over his last 5'],['mu','Matchup','r','opponent rank vs his position for this stat (1 = stingiest)'],['rep','Report','','ESPN injury designation']];
+    ['last','Last','r','most recent game'],['avg5','Avg5','r','average over their last 5'],['mu','Matchup','r','opponent rank vs their position for this stat (1 = stingiest)'],['rep','Report','','ESPN injury designation']];
   const arrow=k=>SORT&&SORT.k===k?(SORT.dir===1?' ▼':' ▲'):'';
   let html='<thead><tr>'+COLS.map(([k,l,cls,t])=>'<th class="'+cls+' sortable'+(SORT&&SORT.k===k?' sorted':'')+'" data-k="'+k+'" title="'+esc(t?t+' · click to sort':'click to sort')+'">'+esc(l)+arrow(k)+'</th>').join('')+'</tr></thead><tbody>';
   for(const r of rows){
@@ -816,7 +821,7 @@ function renderTable(){
       +'<td class="pl"><a href="'+link+'">'+esc(r.p.name)+'</a> <span class="thin">'+esc(r.p.team)+' · '+esc(r.p.pos)+'</span></td>'
       +(allGames?'<td class="thin gcell" title="'+esc(gameTime(r.g))+'">'+esc(r.g.away)+'<span class="at">@</span>'+esc(r.g.home)+'</td>':'')
       +'<td class="thin">'+esc(MLABEL[r.key]||r.key)+'</td>'
-      +(r.mkt?'<td class="r mono">'+side+r.line+'</td>':'<td class="r mono hisn" title="no book posts a line: his L20 median">'+side+r.line+'</td>')
+      +(r.mkt?'<td class="r mono">'+side+r.line+'</td>':'<td class="r mono hisn" title="no book posts a line: their L20 median">'+side+r.line+'</td>')
       +(FREE_NO_ODDS?'':'<td class="r mono'+(ev!=null&&ev>0?' good':'')+'">'+(best?fmtOdds(best[1])+' <span class="bk">'+esc(bookName(best[0]))+'</span>':'—')+'</td>'
       +'<td class="r mono thin" title="'+(r.pr?r.pr.nTwo+' two-sided books':'')+'">'+(fair!=null?fromProb(fair):'—')+'</td>')
       +cell(r.l5)+cell(r.l10)+cell(r.l20)+cell(r.sea)+cell(r.prev)+vslCell(r.vsl)+(r.vt?cell(r.vt,'vs '+r.tier+' defenses'):'<td class="r thin">—</td>')
@@ -836,7 +841,7 @@ function renderTable(){
   }));
   const SNAME={player:'player',game:'game',prop:'prop',line:'line',best:'best price',fair:'fair price',l5:'L5',l10:'L10',l20:'L20',vsl:'vs line',sea:IDX.seasonLabel,prev:IDX.prevSeasonLabel,vt:'similar-D',last:'last game',avg5:'avg5',mu:'matchup rank',rep:'report'};
   const anyPrevMu=rows.some(r=>r.muPrev);
-  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line, or his own number in blue (median of his last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable')+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):'No eligible players for this game yet.';
+  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line, or their own number in blue (median of their last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable')+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):'No eligible players for this game yet.';
 }
 (function(){ var loadedAt=Date.now(); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&Date.now()-loadedAt>60*60*1000) location.reload(); }); })();
 boot();
