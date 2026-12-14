@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 14,
- "generated_at": "2026-12-14T09:10:04.532124Z",
+ "generated_at": "2026-12-14T14:53:06.138755Z",
  "pool": {
   "timezone": "America/Denver",
   "deadline": {
@@ -377,7 +377,7 @@
    "lock_at": "2026-12-13T18:00:00Z",
    "weekday": "Monday",
    "gametime_et": "20:15",
-   "p_home": 0.7201,
+   "p_home": 0.7245,
    "p_source": "nflverse",
    "n_books": 1,
    "snapshot_at": null,
@@ -387,8 +387,8 @@
    "market_total_source": "nflverse",
    "frozen": false,
    "nflverse_moneyline": {
-    "away": 228.0,
-    "home": -279.0
+    "away": 233.0,
+    "home": -285.0
    },
    "nflverse_total": 37.5
   }
