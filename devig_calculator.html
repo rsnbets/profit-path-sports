@@ -939,7 +939,7 @@
           <p>All three strip the bookmaker's vig out of a two-way market. They just split it differently.</p>
           <p><strong>Power</strong> (default) solves for an exponent that pulls both sides down until they sum to exactly 100%. It is the method every PPS tool uses, because it handles lopsided markets (heavy favorites and longshots) better than the others. Start here.</p>
           <p><strong>Proportional</strong> removes the vig in proportion to each side's price. It is the most common method on other sites, so use it when you want to match their number.</p>
-          <p><strong>Additive</strong> removes an equal slice of vig from each side. It hands underdogs slightly more fair probability than Proportional does.</p>
+          <p><strong>Additive</strong> removes an equal slice of vig from each side. It gives underdogs slightly less fair probability than Proportional does, and favorites slightly more.</p>
           <p>On balanced markets (around −110 / −110) all three land within a fraction of a percent of each other. They diverge on lopsided lines. <strong>If switching methods flips your read, treat the edge as fragile</strong> and lean toward passing.</p>
         </div>
       </details>
@@ -961,7 +961,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Fair No-Vig Price</span>
-          <span class="output-section-sub">what the line really implies</span>
+          <span class="output-section-sub">what the line really implies, rounded to whole odds</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-2">

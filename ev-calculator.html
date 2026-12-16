@@ -794,6 +794,8 @@
       </div>
     </div>
 
+    <p class="xs-risk" id="xsRisk" hidden></p>
+
     <div class="step" id="step1">
       <div class="step-head">
         <span class="step-num">Expected Value</span>
@@ -1004,7 +1006,16 @@
     return String(parseFloat((100 / d).toFixed(2)));
   }
   // Summary strip: same verdict bands as Bet X-Ray.
-  function updateStrip(ev, evDolText, stakeText) {
+  function updateStrip(ev, evDolText, stakeText, p, dec) {
+    // The downside, in plain words, beside the verdict. Same wording as Bet X-Ray.
+    const riskEl = document.getElementById('xsRisk');
+    riskEl.hidden = ev === null;
+    if (ev !== null) {
+      const low = (Math.max(0.0001, p - 0.02) * dec - 1) * 100;
+      riskEl.textContent = ev < 0
+        ? 'You need to win ' + (100 / dec).toFixed(1) + '% of the time to break even at this price. The estimate is ' + (p * 100).toFixed(1) + '%.'
+        : 'At this price the estimate is ' + (ev < 0.005 ? 'barely positive' : 'positive') + '. The bet can still lose about ' + Math.round((1 - p) * 100) + ' times in 100. If the win estimate is 2 points too high, the edge falls to ' + (low >= 0 ? '+' : '\u2212') + Math.abs(low).toFixed(2) + '%.';
+    }
     const strip = document.getElementById('evSummary');
     const g = document.getElementById('xsGauge');
     let cls = 'thin', title = 'Enter two prices to get a read.';
@@ -1095,7 +1106,7 @@
       setVal(recStakeEl, fullKelly <= 0 ? '$0.00' : '—', fullKelly <= 0 ? 'neg' : 'empty');
       setVal(recPctEl, fullKelly <= 0 ? '0.00%' : '—', fullKelly <= 0 ? '' : 'empty');
     }
-    updateStrip(evPerDollar, evDollarEl.textContent, recStakeEl.textContent);
+    updateStrip(evPerDollar, evDollarEl.textContent, recStakeEl.textContent, p, dy);
   }
 
   [yourOddsEl, fairOddsEl, stakeEl, bankrollEl].forEach(el => {

@@ -1111,7 +1111,7 @@
     </div>
 
     <div class="example-bar" id="exampleBar">
-      <span><b>Example loaded.</b> A sharp book has this market at +105 / −125. Your book offers +122 on the first side. Change any number to run your own bet.</span>
+      <span id="exampleText"><b>Example loaded.</b> A sharp book has this market at +105 / −125. Your book offers +122 on Side A. The $1,000 bankroll is a sample too. Change any number to run your own bet.</span>
       <button type="button" id="exampleClear">Clear it</button>
     </div>
 
@@ -1120,7 +1120,7 @@
       <div class="xs-stats">
         <div><b id="xsFair">—</b><i>Fair price</i></div>
         <div><b id="xsEdge">—</b><i>Your edge</i></div>
-        <div><b id="xsStake">—</b><i>Stake</i></div>
+        <div><b id="xsStake">—</b><i id="xsStakeL">Stake</i></div>
       </div>
       <span class="xs-more">Full breakdown ↓</span>
       <div class="xs-gauge" id="xsGauge" hidden>
@@ -1128,6 +1128,7 @@
         <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
       </div>
     </a>
+    <p class="xs-risk" id="xsRisk" hidden></p>
 
     <!-- STEP 01 + 02 — Combined setup row -->
     <div class="step setup-step" id="step1">
@@ -1157,7 +1158,7 @@
           <p>All three strip the bookmaker's vig (juice) out of a market to find the fair price. They just split that vig differently.</p>
           <p><strong>Power</strong> (default) solves for an exponent that pulls both sides down until they sum to exactly 100%. It is the method every PPS tool uses, because it handles lopsided markets better than the others. Start here.</p>
           <p><strong>Proportional</strong> removes the vig in proportion to each side's price. It is the most common method on other sites, so use it when you want to match their number.</p>
-          <p><strong>Additive</strong> removes an equal slice of vig from each side. It hands underdogs slightly more fair probability than Proportional does. Some bettors prefer it when they think the book loads its margin evenly.</p>
+          <p><strong>Additive</strong> removes an equal slice of vig from each side. It gives underdogs slightly less fair probability than Proportional does, and favorites slightly more. Some bettors prefer it when they think the book loads its margin evenly.</p>
           <p>On balanced markets (around −110 / −110) all three land within a fraction of a percent of each other. They only diverge on lopsided markets: heavy favorites and longshots. <strong>If switching methods flips your verdict, treat the edge as fragile</strong> and lean toward passing.</p>
         </div>
       </details>
@@ -1201,10 +1202,11 @@
 
         <div class="inputs-row inputs-book">
           <div class="input-cell">
-            <label>Your book's price</label>
-            <input type="text" inputmode="text" id="bookPrice" placeholder="+105" value="+122">
+            <label for="bookPrice" id="bookPriceLabel">Your book's price on Side A</label>
+            <input type="text" inputmode="text" id="bookPrice" placeholder="Type the odds" value="+122">
           </div>
         </div>
+        <p class="side-note" id="sideNote" role="status" hidden></p>
         <div class="input-hint">Prices accept American odds (+122, −125) or an exchange price in cents (45 or 45¢). Exchange fees are not included.</div>
       </div>
 
@@ -1212,7 +1214,7 @@
       <div class="output-section">
         <div class="output-section-head">
           <span class="output-section-label">Fair Price</span>
-          <span class="output-section-sub">what this bet is actually worth</span>
+          <span class="output-section-sub">what this bet is actually worth, rounded to whole odds</span>
           <span class="output-section-rule"></span>
         </div>
         <div class="outputs-grid cols-3">
@@ -1284,8 +1286,9 @@
 
       <div class="inputs-row cols-2">
         <div class="input-cell">
-          <label>Bankroll ($)</label>
-          <input type="text" inputmode="decimal" id="bankroll" placeholder="1000" value="1000">
+          <label for="bankroll">Bankroll ($, optional)</label>
+          <input type="text" inputmode="decimal" id="bankroll" placeholder="optional" value="1000">
+          <div class="sample-note" id="bankrollNote">Sample amount. Type your own to size a real bet.</div>
         </div>
         <div class="input-cell">
           <label>Custom Kelly fraction (overrides preset)</label>
@@ -1382,6 +1385,7 @@
         <span class="verdict-eyebrow">The Diagnosis</span>
         <div class="verdict-title">Awaiting inputs</div>
         <div class="verdict-body" id="verdictText">Fill in the steps above to get a verdict.</div>
+        <div class="verdict-body verdict-risk" id="verdictRisk" hidden></div>
       </div>
     </div>
 
@@ -1639,12 +1643,22 @@
     return state.kellyFrac;
   }
 
+  // The downside, in plain words, for the line beside the verdict.
+  function riskLine(ev, pTrue, bookDec) {
+    if (ev === null || pTrue === null || bookDec === null) return null;
+    const losses = Math.round((1 - pTrue) * 100);
+    if (ev < 0) return 'You need to win ' + (100 / bookDec).toFixed(1) + '% of the time to break even at this price. The estimate is ' + (pTrue * 100).toFixed(1) + '%.';
+    const low = evPct(Math.max(0.0001, pTrue - 0.02), bookDec) * 100;
+    return 'At this price the estimate is ' + (ev < 0.005 ? 'barely positive' : 'positive') + '. The bet can still lose about ' + losses + ' times in 100. If the win estimate is 2 points too high, the edge falls to '
+      + (low >= 0 ? '+' : '\u2212') + Math.abs(low).toFixed(2) + '%.';
+  }
+
   function classifyVerdict(evPctVal, marginOfSafety) {
     if (evPctVal === null) return ['thin', 'Awaiting inputs', 'Fill in the steps above to get a verdict.'];
     if (evPctVal < 0) return ['bad', '−EV: pass', 'The price is worse than fair. The math says pass at this number.'];
     if (evPctVal < 0.005) return ['thin', 'Edge too thin', 'EV is barely positive. A small error in the fair price or a stale line would erase it. The math leans pass.'];
     if (evPctVal < 0.02) return ['marginal', 'Marginal +EV', 'A real edge on these inputs, but a small one. It only holds if the fair price is right, so check where that number came from.'];
-    if (evPctVal < 0.05) return ['solid', 'Solid +EV', 'A healthy edge on these inputs. The stake above is what Kelly gives for it. The number is only as good as the fair price behind it.'];
+    if (evPctVal < 0.05) return ['solid', 'Solid +EV', 'A healthy edge on these inputs. The number is only as good as the fair price behind it.'];
     return ['strong', 'Strong +EV', 'A big edge on these inputs. Edges this size are often a stale line or a wrong fair price, so check both before you trust it.'];
   }
 
@@ -1867,16 +1881,18 @@
     bumps.forEach(b => {
       const tr = document.createElement('tr');
       if (b.highlight) tr.classList.add('highlight');
-      if (pTrue !== null && bookDec !== null && fullK !== null && bankroll > 0) {
+      if (pTrue !== null && bookDec !== null && fullK !== null) {
+        // The EV column needs no bankroll. Only the dollar columns do.
         const p = Math.max(0.0001, Math.min(0.9999, pTrue + b.delta));
         const ev = evPct(p, bookDec);
+        const hasRoll = bankroll > 0;
         const evD = (recStake !== null) ? recStake * ev : 0;
         const fk = fullKellyFraction(p, bookDec);
         const stk = Math.max(0, fk * bankroll * kFrac);
         tr.innerHTML = `<td>${b.label} (${(p * 100).toFixed(1)}%)</td>` +
                        `<td class="${ev >= 0 ? 'pos' : 'neg'}">${(ev >= 0 ? '+' : '') + (ev * 100).toFixed(2)}%</td>` +
-                       `<td class="${evD >= 0 ? 'pos' : 'neg'}">${fmtDollar(evD, 2)}</td>` +
-                       `<td>${fmtDollar(stk, 2)}</td>`;
+                       `<td class="${hasRoll ? (evD >= 0 ? 'pos' : 'neg') : ''}">${hasRoll ? fmtDollar(evD, 2) : '—'}</td>` +
+                       `<td>${hasRoll ? fmtDollar(stk, 2) : '—'}</td>`;
       } else {
         tr.innerHTML = `<td>${b.label}</td><td>—</td><td>—</td><td>—</td>`;
       }
@@ -1890,6 +1906,11 @@
     verdictBanner.className = 'verdict ' + vClass;
     verdictBanner.querySelector('.verdict-title').textContent = vTitle;
     verdictText.textContent = vBody;
+    const risk = riskLine(evPctVal, pTrue, bookDec);
+    ['xsRisk', 'verdictRisk'].forEach(id => {
+      const el = document.getElementById(id);
+      el.textContent = risk || ''; el.hidden = !risk;
+    });
 
     const closeAmer = parseAmerican(document.getElementById('closePrice').value);
     const closeDec = closeAmer !== null ? americanToDecimal(closeAmer) : null;
@@ -1966,6 +1987,8 @@
     document.getElementById('methodLabel').style.display = state.source === 'market' ? 'inline' : 'none';
     document.getElementById('methodInfo').style.display = state.source === 'market' ? 'block' : 'none';
     document.getElementById('sideToolbar').style.display = state.source === 'market' ? 'flex' : 'none';
+    sideNote('');
+    labelOffer();
     recompute();
   });
 
@@ -1977,13 +2000,29 @@
     recompute();
   });
 
+  function labelOffer() {
+    document.getElementById('bookPriceLabel').textContent = "Your book's price" + (state.source === 'market' ? ' on Side ' + state.side : '');
+  }
+  function sideNote(text) {
+    const n = document.getElementById('sideNote');
+    n.textContent = text || ''; n.hidden = !text;
+  }
+  // An offered price belongs to one side. Changing sides clears it, so a verdict never
+  // carries over to a bet the reader has not priced.
   document.getElementById('sideGroup').addEventListener('click', e => {
-    if (!e.target.classList.contains('pill')) return;
-    document.querySelectorAll('#sideGroup .pill').forEach(p => p.classList.remove('active'));
-    e.target.classList.add('active');
-    state.side = e.target.dataset.side;
+    const btn = e.target.closest('.pill');
+    if (!btn || btn.dataset.side === state.side) return;
+    const from = state.side, offer = document.getElementById('bookPrice'), old = offer.value.trim();
+    document.querySelectorAll('#sideGroup .pill').forEach(p => p.classList.toggle('active', p === btn));
+    state.side = btn.dataset.side;
+    offer.value = '';
+    document.getElementById('closePrice').value = '';
+    sideNote(old ? old + ' was the price on Side ' + from + ', so it was cleared. Type what your book offers on Side ' + state.side + '.' : '');
+    labelOffer();
+    if (window.__xrayExample) window.__xrayExample.sideChanged();
     recompute();
   });
+  document.getElementById('bookPrice').addEventListener('input', () => sideNote(''));
 
   document.getElementById('kellyGroup').addEventListener('click', e => {
     if (!e.target.classList.contains('pill')) return;
@@ -2009,19 +2048,38 @@
     if (el && el.tagName === 'SELECT') el.addEventListener('change', recompute);
   });
 
-  // The page opens on a worked example. Clearing it empties the three price boxes.
+  // The page opens on a worked example. Clearing it empties every sample number, the bankroll included.
+  // The sample bankroll stays labelled as a sample until the reader types in that box.
   (function () {
     const bar = document.getElementById('exampleBar');
+    const roll = document.getElementById('bankroll');
     const EX = { sharpA: '+105', sharpB: '-125', bookPrice: '+122' };
+    let rollTouched = false;
+    const replaced = {};   // which sample prices are gone: typed over, or cleared by a side change
+    // Keep saying "sample" until every sample price is gone, so a reader's own price is never
+    // judged against a sample market without a label.
+    function partial() {
+      if (bar.hidden) return;
+      if (Object.keys(EX).every(function (k) { return replaced[k]; })) { bar.hidden = true; return; }
+      const left = !replaced.sharpA && !replaced.sharpB ? 'The sharp market prices are' : (!replaced.sharpA || !replaced.sharpB) ? 'One sharp market price is' : "Your book's price is";
+      document.getElementById('exampleText').innerHTML = '<b>Sample numbers still in use.</b> ' + left + ' still from the example. Type over ' + (left.indexOf(' are') > 0 ? 'them' : 'it') + ', or clear it all.';
+    }
+    function rollNote() { document.getElementById('bankrollNote').hidden = !window.__xrayExample.sampleRoll(); }
+    window.__xrayExample = {
+      sampleRoll: function () { return !rollTouched && roll.value.trim() === '1000'; },
+      sideChanged: function () { replaced.bookPrice = true; partial(); }
+    };
     document.getElementById('exampleClear').addEventListener('click', function () {
-      Object.keys(EX).forEach(function (id) { document.getElementById(id).value = ''; });
+      Object.keys(EX).concat(['closePrice']).forEach(function (id) { document.getElementById(id).value = ''; });
+      if (window.__xrayExample.sampleRoll()) roll.value = '';
+      sideNote(''); rollNote();
       bar.hidden = true; recompute(); document.getElementById('sharpA').focus();
     });
+    roll.addEventListener('input', function () { rollTouched = true; rollNote(); window.__xraySync(); });
     Object.keys(EX).forEach(function (id) {
-      document.getElementById(id).addEventListener('input', function () {
-        if (Object.keys(EX).some(function (k) { return document.getElementById(k).value.trim() !== EX[k]; })) bar.hidden = true;
-      });
+      document.getElementById(id).addEventListener('input', function () { replaced[id] = true; partial(); });
     });
+    rollNote(); labelOffer();
   })();
 
   // Summary strip above the inputs. It mirrors the full results below, so it can never disagree with them.
@@ -2034,7 +2092,10 @@
       const title = banner.querySelector('.verdict-title').textContent.trim();
       const waiting = title === 'Awaiting inputs';
       strip.className = 'xs ' + cls;
-      document.getElementById('xsTitle').textContent = waiting ? 'Enter the prices below to get a read.' : title;
+      const needOffer = state.source === 'market' && txt('fairAmerA') !== '\u2014';
+      document.getElementById('xsTitle').textContent = !waiting ? title : needOffer ? "Type your book's price on Side " + state.side + '.' : 'Enter the prices below to get a read.';
+      const stakeText = txt('recStake');
+      document.getElementById('xsStakeL').textContent = waiting ? 'Stake' : stakeText === '\u2014' ? 'Add a bankroll' : window.__xrayExample.sampleRoll() && stakeText !== '$0' ? 'Stake on a sample $1,000' : 'Stake';
       const sideA = state.source === 'market' ? state.side === 'A' : true;
       document.getElementById('xsFair').textContent = waiting ? '\u2014' : txt(sideA ? 'fairAmerA' : 'fairAmerB');
       document.getElementById('xsEdge').textContent = waiting ? '\u2014' : txt('evPct');

@@ -540,3 +540,11 @@ body.bonus-page { padding: 0 0 2rem !important; align-items: stretch !important;
 .px-pair.make { border-top-color: rgba(255,255,255,0.09) !important; }
 .qc-result .qr-label { font-family: 'Space Grotesk', system-ui, sans-serif !important; font-size: 11.5px !important; color: #C3CCD8 !important; }
 .qc-result .qr-val.dim { color: #B4BECB !important; }
+
+/* The downside, stated right under the verdict strip */
+.xs-risk { margin: -2px 0 14px; padding: 12px 18px; border-radius: 14px; background: rgba(255,255,255,0.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09); font-size: 14.5px; font-weight: 400; line-height: 1.6; color: #D5DCE5; }
+.xs-risk[hidden], .side-note[hidden], .sample-note[hidden] { display: none; }
+.verdict-risk { margin-top: 12px; }
+.side-note { margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; background: rgba(255,138,61,0.10); box-shadow: inset 0 0 0 1.5px rgba(255,138,61,0.5); font-size: 14px; font-weight: 400; line-height: 1.55; color: #EEF2F6; }
+.sample-note { margin-top: 7px; font-size: 13px; line-height: 1.5; color: #FFC24B; }
+.inputs-master > .side-note, .inputs-master > .input-hint { grid-column: 1 / -1; }
