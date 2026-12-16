@@ -549,6 +549,10 @@ const toProb=o=>{const n=amerNum(o);if(!n)return null;return n>0?100/(n+100):Mat
 const fromProb=p=>{if(!p||p<=0||p>=1)return '—';const d=1/p;const a=d<2?-100/(d-1):(d-1)*100;return (a>0?'+':'')+Math.round(a);};
 const fmtOdds=o=>{const n=amerNum(o);return n==null?'—':(n>0?'+':'')+n;};
 function devigPower(pa,pb){ if(!pa||!pb)return null; let lo=0,hi=10; for(let i=0;i<60;i++){const k=(lo+hi)/2; if(Math.pow(pa,k)+Math.pow(pb,k)>1)lo=k;else hi=k;} const k=(lo+hi)/2; return [Math.pow(pa,k),Math.pow(pb,k)]; }
+// Sister books on one odds engine post identical numbers (BetRivers, SugarHouse and Bally Bet are all Kambi prices): they count once toward the floor.
+const OPERATOR={sugarhouse:'kambi',betrivers:'kambi',ballybet:'kambi'};
+const opOf=b=>OPERATOR[b]||b;
+function sideOps(bk,side){ const s=new Set(); for(const [b,[o,u]] of Object.entries(bk||{})){ if((side==null?(typeof SIDE!=='undefined'&&SIDE):side)?u:o) s.add(opOf(b)); } return s.size; }   // distinct operators quoting the side being graded (page-global SIDE: 0 over, 1 under)
 const MIN_BOOKS=3;   // a main line needs this many books quoting that number (Rob, 2026-12-16); NFL anytime TD is exempt, one book is how the feed carries it
 function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
   if(market==='touchdowns'&&lad['0.5']) return 0.5;
@@ -559,12 +563,12 @@ function mainLine(lad,market){ // the main line: the number most books quote on 
     const p=fo.length?median(fo):median(ro); if(p==null) continue;
     const d=Math.abs(p-0.5); if(fo.length>bt||(fo.length===bt&&d<bd)){bt=fo.length;bd=d;best=k;}
   }
-  if(best!=null&&Object.keys(lad[best]).length<MIN_BOOKS) return null;   // one or two books on a number is not a market line: treat the prop as unposted
+  if(best!=null&&sideOps(lad[best])<MIN_BOOKS) return null;   // the floor counts distinct operators quoting the side being graded; fewer means the prop is unposted on that side
   return best==null?null:parseFloat(best);
 }
 function priceAt(lad,line){ const bk=lad[String(line)]||null; if(!bk) return null; let bo=null,bu=null; const fo=[];
   for(const [b,[o,u]] of Object.entries(bk)){ if(o&&(!bo||toDec(o)>toDec(bo[1]))) bo=[b,o]; if(u&&(!bu||toDec(u)>toDec(bu[1]))) bu=[b,u]; if(o&&u){ const f=devigPower(toProb(o),toProb(u)); if(f) fo.push(f[0]); } }
-  return {bestOver:bo,bestUnder:bu,fairOver:median(fo),nTwo:fo.length,n:Object.keys(bk).length}; }
+  return {bestOver:bo,bestUnder:bu,fairOver:median(fo),nTwo:fo.length,n:Object.keys(bk).length,nSide:sideOps(bk)}; }
 let ODDS=null,ODDS_IDX=null;
 function indexOdds(){ ODDS_IDX={}; if(!ODDS) return;
   for(const k of Object.keys(ODDS.players)){ const [nm,tm0]=k.split('|'); const tm=teamCode(tm0); const n=normName(nm);
@@ -876,7 +880,7 @@ function renderTable(){
   }));
   const SNAME={player:'player',game:'game',prop:'prop',line:'line',best:'best price',fair:'fair price',l5:'L5',l10:'L10',l20:'L20',vsl:'vs line',sea:IDX.seasonLabel,prev:IDX.prevSeasonLabel,vt:'similar-D',last:'last game',avg5:'avg5',mu:'matchup rank',rep:'report'};
   const anyPrevMu=rows.some(r=>r.muPrev);
-  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line'+(liveOn()?' · live lines only: every row is a prop at least '+MIN_BOOKS+' books post right now':', or their own number in blue (median of their last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable'))+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):(liveOn()?'No lines posted yet for '+(GAME?'this game':'this date')+'. Books usually post the night before. Switch to All players to read every rostered player against their own number.':'No eligible players for this game yet.');
+  document.getElementById('slateNote').textContent=rows.length?rows.length+' props'+(allGames?' across '+gamesOnDate(DATE).length+' games':'')+' · '+(SORT?'sorted by '+SNAME[SORT.k]+(SORT.dir===1?' (best first)':' (worst first)')+', click again to flip, a third time to reset':'sorted by L10 then L5 · click any column to sort')+' · '+(SIDE?'graded as unders':'graded as overs')+' against the market\'s main line'+(liveOn()?' · live lines only: every row is a prop at least '+MIN_BOOKS+' separate books post on the '+(SIDE?'under':'over')+' right now':', or their own number in blue (median of their last 20 played) where no book posts one'+(ODDS?' · '+rows.filter(r=>r.mkt).length+' with a live line':' · lines feed unavailable'))+' · players under '+MIN_AVG_MIN+' minutes a night are left off · '+(PO?'playoffs included':'regular season only')+(anyPrevMu?' · * matchup rank from last season\'s final table until the opponent has five games':''):(liveOn()?'No lines posted yet for '+(GAME?'this game':'this date')+'. Books usually post the night before. Switch to All players to read every rostered player against their own number.':'No eligible players for this game yet.');
 }
 (function(){ var loadedAt=Date.now(); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&Date.now()-loadedAt>60*60*1000) location.reload(); }); })();
 boot();

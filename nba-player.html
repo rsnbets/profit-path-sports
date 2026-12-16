@@ -686,6 +686,10 @@ function findLadders(){
 function lastUnique(last,team){ let c=0; for(const p of (IDX&&IDX.players)||[]){ if(p[2]===team&&normName(p[1]).split(' ').slice(-1)[0]===last) c++; } return c===1; }
 
 function ladderFor(key){ const m=MKT[key]; return (LAD&&m&&LAD[m])||null; }
+// Sister books on one odds engine post identical numbers (BetRivers, SugarHouse and Bally Bet are all Kambi prices): they count once toward the floor.
+const OPERATOR={sugarhouse:'kambi',betrivers:'kambi',ballybet:'kambi'};
+const opOf=b=>OPERATOR[b]||b;
+function sideOps(bk,side){ const s=new Set(); for(const [b,[o,u]] of Object.entries(bk||{})){ if((side==null?(typeof SIDE!=='undefined'&&SIDE):side)?u:o) s.add(opOf(b)); } return s.size; }   // distinct operators quoting the side being graded (page-global SIDE: 0 over, 1 under)
 const MIN_BOOKS=3;   // a main line needs this many books quoting that number (Rob, 2026-12-16); NFL anytime TD is exempt, one book is how the feed carries it
 function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
   if(market==='touchdowns'&&lad['0.5']) return 0.5;
@@ -696,7 +700,7 @@ function mainLine(lad,market){ // the main line: the number most books quote on 
     const p=fo.length?median(fo):median(ro); if(p==null) continue;
     const d=Math.abs(p-0.5); if(fo.length>bt||(fo.length===bt&&d<bd)){bt=fo.length;bd=d;best=k;}
   }
-  if(best!=null&&Object.keys(lad[best]).length<MIN_BOOKS) return null;   // one or two books on a number is not a market line: treat the prop as unposted
+  if(best!=null&&sideOps(lad[best])<MIN_BOOKS) return null;   // the floor counts distinct operators quoting the side being graded; fewer means the prop is unposted on that side
   return best==null?null:parseFloat(best);
 }
 function priceAt(lad,line){ // -> {bestOver:[book,odds], bestUnder, fairOver, nTwo, n}
@@ -707,7 +711,7 @@ function priceAt(lad,line){ // -> {bestOver:[book,odds], bestUnder, fairOver, nT
     if(bookOK(b)&&u&&(!bu||toDec(u)>toDec(bu[1]))) bu=[b,u];
     if(o&&u){ const f=devigPower(toProb(o),toProb(u)); if(f) fo.push(f[0]); }
   }
-  return {bestOver:bo,bestUnder:bu,fairOver:median(fo),nTwo:fo.length,n:Object.keys(bk).length};
+  return {bestOver:bo,bestUnder:bu,fairOver:median(fo),nTwo:fo.length,n:Object.keys(bk).length,nSide:sideOps(bk)};
 }
 
 let IDX=null,F={},SHARD=null,PROP=null,LINE=0.5,STEP=1,SIDE=0,WINSEL='l10',WINDOWS_MAP={},GAMESEL=null,CMPOPEN=false;
@@ -879,8 +883,8 @@ function lineCard(){
   const mine=p?(SIDE?p.bestUnder:p.bestOver):null; const fair=p&&p.fairOver!=null?(SIDE?1-p.fairOver:p.fairOver):null;
   const ev=(fair!=null&&mine)?fair*toDec(mine[1])-1:null; const ml=mainLine(lad);
   const cls=ev==null?'off':ev>0?'soft':ev<-0.04?'tough':'mid';
-  if(FREE_NO_ODDS) return '<div class="mu-card off"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div><div class="mu-big">'+sideTxt+'</div><div class="mu-sub">'+(p?'posted at '+p.n+' book'+(p.n===1?'':'s'):'no book posts this number')+'</div></div>';
-  return '<div class="mu-card '+cls+'"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':' <span class="mu-tag">main line</span>')+'</div>'
+  if(FREE_NO_ODDS) return '<div class="mu-card off"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':(ml!=null?' <span class="mu-tag">main line</span>':' <span class="mu-tag">no market line</span>'))+'</div><div class="mu-big">'+sideTxt+'</div><div class="mu-sub">'+(p?'posted at '+p.nSide+' book'+(p.nSide===1?'':'s')+' on the '+(SIDE?'under':'over')+(p.nSide<MIN_BOOKS?' · under the '+MIN_BOOKS+'-book floor, so not a market line':''):'no book posts this number')+'</div></div>';
+  return '<div class="mu-card '+cls+'"><div class="mu-k">Line · '+esc(PROP.label)+(ml!=null&&ml!==LINE?' <span class="mu-tag">alt · main '+(SIDE?'U':'O')+ml+'</span>':(ml!=null?' <span class="mu-tag">main line</span>':' <span class="mu-tag">no market line</span>'))+'</div>'
     +'<div class="mu-big">'+sideTxt+(mine?' <span class="mu-odds">'+fmtOdds(mine[1])+'</span>':'')+'</div>'
     +'<div class="mu-sub">'+(mine?'best at <strong>'+esc(bookName(mine[0]))+'</strong>':'no book quotes this side')+(fair!=null?' · fair <strong>'+fromProb(fair)+'</strong>':'')+(ev!=null?' · EV <strong class="'+(ev>0?'ev-pos':'ev-neg')+'">'+(ev>0?'+':'')+(100*ev).toFixed(1)+'%</strong>':'')+'</div></div>';
 }
