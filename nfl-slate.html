@@ -757,11 +757,13 @@ function renderGameSelect(){
   sel.value=GAME?gameKey(GAME):'all';
   sel.onchange=()=>{ const v=sel.value; selectGame(v==='all'?null:ODDS.games.find(g=>gameKey(g)===v)); };
 }
+function feedLastCount(last,tm){ let c=0; for(const k of Object.keys(ODDS.players)){ const [nm,t]=k.split('|'); if(t===tm&&normName(nm).split(' ').slice(-1)[0]===last) c++; } return c; }
 function playersInGame(g){ // -> [{key, name, team, ladders, idx:[id,name,team,pos,active]|null, g}]
   const out=[];
   for(const [key,lad] of Object.entries(ODDS.players)){ const [nm,tm]=key.split('|'); if(tm!==g.away&&tm!==g.home) continue;
-    const n=normName(nm); let c=NAMEIDX[n+'|'+tm]||NAMEIDX['last:'+n.split(' ').slice(-1)[0]+'|'+tm]||[];
-    out.push({key,name:nm,team:tm,ladders:lad,idx:c.length===1?c[0]:(c[0]||null),g}); }
+    const n=normName(nm); let c=NAMEIDX[n+'|'+tm]||[];
+    if(!c.length){ const last=n.split(' ').slice(-1)[0]; const r=NAMEIDX['last:'+last+'|'+tm]||[]; c=(r.length===1&&feedLastCount(last,tm)===1)?r:[]; }   // last name stands in only when unique on the team on both sides
+    out.push({key,name:nm,team:tm,ladders:lad,idx:c[0]||null,g}); }
   return out;
 }
 const playersSel=()=>gamesSel().flatMap(playersInGame);

@@ -685,9 +685,13 @@ function findLadders(){
   if(!ks.length){ // first-name variants (Josh/Joshua): match on last name + team
     const last=n.split(' ').slice(-1)[0];
     ks=Object.keys(ODDS.players).filter(k=>k.endsWith('|'+SHARD.team)&&normName(k.split('|')[0]).split(' ').slice(-1)[0]===last);
+    if(ks.length!==1||!lastUnique(last,SHARD.team)) return null;   // only when that last name is unique on the team, both in the feed and on the roster
   }
-  return ks.length===1?ODDS.players[ks[0]]:(ks.length?ODDS.players[ks[0]]:null);
+  return ks.length?ODDS.players[ks[0]]:null;
 }
+// last-name fallback guard: a last name may stand in for a full name only when it is unique on that team on the roster side (Jevon Carter and Wendell Carter Jr. are both ORL; Jevon must not inherit Wendell's ladder)
+function lastUnique(last,team){ let c=0; for(const p of (IDX&&IDX.players)||[]){ if(p[2]===team&&normName(p[1]).split(' ').slice(-1)[0]===last) c++; } return c===1; }
+
 function ladderFor(key){ const m=MKT[key]; return (LAD&&m&&LAD[m])||null; }
 function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
   if(market==='touchdowns'&&lad['0.5']) return 0.5;
