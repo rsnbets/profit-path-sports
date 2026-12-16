@@ -891,58 +891,11 @@
 
   <div class="body">
 
-    <div class="uses">
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Find the fair price</b>
-        <p>A market at −175 / +135 has the book's cut built in. Take it out and the fair price is −156 / +156.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>See what the book charges</b>
-        <p>That same market holds 5.83%. A lower hold means a cheaper market to bet into.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Devig an exchange market</b>
-        <p>Type both sides in cents. Prices of 54¢ and 48¢ come out to a fair 53% and 47%.</p>
-      </div>
-    </div>
 
-    <div class="xs thin" id="devigSummary" aria-live="polite">
-      <div class="xs-main"><span class="xs-eyebrow">Fair price</span><span class="xs-title" id="xsTitle">Enter both sides to get the fair price.</span></div>
-      <div class="xs-stats">
-        <div><b id="xsP1">—</b><i>Side 1 chance</i></div>
-        <div><b id="xsP2">—</b><i>Side 2 chance</i></div>
-        <div><b id="xsHold">—</b><i>Book's hold</i></div>
-      </div>
-      <div class="xs-gauge" id="xsGauge" hidden>
-        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
-        <div class="gauge-scale"><span id="xsSplitL">Side 1</span><span id="xsSplitR">Side 2</span></div>
-      </div>
-    </div>
 
     <div class="step" id="step1">
 
-      <div class="sub-toolbar">
-        <span class="sub-label">Method</span>
-        <div class="pill-group" id="methodGroup">
-          <button class="pill active" data-method="power">Power</button>
-          <button class="pill" data-method="proportional">Proportional</button>
-          <button class="pill" data-method="additive">Additive</button>
-        </div>
-      </div>
 
-      <details class="method-info" id="methodInfo">
-        <summary>Power, Proportional, Additive: which method?</summary>
-        <div class="method-info-body">
-          <p>All three strip the bookmaker's vig out of a two-way market. They just split it differently.</p>
-          <p><strong>Power</strong> (default) solves for an exponent that pulls both sides down until they sum to exactly 100%. It is the method every PPS tool uses, because it handles lopsided markets (heavy favorites and longshots) better than the others. Start here.</p>
-          <p><strong>Proportional</strong> removes the vig in proportion to each side's price. It is the most common method on other sites, so use it when you want to match their number.</p>
-          <p><strong>Additive</strong> removes an equal slice of vig from each side. It gives underdogs slightly less fair probability than Proportional does, and favorites slightly more.</p>
-          <p>On balanced markets (around −110 / −110) all three land within a fraction of a percent of each other. They diverge on lopsided lines. <strong>If switching methods flips your read, treat the edge as fragile</strong> and lean toward passing.</p>
-        </div>
-      </details>
 
       <div class="devig-inputs">
         <div class="input-cell">
@@ -957,6 +910,39 @@
       <div class="input-hint">
         American (−175), decimal (1.57), percent (63.64%) or cents (64 or 0.64). The format is detected for you.
       </div>
+
+      <!-- The answer, right under the last box -->
+    <div class="xs thin" id="devigSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">Fair price</span><span class="xs-title" id="xsTitle">Enter both sides to get the fair price.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsP1">—</b><i>Side 1 chance</i></div>
+        <div><b id="xsP2">—</b><i>Side 2 chance</i></div>
+        <div><b id="xsHold">—</b><i>Book's hold</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
+        <div class="gauge-scale"><span id="xsSplitL">Side 1</span><span id="xsSplitR">Side 2</span></div>
+      </div>
+    </div>
+
+      <div class="sub-toolbar">
+        <span class="sub-label">Method</span>
+        <div class="pill-group" id="methodGroup">
+          <button class="pill active" data-method="power">Power</button>
+          <button class="pill" data-method="proportional">Proportional</button>
+          <button class="pill" data-method="additive">Additive</button>
+        </div>
+      </div>
+      <details class="method-info" id="methodInfo">
+        <summary>Power, Proportional, Additive: which method?</summary>
+        <div class="method-info-body">
+          <p>All three strip the bookmaker's vig out of a two-way market. They just split it differently.</p>
+          <p><strong>Power</strong> (default) solves for an exponent that pulls both sides down until they sum to exactly 100%. It is the method every PPS tool uses, because it handles lopsided markets (heavy favorites and longshots) better than the others. Start here.</p>
+          <p><strong>Proportional</strong> removes the vig in proportion to each side's price. It is the most common method on other sites, so use it when you want to match their number.</p>
+          <p><strong>Additive</strong> removes an equal slice of vig from each side. It gives underdogs slightly less fair probability than Proportional does, and favorites slightly more.</p>
+          <p>On balanced markets (around −110 / −110) all three land within a fraction of a percent of each other. They diverge on lopsided lines. <strong>If switching methods flips your read, treat the edge as fragile</strong> and lean toward passing.</p>
+        </div>
+      </details>
 
       <div class="output-section">
         <div class="output-section-head">
@@ -1003,6 +989,25 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- What it is and why to use it. Below the calculator, so the boxes come first. -->
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Find the fair price</b>
+        <p>A market at −175 / +135 has the book's cut built in. Take it out and the fair price is −156 / +156.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See what the book charges</b>
+        <p>That same market holds 5.83%. A lower hold means a cheaper market to bet into.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Devig an exchange market</b>
+        <p>Type both sides in cents. Prices of 54¢ and 48¢ come out to a fair 53% and 47%.</p>
+      </div>
     </div>
 
     <!-- Education — collapsed, opt-in -->

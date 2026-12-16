@@ -274,41 +274,11 @@
 
   <div class="before-note">
     <span class="before-k">Before you bet</span>
-    <p><strong>Run this before you place either bet.</strong> The hedge stake depends on both prices. Once the bonus bet is placed its price is fixed, and if the other side has moved by then, the cash you end up with moves too.</p>
+    <p><strong>Run this before you place either bet.</strong></p>
   </div>
 
-  <div class="uses">
-    <div class="use">
-      <span class="use-k">Use it to</span>
-      <b>Turn a bonus into cash</b>
-      <p>A $100 bonus bet at +400, hedged at −450 on the other side, turns into $72.73 whichever side wins.</p>
-    </div>
-    <div class="use">
-      <span class="use-k">Use it to</span>
-      <b>See why long odds convert better</b>
-      <p>Put the same $100 bonus on +100, hedge at −120, and it turns into $45.45.</p>
-    </div>
-    <div class="use">
-      <span class="use-k">Use it to</span>
-      <b>Get the hedge stake</b>
-      <p>Exact to the cent, plus a whole-dollar version that is quicker to place.</p>
-    </div>
-  </div>
 
-  <div class="xs thin" id="bonusSummary" aria-live="polite">
-    <div class="xs-main"><span class="xs-eyebrow">This bonus turns into</span><span class="xs-title" id="xsTitle">Enter the bonus and both prices.</span></div>
-    <div class="xs-stats">
-      <div><b id="xsHedge">—</b><i>Hedge stake</i></div>
-      <div><b id="xsRate">—</b><i>Of face value</i></div>
-      <div><b id="xsPay">—</b><i>Bonus payout</i></div>
-    </div>
-    <div class="xs-gauge" id="xsGauge" hidden>
-      <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid" style="left:70%"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
-      <div class="gauge-scale tri"><span>0%</span><span style="margin-left:40%">70%</span><span>100%</span></div>
-    </div>
-  </div>
 
-  <div class="status-bar" id="statusBar">Enter your bonus details to calculate conversion rate</div>
 
   <div class="section">
     <div class="section-label">The bonus</div>
@@ -331,6 +301,22 @@
     </div>
     <div class="form-note">Prices accept American odds (+400, −450) or an exchange price in cents (20 or 20¢). Exchange fees are not included.</div>
   </div>
+
+  <!-- The answer, right under the last box -->
+  <div class="xs thin" id="bonusSummary" aria-live="polite">
+    <div class="xs-main"><span class="xs-eyebrow">This bonus turns into</span><span class="xs-title" id="xsTitle">Enter the bonus and both prices.</span></div>
+    <div class="xs-stats">
+      <div><b id="xsHedge">—</b><i>Hedge stake</i></div>
+      <div><b id="xsRate">—</b><i>Of face value</i></div>
+      <div><b id="xsPay">—</b><i>Bonus payout</i></div>
+    </div>
+    <div class="xs-gauge" id="xsGauge" hidden>
+      <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid" style="left:70%"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+      <div class="gauge-scale tri"><span>0%</span><span style="margin-left:40%">70%</span><span>100%</span></div>
+    </div>
+  </div>
+  <p class="xs-risk">The hedge stake depends on both prices. Once the bonus bet is placed its price is fixed, and if the other side has moved by then, the cash you end up with moves too.</p>
+  <div class="status-bar" id="statusBar">Enter your bonus details to calculate conversion rate</div>
 
   <div class="section">
     <div class="section-label">What to stake</div>
@@ -383,6 +369,26 @@
       </div>
     </div>
   </div>
+
+  <!-- Why to use it. Below the calculator, so the boxes come first. -->
+  <div class="uses">
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>Turn a bonus into cash</b>
+      <p>A $100 bonus bet at +400, hedged at −450 on the other side, turns into $72.73 whichever side wins.</p>
+    </div>
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>See why long odds convert better</b>
+      <p>Put the same $100 bonus on +100, hedge at −120, and it turns into $45.45.</p>
+    </div>
+    <div class="use">
+      <span class="use-k">Use it to</span>
+      <b>Get the hedge stake</b>
+      <p>Exact to the cent, plus a whole-dollar version that is quicker to place.</p>
+    </div>
+  </div>
+
 </div>
 
 <div data-pps-ask data-tags="calc-user" data-source="bonus-converter"></div>

@@ -552,3 +552,37 @@ body.bonus-page { padding: 0 0 2rem !important; align-items: stretch !important;
 /* Verdict strip placed inside a step card, right under the price boxes */
 .step > .xs { margin: 18px 0 10px; background: linear-gradient(160deg, #1a2233, #0d1119) !important; }
 #aboutXray { margin-top: 34px; scroll-margin-top: 90px; }
+
+/* ───── Boxes first (2026-12-16): phones get the inputs onto the first screen ───── */
+.step > .xs-risk { margin: 0 0 12px; }
+.card > .body > .tool-redirect { margin: 30px auto 0 !important; }
+.pl-wrap .uses { margin-top: 18px; }
+.sub-label-2 { margin-left: 14px; }
+.sh-back { color: #B4BECB !important; }
+@media (max-width: 640px) {
+  body:not(.bonus-page) > .card { padding-top: 18px !important; }
+  .header { margin-bottom: 16px !important; }
+  .header-meta { margin-bottom: 10px !important; gap: 10px !important; }
+  .header .help-pill, .sh-help { display: none !important; }
+  .header h1, .sh-h1 { font-size: 44px !important; }
+  .tagline, .sh-tagline { font-size: 15px !important; line-height: 1.35 !important; }
+  .tagline > span + span { display: none !important; }
+  .step { padding: 18px 16px !important; }
+  .step-head { margin-bottom: 12px !important; }
+  .before-note { flex-direction: row !important; align-items: center !important; gap: 10px !important; padding: 10px 12px !important; margin: 0 0 10px !important; }
+  .before-note p { font-size: 13.5px !important; line-height: 1.4 !important; }
+  .before-k { margin-top: 0 !important; font-size: 11px !important; padding: 5px 8px !important; white-space: normal !important; text-align: center; }
+  /* Two boxes to a row, the odd one out full width */
+  .step .inputs-grid, .bonus-page .inputs-grid, .step .devig-inputs, .step .convert-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; align-items: end; }
+  .step .inputs-grid.cols-1 { grid-template-columns: 1fr !important; }
+  .step .inputs-grid > :last-child:nth-child(odd), .bonus-page .inputs-grid > :last-child:nth-child(odd), #hedgeOddsCell, #needCell { grid-column: 1 / -1; }
+  .input-cell label, .convert-cell label, .bonus-page .input-label { letter-spacing: .05em !important; }
+  .step .input-cell input, .step .convert-cell input { font-size: 22px !important; }
+  .step .pill { padding: 9px 12px !important; }
+  .sub-label-2 { margin-left: 0 !important; }
+  .title-row { justify-content: center; }
+  .header h1, .sh-h1 { width: 100%; text-align: center !important; }
+  .sh { padding-top: 18px !important; margin-bottom: 16px !important; }
+  .sh-meta { margin-bottom: 10px !important; gap: 6px 12px !important; }
+  .strip-page .leg-num { white-space: nowrap; }
+}

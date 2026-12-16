@@ -820,36 +820,7 @@
 
   <div class="body">
 
-    <div class="uses">
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Find the implied probability</b>
-        <p>Every price has a win rate hidden in it. At −110 you need to win 52.38% of the time just to break even.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Turn exchange prices into odds</b>
-        <p>Betting exchanges quote prices in cents. A price of 40¢ is the same as +150 at a sportsbook.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Compare two prices</b>
-        <p>One book shows −120 and another shows 1.87. Put both in one format to see which pays more.</p>
-      </div>
-    </div>
 
-    <div class="xs thin" id="oddsSummary" aria-live="polite">
-      <div class="xs-main"><span class="xs-eyebrow">This price needs</span><span class="xs-title" id="xsTitle">Type odds in any box.</span></div>
-      <div class="xs-stats">
-        <div><b id="xsAm">—</b><i>American</i></div>
-        <div><b id="xsDec">—</b><i>Decimal</i></div>
-        <div><b id="xsWin">—</b><i>To win</i></div>
-      </div>
-      <div class="xs-gauge" id="xsGauge" hidden>
-        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
-        <div class="gauge-scale"><span>0%</span><span>50%</span><span>100%</span></div>
-      </div>
-    </div>
 
     <div class="step" id="step1">
 
@@ -871,6 +842,20 @@
           <input type="text" id="oddsFractional" inputmode="text" spellcheck="false" autocomplete="off" value="1/1">
         </div>
       </div>
+
+      <!-- The answer, right under the last box -->
+    <div class="xs thin" id="oddsSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This price needs</span><span class="xs-title" id="xsTitle">Type odds in any box.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsAm">—</b><i>American</i></div>
+        <div><b id="xsDec">—</b><i>Decimal</i></div>
+        <div><b id="xsWin">—</b><i>To win</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill" style="left:0"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+    </div>
 
       <div class="output-section">
         <div class="output-section-head">
@@ -894,6 +879,25 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- What it is and why to use it. Below the calculator, so the boxes come first. -->
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Find the implied probability</b>
+        <p>Every price has a win rate hidden in it. At −110 you need to win 52.38% of the time just to break even.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Turn exchange prices into odds</b>
+        <p>Betting exchanges quote prices in cents. A price of 40¢ is the same as +150 at a sportsbook.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Compare two prices</b>
+        <p>One book shows −120 and another shows 1.87. Put both in one format to see which pays more.</p>
+      </div>
     </div>
 
     <!-- Education — collapsed, opt-in -->

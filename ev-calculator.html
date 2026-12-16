@@ -756,45 +756,11 @@
     </p>
   </div>
 
-  <div class="plain-intro">
-    <span class="plain-intro-label">In plain English</span>
-    <p>Every bet has a <strong>true price</strong>: what it should cost if the odds were fair. When the price you're offered is better than the true one, the bet makes money over time. This tool measures that gap and tells you if a bet is <strong>worth making</strong>.</p>
-  </div>
 
   <div class="body">
 
-    <div class="uses">
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Check a price before you bet</b>
-        <p>Type your price and the fair price. See whether the bet makes or loses money over time.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Price an exchange bet</b>
-        <p>Buying at 48¢ when the fair chance is 52%? That is an edge of 8.33%.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>See what an edge is worth</b>
-        <p>A 4% edge on a $100 stake is worth about $4 a bet over the long run.</p>
-      </div>
-    </div>
 
-    <div class="xs thin" id="evSummary" aria-live="polite">
-      <div class="xs-main"><span class="xs-eyebrow">The read</span><span class="xs-title" id="xsTitle">Enter two prices to get a read.</span></div>
-      <div class="xs-stats">
-        <div><b id="xsEdge">—</b><i>Your edge</i></div>
-        <div><b id="xsEv">—</b><i>EV on stake</i></div>
-        <div><b id="xsStake">—</b><i>Kelly stake</i></div>
-      </div>
-      <div class="xs-gauge" id="xsGauge" hidden>
-        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
-        <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
-      </div>
-    </div>
 
-    <p class="xs-risk" id="xsRisk" hidden></p>
 
     <div class="step" id="step1">
       <div class="step-head">
@@ -831,6 +797,21 @@
       <div class="input-hint" id="hintOdds">
         Odds accept <b><a class="gloss" href="/coming-soon.html">American<span class="gloss-pop"><b>American odds</b>: the +/− format US books use. <b>−110</b> means risk $110 to win $100; a plus number means risk $100 to win that much.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (−110) or <b><a class="gloss" href="/coming-soon.html">decimal<span class="gloss-pop"><b>Decimal odds</b>: one number showing your total return per $1 staked. <b>1.91</b> means a $1 bet pays back $1.91, your stake included.<span class="gloss-link">Lessons are coming soon →</span></span></a></b> (1.91). Don't have a fair price? Strip the <a class="gloss" href="/coming-soon.html">vig<span class="gloss-pop"><b>Vig</b> (juice): the sportsbook's built-in cut, baked into every price. The "fair" price is what's left once you take the vig back out.<span class="gloss-link">Lessons are coming soon →</span></span></a> with the <a href="/devig_calculator.html">Devig Calculator</a> first.
       </div>
+
+      <!-- The answer, right under the last box -->
+    <div class="xs thin" id="evSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The read</span><span class="xs-title" id="xsTitle">Enter two prices to get a read.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsEdge">—</b><i>Your edge</i></div>
+        <div><b id="xsEv">—</b><i>EV on stake</i></div>
+        <div><b id="xsStake">—</b><i>Kelly stake</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="gauge"><span class="gauge-fill" id="xsGaugeFill"></span><span class="gauge-mid"></span><span class="gauge-dot" id="xsGaugeDot"></span></div>
+        <div class="gauge-scale"><span>−8%</span><span>0</span><span>+8%</span></div>
+      </div>
+    </div>
+    <p class="xs-risk" id="xsRisk" hidden></p>
 
       <div class="output-section">
         <div class="output-section-head">
@@ -919,6 +900,30 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- What it is and why to use it. Below the calculator, so the boxes come first. -->
+    <div class="plain-intro">
+    <span class="plain-intro-label">In plain English</span>
+    <p>Every bet has a <strong>true price</strong>: what it should cost if the odds were fair. When the price you're offered is better than the true one, the bet makes money over time. This tool measures that gap and tells you if a bet is <strong>worth making</strong>.</p>
+  </div>
+
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Check a price before you bet</b>
+        <p>Type your price and the fair price. See whether the bet makes or loses money over time.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Price an exchange bet</b>
+        <p>Buying at 48¢ when the fair chance is 52%? That is an edge of 8.33%.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>See what an edge is worth</b>
+        <p>A 4% edge on a $100 stake is worth about $4 a bet over the long run.</p>
+      </div>
     </div>
 
     <!-- HOW TO -->

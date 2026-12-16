@@ -950,44 +950,15 @@
     </p>
   </div>
 
-  <p class="tool-redirect">Here to cash out a <strong>bonus bet</strong>? A bonus bet isn't a hedge. It's a separate play with its own tool. Head to the <a href="/bonus-converter.html">Bonus Converter</a> instead.</p>
 
   <div class="body">
 
     <div class="before-note">
       <span class="before-k">Before you bet</span>
-      <p><strong>Run this before you place the hedge.</strong> Your original bet is already set. The hedge price is the number that can still move, so check it again right before you bet. If it has changed, type the new price and use the new stake.</p>
+      <p><strong>Run this before you place the hedge.</strong></p>
     </div>
 
-    <div class="uses">
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Lock in a result</b>
-        <p>You have $100 at +250 and the other side is +150. Put $140 on the hedge and you make $110 either way.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Hedge part of it</b>
-        <p>Slide to any point between letting it ride and a full hedge. See both results before you choose.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Know what price to wait for</b>
-        <p>Want $125 either way on that same bet? Hold out for +180 on the other side.</p>
-      </div>
-    </div>
 
-    <div class="xs thin" id="hedgeSummary" aria-live="polite">
-      <div class="xs-main"><span class="xs-eyebrow">The hedge</span><span class="xs-title" id="xsTitle">Enter your bet and the hedge price.</span></div>
-      <div class="xs-stats">
-        <div><b id="xsA">—</b><i>If original wins</i></div>
-        <div><b id="xsB">—</b><i>If hedge wins</i></div>
-        <div><b id="xsRoi">—</b><i id="xsRoiL">Hedged</i></div>
-      </div>
-      <div class="xs-gauge" id="xsGauge" hidden>
-        <div class="segs" id="xsSegs"></div>
-      </div>
-    </div>
 
     <div class="step" id="step1">
       <div class="sub-toolbar">
@@ -1020,6 +991,20 @@
       <div class="input-hint">
         Prices accept American (+250), decimal (3.50) or an exchange price in cents (40 or 40¢). Exchange fees are not included.
       </div>
+
+      <!-- The answer, right under the last box -->
+    <div class="xs thin" id="hedgeSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">The hedge</span><span class="xs-title" id="xsTitle">Enter your bet and the hedge price.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsA">—</b><i>If original wins</i></div>
+        <div><b id="xsB">—</b><i>If hedge wins</i></div>
+        <div><b id="xsRoi">—</b><i id="xsRoiL">Hedged</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="segs" id="xsSegs"></div>
+      </div>
+    </div>
+    <p class="xs-risk">Your original bet is already set. The hedge price is the number that can still move, so check it again right before you bet. If it has changed, type the new price and use the new stake.</p>
 
       <!-- I know the hedge price: one slider, three linked numbers -->
       <div class="output-section" id="priceSection">
@@ -1111,6 +1096,27 @@
 
     </div>
 
+
+    <!-- What it is and why to use it. Below the calculator, so the boxes come first. -->
+    <p class="tool-redirect">Here to cash out a <strong>bonus bet</strong>? A bonus bet isn't a hedge. It's a separate play with its own tool. Head to the <a href="/bonus-converter.html">Bonus Converter</a> instead.</p>
+
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Lock in a result</b>
+        <p>You have $100 at +250 and the other side is +150. Put $140 on the hedge and you make $110 either way.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Hedge part of it</b>
+        <p>Slide to any point between letting it ride and a full hedge. See both results before you choose.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Know what price to wait for</b>
+        <p>Want $125 either way on that same bet? Hold out for +180 on the other side.</p>
+      </div>
+    </div>
 
     <!-- Education — collapsed, opt-in -->
     <div class="edu-pills">

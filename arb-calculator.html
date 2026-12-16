@@ -854,39 +854,10 @@
 
     <div class="before-note">
       <span class="before-k">Before you bet</span>
-      <p><strong>Run this before you place either side.</strong> An arb only works if you get both prices. If one moves after you have placed the other, the profit shrinks or turns into a loss. Check both prices, then place the two bets back to back.</p>
+      <p><strong>Run this before you place either side.</strong></p>
     </div>
 
-    <div class="uses">
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Check whether an arb is real</b>
-        <p>Book 1 has −650 and Book 2 has +1100 on the other side. Those prices add up to 95%. Anything under 100% is an arb.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Split the stake</b>
-        <p>On $100, put $91.23 on Book 1 and $8.77 on Book 2. You make $5.26 whichever side wins.</p>
-      </div>
-      <div class="use">
-        <span class="use-k">Use it to</span>
-        <b>Finish one you started</b>
-        <p>Already placed one side? Enter that stake and get the amount for the other side.</p>
-      </div>
-    </div>
 
-    <div class="xs thin" id="arbSummary" aria-live="polite">
-      <div class="xs-main"><span class="xs-eyebrow">This pair</span><span class="xs-title" id="xsTitle">Enter both prices to check for an arb.</span></div>
-      <div class="xs-stats">
-        <div><b id="xsB1">—</b><i>Book 1 stake</i></div>
-        <div><b id="xsB2">—</b><i>Book 2 stake</i></div>
-        <div><b id="xsRet">—</b><i>Arb return</i></div>
-      </div>
-      <div class="xs-gauge" id="xsGauge" hidden>
-        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
-        <div class="gauge-scale"><span id="xsSplitL">Book 1</span><span id="xsSplitR">Book 2</span></div>
-      </div>
-    </div>
 
     <div class="step" id="step1">
       <div class="inputs-grid">
@@ -909,6 +880,21 @@
       <div class="input-hint">
         American (−650), decimal (1.15) or an exchange price in cents (87 or 87¢). The format is detected for you. Exchange fees are not included. An arb exists when the two implied percentages add up to <b>under 100%</b>.
       </div>
+
+      <!-- The answer, right under the last box -->
+    <div class="xs thin" id="arbSummary" aria-live="polite">
+      <div class="xs-main"><span class="xs-eyebrow">This pair</span><span class="xs-title" id="xsTitle">Enter both prices to check for an arb.</span></div>
+      <div class="xs-stats">
+        <div><b id="xsB1">—</b><i>Book 1 stake</i></div>
+        <div><b id="xsB2">—</b><i>Book 2 stake</i></div>
+        <div><b id="xsRet">—</b><i>Arb return</i></div>
+      </div>
+      <div class="xs-gauge" id="xsGauge" hidden>
+        <div class="split"><span class="split-a" id="xsSplitA"></span><span class="split-b"></span></div>
+        <div class="gauge-scale"><span id="xsSplitL">Book 1</span><span id="xsSplitR">Book 2</span></div>
+      </div>
+    </div>
+    <p class="xs-risk">An arb only works if you get both prices. If one moves after you have placed the other, the profit shrinks or turns into a loss. Check both prices, then place the two bets back to back.</p>
 
       <div class="status-banner neutral" id="statusBanner">Enter odds for both sides to check for an arb.</div>
 
@@ -1018,6 +1004,25 @@
     </div>
 
 
+
+    <!-- What it is and why to use it. Below the calculator, so the boxes come first. -->
+    <div class="uses">
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Check whether an arb is real</b>
+        <p>Book 1 has −650 and Book 2 has +1100 on the other side. Those prices add up to 95%. Anything under 100% is an arb.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Split the stake</b>
+        <p>On $100, put $91.23 on Book 1 and $8.77 on Book 2. You make $5.26 whichever side wins.</p>
+      </div>
+      <div class="use">
+        <span class="use-k">Use it to</span>
+        <b>Finish one you started</b>
+        <p>Already placed one side? Enter that stake and get the amount for the other side.</p>
+      </div>
+    </div>
 
     <!-- Education — collapsed, opt-in -->
     <div class="edu-pills">
