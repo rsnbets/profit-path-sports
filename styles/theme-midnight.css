@@ -548,3 +548,7 @@ body.bonus-page { padding: 0 0 2rem !important; align-items: stretch !important;
 .side-note { margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; background: rgba(255,138,61,0.10); box-shadow: inset 0 0 0 1.5px rgba(255,138,61,0.5); font-size: 14px; font-weight: 400; line-height: 1.55; color: #EEF2F6; }
 .sample-note { margin-top: 7px; font-size: 13px; line-height: 1.5; color: #FFC24B; }
 .inputs-master > .side-note, .inputs-master > .input-hint { grid-column: 1 / -1; }
+
+/* Verdict strip placed inside a step card, right under the price boxes */
+.step > .xs { margin: 18px 0 10px; background: linear-gradient(160deg, #1a2233, #0d1119) !important; }
+#aboutXray { margin-top: 34px; scroll-margin-top: 90px; }
