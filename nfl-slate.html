@@ -553,6 +553,7 @@ function devigPower(pa,pb){ if(!pa||!pb)return null; let lo=0,hi=10; for(let i=0
 function median(a){ if(!a.length)return null; const s=[...a].sort((x,y)=>x-y),m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function normName(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
+const MIN_BOOKS=3;   // a main line needs this many books quoting that number (Rob, 2026-12-16); NFL anytime TD is exempt, one book is how the feed carries it
 function mainLine(lad,market){ // the main line: the number most books quote on both sides, and among ties the one priced closest to even (two-sided quotes de-vigged with the power method, one-sided quotes at their raw implied price). Counting every quote used to let a long one-sided alt ladder (+400 on a longshot at six books) beat the real line.
   if(market==='touchdowns'&&lad['0.5']) return 0.5;
   let best=null,bt=-1,bd=Infinity;
@@ -562,6 +563,7 @@ function mainLine(lad,market){ // the main line: the number most books quote on 
     const p=fo.length?median(fo):median(ro); if(p==null) continue;
     const d=Math.abs(p-0.5); if(fo.length>bt||(fo.length===bt&&d<bd)){bt=fo.length;bd=d;best=k;}
   }
+  if(best!=null&&Object.keys(lad[best]).length<MIN_BOOKS) return null;   // one or two books on a number is not a market line: treat the prop as unposted
   return best==null?null:parseFloat(best);
 }
 function priceAt(lad,line){ const bk=lad[String(line)]||null; if(!bk) return null; let bo=null,bu=null; const fo=[];
