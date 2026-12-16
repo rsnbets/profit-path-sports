@@ -620,6 +620,16 @@
       "source": "/starting-pitchers",
       "destination": "/coming-soon.html",
       "permanent": false
+    },
+    {
+      "source": "/prop-shop.html",
+      "destination": "/coming-soon.html",
+      "permanent": false
+    },
+    {
+      "source": "/prop-shop",
+      "destination": "/coming-soon.html",
+      "permanent": false
     }
   ]
 }
