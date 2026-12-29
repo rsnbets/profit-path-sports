@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 16,
- "generated_at": "2026-12-28T00:54:04.057503Z",
+ "generated_at": "2026-12-29T01:00:03.163639Z",
  "pool": {
   "timezone": "America/Denver",
   "deadline": {
@@ -377,20 +377,20 @@
    "lock_at": "2026-12-27T18:00:00Z",
    "weekday": "Sunday",
    "gametime_et": "20:20",
-   "p_home": 0.3903,
+   "p_home": 0.3983,
    "p_source": "nflverse",
    "n_books": 1,
    "snapshot_at": null,
    "gap_minutes": null,
-   "market_total": 56.5,
+   "market_total": 57.5,
    "market_total_books": 1,
    "market_total_source": "nflverse",
-   "frozen": false,
+   "frozen": true,
    "nflverse_moneyline": {
-    "away": -169.0,
-    "home": 142.0
+    "away": -163.0,
+    "home": 138.0
    },
-   "nflverse_total": 56.5
+   "nflverse_total": 57.5
   },
   {
    "id": "2026_16_NYG_DET",
@@ -401,7 +401,7 @@
    "lock_at": "2026-12-27T18:00:00Z",
    "weekday": "Monday",
    "gametime_et": "20:15",
-   "p_home": 0.7287,
+   "p_home": 0.7609,
    "p_source": "nflverse",
    "n_books": 1,
    "snapshot_at": null,
@@ -411,8 +411,8 @@
    "market_total_source": "nflverse",
    "frozen": false,
    "nflverse_moneyline": {
-    "away": 238.0,
-    "home": -291.0
+    "away": 278.0,
+    "home": -346.0
    },
    "nflverse_total": 50.5
   }
